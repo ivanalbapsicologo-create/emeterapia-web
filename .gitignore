@@ -1,0 +1,42 @@
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+.astro/
+.vercel/
+.output/
+
+# Caché de tests
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Variables de entorno locales
+.env
+.env.*
+!.env.example
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# pnpm
+.pnpm-store/
+
+# Husky (no ignorar el dir, pero sí su _ interno)
+.husky/_/

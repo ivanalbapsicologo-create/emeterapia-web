@@ -1,0 +1,42 @@
+name: Lighthouse
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# NOTA: este workflow se activará una vez exista al menos `src/pages/index.astro`.
+# Hasta entonces, fallará por falta de páginas que auditar — está marcado como
+# `continue-on-error: true` temporalmente. Quitar esa línea cuando haya home.
+
+env:
+  PUBLIC_SITE_URL: https://emeterapia.es
+
+jobs:
+  lighthouse:
+    name: Lighthouse mobile (>=95)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true # TODO: quitar cuando haya páginas reales
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      - name: Lighthouse CI
+        run: pnpm exec lhci autorun
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
