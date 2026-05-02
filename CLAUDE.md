@@ -1,12 +1,12 @@
-# CLAUDE.md — EME Psicología (emeterapia.es)
+# CLAUDE.md — EME Psicología (psicologiaaljarafe.es)
 
 Memoria persistente del proyecto. Cualquier sesión futura de Claude Code en este repo debe leer y respetar este documento antes de tocar código.
 
 ## 1. Qué es esto
 
-Rediseño desde cero de la web pública de **EME Psicología** (emeterapia.es), clínica de psicología en Bormujos (Aljarafe, Sevilla) con servicio presencial y online a toda España.
+Rediseño desde cero de la web pública de **EME Psicología** (Espacio Macarena Espigares), clínica de psicología en Bormujos (Aljarafe, Sevilla) con servicio presencial y online a toda España.
 
-- Web actual: WordPress + Elementor. Lenta, SEO técnico flojo, sin reserva real.
+- Dominio nuevo: **psicologiaaljarafe.es**. Convive temporalmente con la web vieja `emeterapia.es` (WordPress+Elementor). Mientras conviva, la nueva va con `PUBLIC_INDEXABLE=false` (noindex global + robots cerrado) para evitar duplicado SEO.
 - Mantenedor único: Iván (perfil técnico).
 - Tráfico esperado: **70-80% móvil**. Mobile-first es obligatorio, no "también responsive".
 
@@ -23,17 +23,17 @@ Si un trade-off pone en riesgo (1), se descarta aunque mejore (4).
 
 No añadir dependencias fuera de esta lista sin pedirlo.
 
-- **Astro 5** — output `static` + adapter Vercel en modo `hybrid`. Islas React solo donde haya interactividad real.
+- **Astro 5** — `output: 'static'` puro. Build 100% estático, sin adapter. Islas React solo donde haya interactividad real (Sanity Studio embebido).
 - **TypeScript estricto** (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`). `any` prohibido salvo justificación en comentario.
 - **Tailwind CSS 4** vía `@tailwindcss/vite`. Tokens en `src/styles/tokens.css` con `@theme` (CSS-first, sin `tailwind.config.ts`).
-- **Sanity v3** como CMS headless. Studio embebido en `/studio`. Schemas en TypeScript.
+- **Sanity v3** como CMS headless. Studio embebido en `/studio`. Schemas en TypeScript. SPA fallback resuelto con `public/.htaccess` (Apache).
 - **Cal.com** (cloud) embebido para reserva de citas.
-- **Vercel** — hosting, Edge Functions, Analytics (solo Web Vitals).
-- **Resend** — emails transaccionales.
+- **Raiola Networks** — hosting cPanel/Apache. Despliegue por SFTP de `dist/`. **Sin Vercel, sin serverless** en hosting principal.
+- **Cloudflare Workers** — donde irán los endpoints servidor de Fase 6 (módulos AI con Anthropic + form de contacto). El sitio les llama por CORS.
 - **Plausible** — analítica respetuosa con la privacidad. **No GA4** (clínica de salud).
-- **Anthropic SDK** (`@anthropic-ai/sdk`) — modelo `claude-sonnet-4-6` salvo indicación contraria.
+- **Anthropic SDK** (`@anthropic-ai/sdk`) — modelo `claude-sonnet-4-6` salvo indicación contraria. Solo se usa en Cloudflare Workers, nunca en cliente.
 - **Playwright** — E2E + screenshots responsive en CI.
-- **GitHub Actions** — CI/CD (lint, typecheck, test, build, lighthouse, deploy preview).
+- **GitHub Actions** — CI/CD (lint, typecheck, test, build, lighthouse) + deploy SFTP a Raiola.
 - **pnpm** + **Node 22 LTS** (pineado en `.nvmrc` y `package.json#engines`).
 
 ## 4. Reglas no negociables
@@ -55,7 +55,7 @@ No añadir dependencias fuera de esta lista sin pedirlo.
 - Un solo `<h1>` por página.
 - `<title>` 50-60 caracteres, `<meta description>` 140-160.
 - Canonical en cada página.
-- Open Graph + Twitter cards generadas dinámicamente con `@vercel/og`.
+- Open Graph + Twitter cards: imagen estática por plantilla pre-generada en build (sin runtime serverless). Si en algún momento se necesita OG por página, se hace con `satori` puro en build.
 - JSON-LD obligatorio:
   - Home y landings locales: `LocalBusiness` + `Psychologist` (NAP consistente).
   - Servicios: `MedicalBusiness` + `FAQPage` cuando haya FAQ.

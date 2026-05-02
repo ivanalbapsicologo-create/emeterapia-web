@@ -1,0 +1,45 @@
+# Apache rewrites para Raiola (cPanel).
+# Astro genera la web como ficheros estáticos en dist/.
+# Esta configuración cubre dos casos:
+#   1. SPA fallback para el Sanity Studio embebido en /studio.
+#   2. URLs limpias de Astro (sin .html).
+
+RewriteEngine On
+
+# 1. Studio SPA: cualquier path bajo /studio/* sirve /studio/index.html
+#    El cliente del Studio gestiona el routing interno.
+RewriteRule ^studio(/.*)?$ /studio/index.html [L]
+
+# 2. URLs limpias para Astro:
+#    /servicios/terapia-individual -> /servicios/terapia-individual/index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]+$
+RewriteRule ^(.*[^/])$ /$1/ [L,R=301]
+
+# Cabeceras de seguridad básicas.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  # HSTS: solo activar cuando la web ya esté en HTTPS sin volver atrás.
+  # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# Compresión + cache de assets versionados.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+ErrorDocument 404 /404/index.html

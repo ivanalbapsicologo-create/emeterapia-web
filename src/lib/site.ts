@@ -1,24 +1,26 @@
 /**
- * Constantes del sitio. Punto único de verdad para NAP, navegación y
- * catálogo de servicios. Cualquier cambio aquí se propaga a header, footer,
+ * Constantes del sitio. Punto único de verdad para identidad, NAP, navegación
+ * y catálogo de servicios. Cualquier cambio aquí se propaga a header, footer,
  * SEO/JSON-LD y schemas de Sanity.
  *
  * TODOs antes de publicar:
  *   - Confirmar `phone` y `phoneE164` con Iván.
- *   - Confirmar `email`.
- *   - Añadir resto de redes sociales reales (Instagram confirmado vacío).
+ *   - Confirmar `email` definitivo (placeholder ahora).
+ *   - Añadir resto de redes sociales reales.
  */
 
-const RAW_SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://emeterapia.es';
+const RAW_SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://psicologiaaljarafe.es';
 
 export const SITE = {
   name: 'EME Psicología',
+  legalName: 'Espacio Macarena Espigares',
   shortName: 'EME',
   tagline: 'Psicología que se ajusta a ti.',
   url: RAW_SITE_URL.replace(/\/$/, ''),
-  email: 'hola@emeterapia.es',
+  email: 'hola@psicologiaaljarafe.es',
   phone: '+34 000 000 000',
   phoneE164: '+34000000000',
+  calUsername: 'ivan-alba-sanchez-d5j2uo',
   address: {
     street: 'Av. República Argentina, Edificio Domocenter',
     city: 'Bormujos',
@@ -67,3 +69,11 @@ export const COLLABORATING_UNIVERSITIES: readonly string[] = [
   'UNIR',
   'Universidad Europea',
 ] as const;
+
+/**
+ * Indexabilidad. Mientras `psicologiaaljarafe.es` convive con `emeterapia.es`
+ * mantenemos la web nueva con noindex global para evitar contenido duplicado.
+ * Activar `PUBLIC_INDEXABLE=true` en el panel del hosting cuando se decida
+ * el lanzamiento.
+ */
+export const SITE_INDEXABLE = import.meta.env.PUBLIC_INDEXABLE === 'true';

@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  PUBLIC_SITE_URL: https://emeterapia.es
-  WITH_VERCEL_ADAPTER: 'true'
+  PUBLIC_SITE_URL: https://psicologiaaljarafe.es
+  PUBLIC_INDEXABLE: 'false'
 
 jobs:
   build:

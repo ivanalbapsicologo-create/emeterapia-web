@@ -2,33 +2,16 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
-import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
-// React integration activa: necesaria para el Sanity Studio embebido en
-// `/studio` (Phase 3). Las pages que no usan `client:*` no incluyen React
-// en su bundle gracias al tree-shaking de Astro por ruta.
+const SITE = process.env.PUBLIC_SITE_URL ?? 'https://psicologiaaljarafe.es';
 
-const SITE = process.env.PUBLIC_SITE_URL ?? 'https://emeterapia.es';
-
-/*
- * Adapter Vercel solo se aplica cuando hace falta (CI, deploy, vercel dev).
- * En local sobre Windows el hook `astro:copy-vercel-output` falla por un bug
- * de Node `fs.cpSync` con paths que contienen acentos + dobles espacios
- * (caso del entorno de Iván). `pnpm build` local funciona sin él; CI lo
- * activa con `WITH_VERCEL_ADAPTER=true` (ver `.github/workflows/ci.yml`).
- */
-const useVercelAdapter = process.env.WITH_VERCEL_ADAPTER === 'true' || process.env.VERCEL === '1';
-
+// Hosting target: Raiola (Apache + cPanel). Static-only build, sin adapter.
+// El SPA del Sanity Studio embebido en /studio se resuelve con public/.htaccess
+// (ver allí). React integration sigue activa por el Studio.
 export default defineConfig({
   site: SITE,
   output: 'static',
-  ...(useVercelAdapter && {
-    adapter: vercel({
-      webAnalytics: { enabled: true },
-      imageService: true,
-    }),
-  }),
   integrations: [
     react(),
     sitemap({

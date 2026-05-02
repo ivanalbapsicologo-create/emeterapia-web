@@ -1,18 +1,19 @@
 # EME Psicología — Web
 
-Web pública de [emeterapia.es](https://emeterapia.es), rediseñada desde cero con enfoque mobile-first, SEO local fuerte y módulos AI para captación.
+Web pública de **EME Psicología** (Espacio Macarena Espigares), clínica de psicología en Bormujos (Aljarafe, Sevilla). Rediseño desde cero con enfoque mobile-first, SEO local fuerte y módulos AI para captación.
+
+> Proyecto activo bajo `psicologiaaljarafe.es`. Convive temporalmente con la web vieja `emeterapia.es` con `PUBLIC_INDEXABLE=false` (noindex global) hasta que el equipo decida la estrategia de marca/SEO.
 
 ## Stack
 
-- **[Astro 5](https://astro.build/)** — `output: 'static'` + adapter Vercel `hybrid`. Islas React solo donde hay interactividad real.
+- **[Astro 5](https://astro.build/)** — `output: 'static'`, build 100% estático para hosting cPanel.
 - **TypeScript estricto** — `any` prohibido.
 - **[Tailwind CSS 4](https://tailwindcss.com/)** — vía `@tailwindcss/vite`, tokens en `src/styles/tokens.css` con `@theme`.
 - **[Sanity v3](https://www.sanity.io/)** — CMS headless, Studio embebido en `/studio`.
 - **[Cal.com](https://cal.com/)** — reserva embebida.
-- **[Vercel](https://vercel.com/)** — hosting + Edge Functions + Analytics.
-- **[Resend](https://resend.com/)** — emails transaccionales.
+- **[Raiola Networks](https://raiolanetworks.es/)** — hosting cPanel/Apache (estático puro).
 - **[Plausible](https://plausible.io/)** — analítica respetuosa con la privacidad. Sin GA4.
-- **[Anthropic SDK](https://docs.anthropic.com/)** — modelo `claude-sonnet-4-6`.
+- **[Anthropic SDK](https://docs.anthropic.com/)** — modelo `claude-sonnet-4-6` (módulos AI Fase 6, vivirán en Cloudflare Workers).
 - **[Playwright](https://playwright.dev/)** — E2E + visual en 3 viewports.
 - **GitHub Actions** — CI/CD.
 
@@ -34,8 +35,8 @@ git clone <repo-url> emeterapia-web
 cd emeterapia-web
 
 pnpm install
-cp .env.example .env   # rellena tus variables
-pnpm dev               # http://localhost:4321
+cp .env.example .env.local   # rellena tus variables
+pnpm dev                     # http://localhost:4321
 ```
 
 ## Scripts
@@ -43,30 +44,33 @@ pnpm dev               # http://localhost:4321
 | Script             | Qué hace                                    |
 | ------------------ | ------------------------------------------- |
 | `pnpm dev`         | Servidor de desarrollo en `localhost:4321`. |
-| `pnpm build`       | Build de producción a `dist/`.              |
+| `pnpm build`       | Build estático a `dist/`.                   |
 | `pnpm preview`     | Sirve el build local.                       |
 | `pnpm typecheck`   | `astro check` (TS + Astro).                 |
 | `pnpm lint`        | ESLint + Prettier en modo check.            |
 | `pnpm format`      | Prettier write en todo el repo.             |
 | `pnpm test`        | Playwright (E2E + visual).                  |
 | `pnpm test:visual` | Solo tests visuales (`@visual`).            |
+| `pnpm sanity:dev`  | Sanity Studio standalone (no embebido).     |
 
 ## Estructura
 
 Ver `CLAUDE.md` para la estructura completa y reglas del proyecto.
 
-## Despliegue
+## Despliegue (Raiola, cPanel)
 
-### Vercel
+1. `pnpm build` genera `dist/` con todos los HTML/CSS/JS estáticos.
+2. Subir el contenido de `dist/` al directorio `public_html/` de Raiola por SFTP.
+3. El fichero `public/.htaccess` (que se copia a `dist/.htaccess`) gestiona:
+   - Fallback SPA para el Sanity Studio en `/studio/*`.
+   - URLs limpias sin `.html`.
+   - Cabeceras de seguridad y compresión.
 
-1. Conecta el repo en [vercel.com](https://vercel.com/).
-2. Framework preset: **Astro** (autodetectado).
-3. Configura las variables de entorno (todas las de `.env.example`) en el panel.
-4. Push a `main` → producción. Cada PR → preview deploy.
+GitHub Actions automatiza esto en `main` (workflow `deploy.yml`, pendiente de añadir en Fase 4d cuando tengamos credenciales SFTP).
 
 ### Sanity Studio
 
-El Studio vive en este repo, accesible en `/studio` del deploy. Para administrar contenido, ve a `https://emeterapia.es/studio` con cuenta autorizada en el proyecto Sanity.
+El Studio vive en este repo, accesible en `/studio` del deploy. Para administrar contenido, ve a `https://psicologiaaljarafe.es/studio` con cuenta autorizada en el proyecto Sanity.
 
 ## CI/CD
 

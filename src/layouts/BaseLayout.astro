@@ -1,6 +1,7 @@
 ---
 import '@styles/tokens.css';
 import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces';
 
 import { buildSeo, type SeoProps } from '@lib/seo';
 import SkipLink from '@components/nav/SkipLink.astro';
@@ -25,7 +26,7 @@ const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#8f6b4a" />
+    <meta name="theme-color" content="#138184" />
 
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />

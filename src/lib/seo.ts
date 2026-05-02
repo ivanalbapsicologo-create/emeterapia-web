@@ -1,4 +1,4 @@
-import { SITE } from './site';
+import { SITE, SITE_INDEXABLE } from './site';
 
 export interface SeoProps {
   title: string;
@@ -43,7 +43,9 @@ export function buildSeo(props: SeoProps): SeoOutput {
     ogImage,
     ogType: props.type ?? 'website',
     twitterCard: 'summary_large_image',
-    noindex: props.noindex ?? false,
+    // Si el sitio entero no es indexable, fuerza noindex en todas las páginas.
+    // Página por página puede pedir noindex aunque el sitio sí sea indexable.
+    noindex: !SITE_INDEXABLE || (props.noindex ?? false),
     publishedTime: props.publishedTime,
     modifiedTime: props.modifiedTime,
     siteName: SITE.name,
