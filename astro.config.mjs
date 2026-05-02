@@ -1,13 +1,13 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 
-// React integration se añadirá en Fase 6 (módulos AI). Hasta entonces no
-// hidratamos islas, así que mantenerlo registrado mete ~190 KB de runtime
-// React en `dist/` aunque ningún HTML lo cargue. `@astrojs/react`, `react` y
-// `react-dom` siguen en `package.json` para reactivar el día que toque.
+// React integration activa: necesaria para el Sanity Studio embebido en
+// `/studio` (Phase 3). Las pages que no usan `client:*` no incluyen React
+// en su bundle gracias al tree-shaking de Astro por ruta.
 
 const SITE = process.env.PUBLIC_SITE_URL ?? 'https://emeterapia.es';
 
@@ -30,9 +30,13 @@ export default defineConfig({
     }),
   }),
   integrations: [
+    react(),
     sitemap({
       filter: (page) =>
-        !page.includes('/api/') && !page.includes('/_') && !page.includes('/design-system'),
+        !page.includes('/api/') &&
+        !page.includes('/_') &&
+        !page.includes('/design-system') &&
+        !page.includes('/studio'),
     }),
   ],
   vite: {

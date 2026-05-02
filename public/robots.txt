@@ -3,5 +3,6 @@ Allow: /
 Disallow: /api/
 Disallow: /_
 Disallow: /design-system
+Disallow: /studio
 
 Sitemap: https://emeterapia.es/sitemap-index.xml

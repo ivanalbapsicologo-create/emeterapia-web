@@ -1,0 +1,25 @@
+---
+/**
+ * Catch-all route para el Sanity Studio embebido.
+ *
+ * - `prerender = true` + un único `getStaticPaths` → genera `dist/studio/index.html`.
+ * - Para que Sanity Studio v3 (SPA con History API) funcione en sub-rutas tipo
+ *   `/studio/structure/...`, hace falta que el host reescriba todo `/studio/*`
+ *   al mismo HTML. En Vercel lo hace `vercel.json#rewrites`.
+ * - En `pnpm dev` Astro sirve el catch-all dinámicamente y todo funciona sin
+ *   reescritura. En `pnpm build` local sin host, refrescar una sub-ruta da 404
+ *   (limitación conocida; no es bloqueante).
+ */
+export const prerender = true;
+
+export function getStaticPaths() {
+  return [{ params: { index: undefined } }];
+}
+
+import StudioLayout from '@layouts/StudioLayout.astro';
+import StudioRoot from '@components/StudioRoot';
+---
+
+<StudioLayout>
+  <StudioRoot client:only="react" />
+</StudioLayout>
