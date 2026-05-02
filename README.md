@@ -1,8 +1,8 @@
 # EME Psicología — Web
 
-Web pública de **EME Psicología** (Espacio Macarena Espigares), clínica de psicología en Bormujos (Aljarafe, Sevilla). Rediseño desde cero con enfoque mobile-first, SEO local fuerte y módulos AI para captación.
+Web pública de **EME Psicología** (Espacio Macarena Espigares), clínica de psicología en Bormujos (Aljarafe, Sevilla). Rediseño desde cero con enfoque mobile-first, SEO local fuerte y módulo de matching para captación.
 
-> Proyecto activo bajo `psicologiaaljarafe.es`. Convive temporalmente con la web vieja `emeterapia.es` con `PUBLIC_INDEXABLE=false` (noindex global) hasta que el equipo decida la estrategia de marca/SEO.
+> **Producción definitiva**: `emeterapia.es` (el mismo dominio actual — se conserva por la autoridad SEO acumulada). El piloto se sirve durante la revisión interna en `psicologiaaljarafe.es` con `PUBLIC_INDEXABLE=false` para que Google no lo confunda con la web viva. El lanzamiento es un cutover en `emeterapia.es` con redirects 301 desde las URLs viejas.
 
 ## Stack
 
@@ -70,7 +70,7 @@ GitHub Actions automatiza esto en `main` (workflow `deploy.yml`, pendiente de a�
 
 ### Sanity Studio
 
-El Studio vive en este repo, accesible en `/studio` del deploy. Para administrar contenido, ve a `https://psicologiaaljarafe.es/studio` con cuenta autorizada en el proyecto Sanity.
+El Studio vive en este repo, accesible en `/studio` del deploy. Para administrar contenido, ve a `https://emeterapia.es/studio` (post-lanzamiento) o `https://psicologiaaljarafe.es/studio` (durante la fase de revisión interna) con cuenta autorizada en el proyecto Sanity.
 
 ## CI/CD
 

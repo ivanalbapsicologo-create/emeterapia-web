@@ -152,7 +152,7 @@ function buildSvg(v: OgVariant): string {
   <!-- URL footer -->
   <text x="120" y="560" font-family="Inter, system-ui, sans-serif"
         font-size="20" font-weight="500" fill="${palette.inkSoft}">
-    psicologiaaljarafe.es
+    emeterapia.es
   </text>
 </svg>`;
 }

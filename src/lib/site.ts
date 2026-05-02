@@ -9,7 +9,7 @@
  *   - Añadir resto de redes sociales reales.
  */
 
-const RAW_SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://psicologiaaljarafe.es';
+const RAW_SITE_URL = import.meta.env.PUBLIC_SITE_URL ?? 'https://emeterapia.es';
 
 export const SITE = {
   name: 'EME Psicología',
@@ -17,7 +17,7 @@ export const SITE = {
   shortName: 'EME',
   tagline: 'Psicología que se ajusta a ti.',
   url: RAW_SITE_URL.replace(/\/$/, ''),
-  email: 'hola@psicologiaaljarafe.es',
+  email: 'hola@emeterapia.es',
   phone: '+34 000 000 000',
   phoneE164: '+34000000000',
   calUsername: 'ivan-alba-sanchez-d5j2uo',
@@ -72,9 +72,10 @@ export const COLLABORATING_UNIVERSITIES: readonly string[] = [
 ] as const;
 
 /**
- * Indexabilidad. Mientras `psicologiaaljarafe.es` convive con `emeterapia.es`
- * mantenemos la web nueva con noindex global para evitar contenido duplicado.
- * Activar `PUBLIC_INDEXABLE=true` en el panel del hosting cuando se decida
- * el lanzamiento.
+ * Indexabilidad. El piloto se sirve en `psicologiaaljarafe.es` con
+ * `PUBLIC_INDEXABLE=false` durante la revisión del equipo, para que
+ * Google no lo confunda con `emeterapia.es` (web actual). Cuando llegue
+ * el lanzamiento, hacemos el cutover a `emeterapia.es` y flipamos a
+ * `true`. `psicologiaaljarafe.es` queda como dominio secundario con 301.
  */
 export const SITE_INDEXABLE = import.meta.env.PUBLIC_INDEXABLE === 'true';

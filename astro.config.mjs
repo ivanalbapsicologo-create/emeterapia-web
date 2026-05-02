@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-const SITE = process.env.PUBLIC_SITE_URL ?? 'https://psicologiaaljarafe.es';
+const SITE = process.env.PUBLIC_SITE_URL ?? 'https://emeterapia.es';
 const INDEXABLE = process.env.PUBLIC_INDEXABLE === 'true';
 
 // Hosting target: Raiola (Apache + cPanel). Static-only build, sin adapter.

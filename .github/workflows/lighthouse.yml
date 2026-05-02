@@ -10,7 +10,7 @@ on:
 # `continue-on-error: true` temporalmente. Quitar esa línea cuando haya home.
 
 env:
-  PUBLIC_SITE_URL: https://psicologiaaljarafe.es
+  PUBLIC_SITE_URL: https://emeterapia.es
   PUBLIC_INDEXABLE: 'false'
 
 jobs:

@@ -37,12 +37,12 @@ jobs:
     if: vars.DEPLOY_ENABLED == 'true'
     environment:
       name: production
-      url: https://psicologiaaljarafe.es
+      url: https://emeterapia.es
 
     env:
-      PUBLIC_SITE_URL: https://psicologiaaljarafe.es
+      PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://emeterapia.es' }}
       PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE || 'false' }}
-      PUBLIC_PLAUSIBLE_DOMAIN: psicologiaaljarafe.es
+      PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PUBLIC_PLAUSIBLE_DOMAIN || 'emeterapia.es' }}
       PUBLIC_SANITY_PROJECT_ID: ${{ secrets.PUBLIC_SANITY_PROJECT_ID }}
       PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET || 'production' }}
       PUBLIC_SANITY_API_VERSION: '2024-10-01'

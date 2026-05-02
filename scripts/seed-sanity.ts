@@ -106,7 +106,7 @@ const settingsDoc = {
     country: 'ES',
     phone: '+34 600 000 000',
     phoneE164: '+34600000000',
-    email: 'hola@psicologiaaljarafe.es',
+    email: 'hola@emeterapia.es',
   },
   social: {
     instagram: 'https://instagram.com/eme.psicologia',

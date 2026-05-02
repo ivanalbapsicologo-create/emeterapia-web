@@ -1,4 +1,4 @@
-# CLAUDE.md — EME Psicología (psicologiaaljarafe.es)
+# CLAUDE.md — EME Psicología (emeterapia.es)
 
 Memoria persistente del proyecto. Cualquier sesión futura de Claude Code en este repo debe leer y respetar este documento antes de tocar código.
 
@@ -6,7 +6,9 @@ Memoria persistente del proyecto. Cualquier sesión futura de Claude Code en est
 
 Rediseño desde cero de la web pública de **EME Psicología** (Espacio Macarena Espigares), clínica de psicología en Bormujos (Aljarafe, Sevilla) con servicio presencial y online a toda España.
 
-- Dominio nuevo: **psicologiaaljarafe.es**. Convive temporalmente con la web vieja `emeterapia.es` (WordPress+Elementor). Mientras conviva, la nueva va con `PUBLIC_INDEXABLE=false` (noindex global + robots cerrado) para evitar duplicado SEO.
+- **Dominio de producción definitiva: `emeterapia.es`** (el mismo de la web actual). Razón: conservar edad de dominio, autoridad SEO, backlinks históricos, posiciones acumuladas y CTR de marca. Cambiar de dominio costaba más SEO del que ganaba.
+- **Staging temporal: `psicologiaaljarafe.es`** con `PUBLIC_INDEXABLE=false`. Es donde se enseña el piloto al equipo durante la revisión, sin que Google lo indexe. Tras el lanzamiento, este dominio queda como secundario apuntando con 301 a `emeterapia.es` (refuerza SEO local sin perder lo invertido).
+- Lanzamiento = cutover de `emeterapia.es` del WordPress al piloto + redirects 301 página-a-página + flip `PUBLIC_INDEXABLE=true`.
 - Mantenedor único: Iván (perfil técnico).
 - Tráfico esperado: **70-80% móvil**. Mobile-first es obligatorio, no "también responsive".
 
