@@ -27,12 +27,28 @@ export interface SeoOutput {
   locale: string;
 }
 
-const DEFAULT_OG = `${SITE.url}/og-default.png`;
+function resolveDefaultOg(path: string, type: 'website' | 'article'): string {
+  // Selecciona la OG estática según el path. Las imágenes se generan
+  // manualmente con `pnpm og:generate` y viven en `public/og/`.
+  let category = 'default';
+  if (type === 'article' || path.startsWith('/blog')) category = 'blog';
+  else if (path.startsWith('/servicios')) category = 'servicio';
+  else if (path.startsWith('/equipo')) category = 'equipo';
+  else if (
+    path.startsWith('/psicologo-') ||
+    path.startsWith('/terapia-online-') ||
+    path.startsWith('/peritaje-')
+  )
+    category = 'local';
+  return `${SITE.url}/og/${category}.png`;
+}
 
 export function buildSeo(props: SeoProps): SeoOutput {
   const fullTitle = props.title.includes(SITE.name) ? props.title : `${props.title} | ${SITE.name}`;
   const canonical = new URL(props.path, SITE.url).toString();
-  const ogImage = props.image ? new URL(props.image, SITE.url).toString() : DEFAULT_OG;
+  const ogImage = props.image
+    ? new URL(props.image, SITE.url).toString()
+    : resolveDefaultOg(props.path, props.type ?? 'website');
 
   return {
     title: fullTitle,

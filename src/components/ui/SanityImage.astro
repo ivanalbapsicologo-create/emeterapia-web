@@ -1,0 +1,86 @@
+---
+// Imagen de Sanity con dimensiones explícitas + srcset auto.
+// Usa el image pipeline de Sanity (cdn.sanity.io) ya configurado en
+// `astro.config.mjs#image.domains`.
+
+import { urlFor } from '../../../sanity/lib/image';
+
+interface SanityImageRef {
+  asset?: { _ref?: string } | null;
+  alt?: string | null;
+  caption?: string | null;
+}
+
+interface Props {
+  image: SanityImageRef | null | undefined;
+  /** Anchura intrínseca solicitada (px). Astro/Sanity escala srcset. */
+  width: number;
+  /** Altura intrínseca solicitada (px). */
+  height: number;
+  /** alt fallback si la imagen no trae uno; en hero suele ser obligatorio. */
+  fallbackAlt?: string;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  sizes?: string;
+  class?: string;
+}
+
+const {
+  image,
+  width,
+  height,
+  fallbackAlt = '',
+  loading = 'lazy',
+  fetchpriority,
+  sizes = '(min-width: 1024px) 1024px, 100vw',
+  class: className = '',
+} = Astro.props as Props;
+
+const ref = image?.asset?._ref;
+
+let src = '';
+let srcset = '';
+
+if (ref) {
+  src = urlFor(image as Parameters<typeof urlFor>[0])
+    .width(width)
+    .height(height)
+    .fit('crop')
+    .auto('format')
+    .url();
+
+  // 1x, 2x para pantallas Retina + tamaño base intrínseco.
+  srcset = [1, 2]
+    .map((dpr) => {
+      const w = width * dpr;
+      const h = height * dpr;
+      const url = urlFor(image as Parameters<typeof urlFor>[0])
+        .width(w)
+        .height(h)
+        .fit('crop')
+        .auto('format')
+        .url();
+      return `${url} ${dpr}x`;
+    })
+    .join(', ');
+}
+
+const alt = (image?.alt ?? fallbackAlt ?? '').toString();
+---
+
+{
+  ref ? (
+    <img
+      src={src}
+      srcset={srcset}
+      sizes={sizes}
+      width={width}
+      height={height}
+      alt={alt}
+      loading={loading}
+      decoding="async"
+      class={className}
+      {...(fetchpriority && { fetchpriority })}
+    />
+  ) : null
+}

@@ -1,0 +1,60 @@
+---
+// Dispatcher: dado el array `sections` de un documento landing, renderiza
+// cada bloque con su componente correspondiente. Cada section.astro
+// declara su propio Props con campos opcionales nullable, así que el
+// spread `...section` funciona aunque Sanity devuelva null en algunos.
+
+import HeroSection from './HeroSection.astro';
+import RichTextSection from './RichTextSection.astro';
+import ServicesSection from './ServicesSection.astro';
+import TestimonialsSection from './TestimonialsSection.astro';
+import FaqSection from './FaqSection.astro';
+import CtaSection from './CtaSection.astro';
+
+import type { LANDING_BY_LOCALITY_QUERYResult } from '@lib/sanity.types';
+
+type Sections = NonNullable<LANDING_BY_LOCALITY_QUERYResult>['sections'];
+type Section = NonNullable<Sections>[number];
+
+interface Props {
+  sections?: Sections | null | undefined;
+}
+
+const { sections } = Astro.props as Props;
+const list: Section[] = ((sections ?? []) as Section[]).filter(Boolean);
+
+const ctaTints = ['coral', 'sun', 'accent', 'mint', 'brand'] as const;
+let ctaIdx = 0;
+---
+
+{
+  list.map((s) =>
+    s._type === 'heroSection' ? (
+      <HeroSection
+        eyebrow={s.eyebrow}
+        title={s.title}
+        subtitle={s.subtitle}
+        primaryCtaLabel={s.primaryCtaLabel}
+        primaryCtaHref={s.primaryCtaHref}
+        secondaryCtaLabel={s.secondaryCtaLabel}
+        secondaryCtaHref={s.secondaryCtaHref}
+      />
+    ) : s._type === 'richTextSection' ? (
+      <RichTextSection heading={s.heading} body={s.body} />
+    ) : s._type === 'servicesSection' ? (
+      <ServicesSection heading={s.heading} lead={s.lead} services={s.services} />
+    ) : s._type === 'testimonialsSection' ? (
+      <TestimonialsSection heading={s.heading} items={s.items} />
+    ) : s._type === 'faqSection' ? (
+      <FaqSection heading={s.heading} items={s.items} />
+    ) : s._type === 'ctaSection' ? (
+      <CtaSection
+        heading={s.heading}
+        subtitle={s.subtitle}
+        ctaLabel={s.ctaLabel}
+        ctaHref={s.ctaHref}
+        tint={ctaTints[ctaIdx++ % ctaTints.length]}
+      />
+    ) : null,
+  )
+}

@@ -1,0 +1,97 @@
+name: Deploy to Raiola
+
+# Despliegue por SFTP a Raiola Networks (cPanel/Apache).
+#
+# Pendiente: configurar estos secrets en GitHub → Settings → Secrets and
+# variables → Actions:
+#
+#   - SFTP_HOST           p. ej. ssh.example.raiolanetworks.es (o IP)
+#   - SFTP_PORT           22 (o el que asigne Raiola)
+#   - SFTP_USER           usuario cPanel
+#   - SFTP_PASSWORD       contraseña SFTP (o usar SFTP_PRIVATE_KEY)
+#   - SFTP_REMOTE_PATH    /home/<user>/public_html  (path absoluto)
+#   - PUBLIC_SANITY_PROJECT_ID, PUBLIC_SANITY_DATASET, SANITY_READ_TOKEN
+#   - CALCOM_USERNAME (opcional, default está en site.ts)
+#
+# Mientras los secrets no estén, el workflow se autoexcluye (job se salta).
+# Esto evita que `main` rompa antes de tener credenciales.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build static + SFTP upload to Raiola
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Skip until secrets are configured. La condición se evalúa con `vars`
+    # porque los secrets no se pueden referenciar en `if`. Definir la
+    # variable `DEPLOY_ENABLED=true` en Settings → Variables cuando se
+    # quiera activar.
+    if: vars.DEPLOY_ENABLED == 'true'
+    environment:
+      name: production
+      url: https://psicologiaaljarafe.es
+
+    env:
+      PUBLIC_SITE_URL: https://psicologiaaljarafe.es
+      PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE || 'false' }}
+      PUBLIC_PLAUSIBLE_DOMAIN: psicologiaaljarafe.es
+      PUBLIC_SANITY_PROJECT_ID: ${{ secrets.PUBLIC_SANITY_PROJECT_ID }}
+      PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET || 'production' }}
+      PUBLIC_SANITY_API_VERSION: '2024-10-01'
+      SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
+      CALCOM_USERNAME: ${{ vars.CALCOM_USERNAME || 'ivan-alba-sanchez-d5j2uo' }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static site
+        run: pnpm build
+
+      - name: Sanity-check build output
+        run: |
+          test -f dist/index.html
+          test -f dist/.htaccess
+          test -f dist/robots.txt
+          ls -la dist | head -30
+
+      - name: Upload via SFTP (lftp mirror)
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_REMOTE_PATH: ${{ secrets.SFTP_REMOTE_PATH }}
+        run: |
+          sudo apt-get update -y && sudo apt-get install -y lftp
+          lftp -u "$SFTP_USER","$SFTP_PASSWORD" -p "${SFTP_PORT:-22}" sftp://"$SFTP_HOST" <<EOF
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:reconnect-interval-base 5
+          set mirror:use-pget-n 4
+          mirror -R --delete --verbose --exclude-glob .git/ --exclude-glob node_modules/ \
+            dist/ "$SFTP_REMOTE_PATH"
+          bye
+          EOF
+
+      - name: Done
+        run: echo "✅ Deployed dist/ to $SFTP_REMOTE_PATH on $SFTP_HOST"

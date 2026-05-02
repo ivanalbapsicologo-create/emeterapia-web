@@ -1,0 +1,126 @@
+---
+// Accordion de FAQs basado en <details>/<summary> nativo. Cero JS,
+// accesible por teclado por defecto, expansión animada con CSS.
+
+import PortableText from '@components/ui/PortableText.astro';
+
+interface FaqEntry {
+  _id?: string;
+  question?: string | null;
+  answer?: unknown;
+}
+
+interface Props {
+  items: readonly (FaqEntry | null)[] | null | undefined;
+  /** Tono del bloque (claro u oscuro). */
+  tone?: 'paper' | 'paper-on-dark';
+  class?: string;
+}
+
+const { items, tone = 'paper', class: className = '' } = Astro.props as Props;
+const list = (items ?? []).filter((i): i is FaqEntry => Boolean(i?.question));
+---
+
+{
+  list.length > 0 && (
+    <div class:list={['eme-faq', `eme-faq--${tone}`, className]}>
+      {list.map((faq, idx) => (
+        <details class="eme-faq__item" name="eme-faq" open={idx === 0}>
+          <summary class="eme-faq__q">
+            <span class="eme-faq__q-text">{faq.question}</span>
+            <span class="eme-faq__q-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 16 16"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <line x1="3" y1="8" x2="13" y2="8" />
+                <line class="eme-faq__q-icon-v" x1="8" y1="3" x2="8" y2="13" />
+              </svg>
+            </span>
+          </summary>
+          <div class="eme-faq__a">
+            <PortableText value={faq.answer} tone={tone} />
+          </div>
+        </details>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .eme-faq {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .eme-faq__item {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .eme-faq--paper .eme-faq__item {
+    background: var(--color-paper-soft);
+  }
+  .eme-faq--paper-on-dark .eme-faq__item {
+    background: rgba(253, 252, 250, 0.06);
+    border: 1px solid rgba(253, 252, 250, 0.12);
+  }
+
+  .eme-faq__q {
+    list-style: none;
+    cursor: pointer;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 600;
+    font-size: var(--text-lg);
+  }
+
+  .eme-faq__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .eme-faq--paper .eme-faq__q {
+    color: var(--color-ink);
+  }
+  .eme-faq--paper-on-dark .eme-faq__q {
+    color: var(--color-paper);
+  }
+
+  .eme-faq__q-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: var(--color-brand-100);
+    color: var(--color-brand-700);
+    transition: transform 200ms ease;
+  }
+  .eme-faq--paper-on-dark .eme-faq__q-icon {
+    background: rgba(245, 207, 78, 0.15); /* sun-300 @ 15 */
+    color: var(--color-sun-300);
+  }
+
+  details[open] .eme-faq__q-icon-v {
+    display: none;
+  }
+
+  .eme-faq__a {
+    padding: 0 1.5rem 1.5rem;
+  }
+
+  /* Hover state */
+  .eme-faq__q:hover .eme-faq__q-icon {
+    transform: scale(1.05);
+  }
+</style>

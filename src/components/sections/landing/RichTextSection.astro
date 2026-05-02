@@ -1,0 +1,30 @@
+---
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Reveal from '@components/ui/Reveal.astro';
+import PortableText from '@components/ui/PortableText.astro';
+
+interface Props {
+  heading?: string | null | undefined;
+  body?: unknown;
+}
+
+const props = Astro.props as Props;
+---
+
+<section class="py-16">
+  <Container size="lg">
+    <Reveal tag="div" class="max-w-3xl">
+      {
+        props.heading && (
+          <Heading level={2} visual="display">
+            {props.heading}
+          </Heading>
+        )
+      }
+      <div class="mt-6">
+        <PortableText value={props.body} />
+      </div>
+    </Reveal>
+  </Container>
+</section>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Reveal from '@components/ui/Reveal.astro';
+import SanityImage from '@components/ui/SanityImage.astro';
+import HeroBand from '@components/sections/HeroBand.astro';
+import { getTherapists } from '@lib/sanity';
+
+const therapists = await getTherapists();
+
+const seo = {
+  title: 'Equipo — EME Psicología',
+  description:
+    'Conoce al equipo de EME Psicología: psicólogas y psicólogos colegiados con formación en EMDR, terapia sistémica, peritaje forense y más.',
+  path: '/equipo',
+};
+---
+
+<BaseLayout seo={seo}>
+  <HeroBand
+    eyebrow="Equipo"
+    title="Quienes te acompañamos."
+    highlight="acompañamos"
+    highlightColor="accent"
+    subtitle="Psicólogas y psicólogos sanitarios colegiados, con formación específica en distintas líneas terapéuticas. Cada profesional ajusta el enfoque a tu proceso."
+  />
+
+  <section class="pb-24">
+    <Container size="xl">
+      {
+        therapists.length === 0 ? (
+          <p class="text-ink-soft">El equipo está siendo cargado. Vuelve pronto.</p>
+        ) : (
+          <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {therapists.map((t, idx) => (
+              <Reveal tag="li" delay={Math.min(idx, 4) * 80}>
+                <a
+                  href={`/equipo/${t.slug}`}
+                  class="group bg-paper-soft block overflow-hidden rounded-3xl transition-transform duration-300 hover:-translate-y-1"
+                >
+                  <div class="bg-accent-100 aspect-[4/5] overflow-hidden">
+                    {t.photo?.asset?._ref ? (
+                      <SanityImage
+                        image={t.photo}
+                        width={520}
+                        height={650}
+                        fallbackAlt={t.name ?? 'Terapeuta'}
+                        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div class="bg-accent-200 grid h-full w-full place-items-center">
+                        <span class="text-accent-700 font-display text-7xl font-semibold">
+                          {(t.name ?? '?').slice(0, 1)}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <div class="p-6">
+                    <Heading level={2} visual="h3" class="font-display">
+                      {t.name}
+                    </Heading>
+                    {t.jobTitle && <p class="text-ink-soft mt-2 text-sm">{t.jobTitle}</p>}
+                    <span class="text-brand-700 mt-4 inline-flex items-center gap-1 text-sm font-semibold">
+                      Ver perfil <span aria-hidden="true">→</span>
+                    </span>
+                  </div>
+                </a>
+              </Reveal>
+            ))}
+          </ul>
+        )
+      }
+    </Container>
+  </section>
+</BaseLayout>

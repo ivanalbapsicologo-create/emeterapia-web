@@ -1,0 +1,155 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Button from '@components/ui/Button.astro';
+import PortableText from '@components/ui/PortableText.astro';
+import SanityImage from '@components/ui/SanityImage.astro';
+import { getAllPostSlugs, getPostBySlug } from '@lib/sanity';
+import { articleJsonLd } from '@lib/seo';
+import { SITE } from '@lib/site';
+
+export async function getStaticPaths() {
+  const slugs = await getAllPostSlugs();
+  return slugs
+    .filter((s): s is string => typeof s === 'string' && s.length > 0)
+    .map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const post = await getPostBySlug(slug ?? '');
+
+if (!post) {
+  return Astro.redirect('/404');
+}
+
+const seo = {
+  title: post.seo?.metaTitle ?? `${post.title} — EME Psicología`,
+  description: post.seo?.metaDescription ?? post.lead ?? '',
+  path: `/blog/${post.slug}`,
+  type: 'article' as const,
+  ...(post.datePublished ? { publishedTime: post.datePublished } : {}),
+  ...(post.dateModified ? { modifiedTime: post.dateModified } : {}),
+};
+
+const jsonLd = articleJsonLd({
+  title: post.title ?? '',
+  description: post.lead ?? '',
+  image: post.heroImage?.asset?._ref ? `${SITE.url}/og/blog.png` : `${SITE.url}/og/default.png`,
+  datePublished: post.datePublished ?? new Date().toISOString(),
+  ...(post.dateModified ? { dateModified: post.dateModified } : {}),
+  author: {
+    name: post.author?.name ?? SITE.name,
+    jobTitle: post.author?.jobTitle ?? 'Equipo EME Psicología',
+  },
+  url: `${SITE.url}/blog/${post.slug}`,
+});
+
+const categoryLabels: Record<string, string> = {
+  ansiedad: 'Ansiedad',
+  depresion: 'Depresión',
+  pareja: 'Pareja',
+  familia: 'Familia',
+  infantojuvenil: 'Infanto-juvenil',
+  emdr: 'EMDR y trauma',
+  crecimiento: 'Crecimiento personal',
+  profesionales: 'Profesionales',
+  otros: 'Otros',
+};
+
+function formatDate(iso: string | null | undefined): string {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('es-ES', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
+}
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd}>
+  <article>
+    <section class="pt-12 pb-8 md:pt-20">
+      <Container size="lg">
+        {
+          post.category && (
+            <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
+              {categoryLabels[post.category] ?? post.category}
+            </p>
+          )
+        }
+        <Heading level={1} visual="hero" class="mt-4">
+          {post.title}
+        </Heading>
+        {post.lead && <p class="text-ink-soft mt-6 max-w-2xl text-xl">{post.lead}</p>}
+        <p class="text-ink-muted mt-6 text-sm">
+          {post.author?.name ? `Por ${post.author.name} · ` : ''}
+          {formatDate(post.datePublished)}
+        </p>
+      </Container>
+    </section>
+
+    {
+      post.heroImage?.asset?._ref && (
+        <section class="pb-12">
+          <Container size="xl">
+            <div class="overflow-hidden rounded-3xl">
+              <SanityImage
+                image={post.heroImage}
+                width={1280}
+                height={640}
+                fallbackAlt={post.title ?? 'Imagen del artículo'}
+                loading="eager"
+                fetchpriority="high"
+                sizes="(min-width: 1280px) 1280px, 100vw"
+                class="h-auto w-full object-cover"
+              />
+            </div>
+          </Container>
+        </section>
+      )
+    }
+
+    <section class="pb-16 md:pb-20">
+      <Container size="lg">
+        <PortableText value={post.body} />
+      </Container>
+    </section>
+
+    {
+      post.tags && post.tags.length > 0 && (
+        <section class="pb-12">
+          <Container size="lg">
+            <ul class="flex flex-wrap gap-2">
+              {post.tags
+                .filter((t): t is string => typeof t === 'string')
+                .map((tag) => (
+                  <li class="bg-paper-soft text-ink-soft rounded-full px-4 py-1.5 text-xs font-medium">
+                    #{tag}
+                  </li>
+                ))}
+            </ul>
+          </Container>
+        </section>
+      )
+    }
+
+    <section class="pb-20">
+      <Container size="lg">
+        <div class="bg-coral-50 rounded-3xl p-10 md:p-12">
+          <Heading level={2} visual="display" class="font-display"> ¿Te ha resonado? </Heading>
+          <p class="text-ink-soft mt-4 text-lg">
+            Si después de leer crees que algo de esto te encaja, podemos hablarlo en una primera
+            sesión gratuita de 30 minutos. Sin compromiso.
+          </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Button href="/agenda-tu-cita" size="lg" data-event="cta-click">
+              Pedir cita ahora
+            </Button>
+            <Button href="/blog" variant="secondary" size="lg">Más artículos</Button>
+          </div>
+        </div>
+      </Container>
+    </section>
+  </article>
+</BaseLayout>

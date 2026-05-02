@@ -1,0 +1,53 @@
+---
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Button from '@components/ui/Button.astro';
+import Reveal from '@components/ui/Reveal.astro';
+
+interface Props {
+  heading?: string | null | undefined;
+  subtitle?: string | null | undefined;
+  ctaLabel?: string | null | undefined;
+  ctaHref?: string | null | undefined;
+  /** Color de fondo (rota entre cards de landing). */
+  tint?: 'brand' | 'accent' | 'sun' | 'coral' | 'mint' | undefined;
+}
+
+const props = Astro.props as Props;
+const tintMap: Record<NonNullable<Props['tint']>, string> = {
+  brand: 'bg-brand-50',
+  accent: 'bg-accent-50',
+  sun: 'bg-sun-50',
+  coral: 'bg-coral-50',
+  mint: 'bg-mint-50',
+};
+const tintClass = tintMap[props.tint ?? 'coral'];
+---
+
+<section class="py-20">
+  <Container size="xl">
+    <Reveal tag="div" class:list={['relative overflow-hidden rounded-3xl p-10 md:p-16', tintClass]}>
+      <div class="grid gap-8 md:grid-cols-2 md:items-center">
+        <div>
+          {
+            props.heading && (
+              <Heading level={2} visual="display" class="font-display">
+                {props.heading}
+              </Heading>
+            )
+          }
+          {props.subtitle && <p class="text-ink-soft mt-4 text-lg">{props.subtitle}</p>}
+        </div>
+        <div class="flex flex-col gap-3 sm:flex-row md:justify-end">
+          {
+            props.ctaLabel && props.ctaHref && (
+              <Button href={props.ctaHref} size="lg" data-event="cta-click">
+                {props.ctaLabel}
+              </Button>
+            )
+          }
+        </div>
+      </div>
+    </Reveal>
+  </Container>
+</section>

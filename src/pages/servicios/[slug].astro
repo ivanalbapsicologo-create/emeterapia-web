@@ -1,0 +1,139 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Button from '@components/ui/Button.astro';
+import Reveal from '@components/ui/Reveal.astro';
+import HeroBand from '@components/sections/HeroBand.astro';
+import FaqAccordion from '@components/sections/FaqAccordion.astro';
+import PortableText from '@components/ui/PortableText.astro';
+import SanityImage from '@components/ui/SanityImage.astro';
+import { getAllServiceSlugs, getServiceBySlug } from '@lib/sanity';
+import { faqJsonLd, type FaqItem } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const slugs = await getAllServiceSlugs();
+  return slugs
+    .filter((s): s is string => typeof s === 'string' && s.length > 0)
+    .map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const service = await getServiceBySlug(slug ?? '');
+
+if (!service) {
+  return Astro.redirect('/404');
+}
+
+const seo = {
+  title: service.seo?.metaTitle ?? `${service.title} — EME Psicología`,
+  description: service.seo?.metaDescription ?? service.lead ?? '',
+  path: `/servicios/${service.slug}`,
+};
+
+// JSON-LD: FAQPage si hay FAQs, además del MedicalBusiness ya en home.
+const faqsForLd: FaqItem[] = (service.faqs ?? [])
+  .filter((f): f is NonNullable<typeof f> => Boolean(f?.question))
+  .map((f) => ({
+    question: f.question ?? '',
+    // Para el JSON-LD necesitamos texto plano. Aplastamos el PortableText.
+    answer: Array.isArray(f.answer)
+      ? f.answer
+          .filter((b) => b && typeof b === 'object' && '_type' in b && b._type === 'block')
+          .map((b) => {
+            const block = b as { children?: { text?: string }[] };
+            return (block.children ?? [])
+              .map((c) => c.text ?? '')
+              .join('')
+              .trim();
+          })
+          .filter(Boolean)
+          .join(' ')
+      : '',
+  }))
+  .filter((f) => f.answer.length > 0);
+
+const ctaLabel = service.cta?.label ?? 'Pedir cita ahora';
+const ctaHref = service.cta?.href ?? '/agenda-tu-cita';
+
+const jsonLd = faqsForLd.length > 0 ? faqJsonLd(faqsForLd) : undefined;
+---
+
+<BaseLayout seo={seo} jsonLd={jsonLd}>
+  <HeroBand
+    eyebrow="Servicio"
+    title={service.title ?? 'Servicio'}
+    subtitle={service.lead ?? undefined}
+  />
+
+  {
+    service.heroImage?.asset?._ref && (
+      <section class="-mt-6 pb-12 md:pb-16">
+        <Container size="xl">
+          <div class="overflow-hidden rounded-3xl">
+            <SanityImage
+              image={service.heroImage}
+              width={1280}
+              height={640}
+              fallbackAlt={service.title ?? 'Imagen del servicio'}
+              loading="eager"
+              fetchpriority="high"
+              sizes="(min-width: 1280px) 1280px, 100vw"
+              class="h-auto w-full object-cover"
+            />
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  <section class="py-12 md:py-16">
+    <Container size="lg">
+      <div class="prose-styled">
+        <PortableText value={service.body} />
+      </div>
+    </Container>
+  </section>
+
+  {
+    service.faqs && service.faqs.length > 0 && (
+      <section class="bg-paper-soft py-20">
+        <Container size="lg">
+          <Reveal tag="div" class="max-w-2xl">
+            <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
+              Preguntas frecuentes
+            </p>
+            <Heading level={2} visual="display" class="mt-3">
+              Lo que más nos preguntan.
+            </Heading>
+          </Reveal>
+          <div class="mt-10">
+            <FaqAccordion items={service.faqs} />
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  <section class="py-20">
+    <Container size="xl">
+      <Reveal tag="div" class="bg-coral-50 relative overflow-hidden rounded-3xl p-10 md:p-16">
+        <div class="grid gap-8 md:grid-cols-2 md:items-center">
+          <div>
+            <Heading level={2} visual="display" class="font-display"> ¿Empezamos? </Heading>
+            <p class="text-ink-soft mt-4 text-lg">
+              Reserva una primera sesión gratuita de 30 minutos. Sin compromiso. Vemos juntos qué
+              necesitas y si encajamos.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row md:justify-end">
+            <Button href={ctaHref} size="lg" data-event="cta-click">
+              {ctaLabel}
+            </Button>
+            <Button href="/servicios" variant="secondary" size="lg">Ver todos los servicios</Button>
+          </div>
+        </div>
+      </Reveal>
+    </Container>
+  </section>
+</BaseLayout>

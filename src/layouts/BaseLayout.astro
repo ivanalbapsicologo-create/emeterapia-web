@@ -13,8 +13,8 @@ import IntroSplash from '@components/ui/IntroSplash.astro';
 
 interface Props {
   seo: SeoProps;
-  hideStickyCta?: boolean;
-  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  hideStickyCta?: boolean | undefined;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>> | undefined;
 }
 
 const { seo, hideStickyCta = false, jsonLd } = Astro.props as Props;

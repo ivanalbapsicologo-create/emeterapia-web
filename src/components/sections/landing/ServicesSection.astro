@@ -1,0 +1,78 @@
+---
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Reveal from '@components/ui/Reveal.astro';
+import SanityImage from '@components/ui/SanityImage.astro';
+
+interface ServiceCard {
+  _id?: string;
+  title?: string | null;
+  slug?: string | null;
+  lead?: string | null;
+  heroImage?: { asset?: { _ref?: string } | null; alt?: string | null } | null;
+}
+
+interface Props {
+  heading?: string | null | undefined;
+  lead?: string | null | undefined;
+  services?: readonly (ServiceCard | null)[] | null | undefined;
+}
+
+const props = Astro.props as Props;
+const services = (props.services ?? []).filter((s): s is ServiceCard =>
+  Boolean(s?.title && s?.slug),
+);
+
+const tints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'bg-mint-50'];
+---
+
+<section class="bg-paper-soft py-20">
+  <Container size="xl">
+    <Reveal tag="div" class="max-w-2xl">
+      {
+        props.heading && (
+          <Heading level={2} visual="display">
+            {props.heading}
+          </Heading>
+        )
+      }
+      {props.lead && <p class="text-ink-soft mt-4 text-lg">{props.lead}</p>}
+    </Reveal>
+    {
+      services.length > 0 && (
+        <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {services.map((sv, idx) => (
+            <Reveal tag="li" delay={Math.min(idx, 5) * 60}>
+              <a
+                href={`/servicios/${sv.slug}`}
+                class:list={[
+                  'block h-full rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1',
+                  tints[idx % tints.length],
+                ]}
+              >
+                {sv.heroImage?.asset?._ref && (
+                  <div class="mb-5 overflow-hidden rounded-xl">
+                    <SanityImage
+                      image={sv.heroImage}
+                      width={480}
+                      height={300}
+                      fallbackAlt={sv.title ?? 'Servicio'}
+                      class="h-40 w-full object-cover"
+                    />
+                  </div>
+                )}
+                <Heading level={3} visual="h3" class="font-display">
+                  {sv.title}
+                </Heading>
+                {sv.lead && <p class="text-ink-soft mt-3 text-sm">{sv.lead}</p>}
+                <span class="text-ink mt-5 inline-flex items-center gap-1 text-sm font-semibold">
+                  Ver detalle <span aria-hidden="true">→</span>
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </ul>
+      )
+    }
+  </Container>
+</section>

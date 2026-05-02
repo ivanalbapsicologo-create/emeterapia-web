@@ -1,0 +1,149 @@
+---
+// Renderiza PortableText (cuerpo de servicios, posts, FAQ, secciones de
+// landing) como HTML semántico con clases de marca. La conversión ocurre
+// en build (SSG), no envía JS al cliente.
+
+import { toHTML, type PortableTextOptions } from '@portabletext/to-html';
+import { urlFor } from '../../../sanity/lib/image';
+
+interface Props {
+  value: unknown;
+  /** Tono visual: paper (defecto, sobre fondo claro) o paper-on-dark. */
+  tone?: 'paper' | 'paper-on-dark';
+  /** Clases extra para el contenedor. */
+  class?: string;
+}
+
+const { value, tone = 'paper', class: className = '' } = Astro.props as Props;
+
+if (!value) {
+  // Si Sanity devuelve null/undefined, no renderizamos nada (empty state).
+}
+
+const components: PortableTextOptions['components'] = {
+  block: {
+    normal: ({ children }) => `<p class="eme-pt__p">${children}</p>`,
+    h2: ({ children }) =>
+      `<h2 class="eme-pt__h2 font-display text-3xl font-semibold mt-12 mb-4">${children}</h2>`,
+    h3: ({ children }) =>
+      `<h3 class="eme-pt__h3 font-display text-2xl font-semibold mt-10 mb-3">${children}</h3>`,
+    h4: ({ children }) => `<h4 class="eme-pt__h4 text-xl font-semibold mt-8 mb-3">${children}</h4>`,
+    blockquote: ({ children }) =>
+      `<blockquote class="eme-pt__quote border-l-4 pl-5 italic my-6">${children}</blockquote>`,
+  },
+  list: {
+    bullet: ({ children }) => `<ul class="eme-pt__ul">${children}</ul>`,
+    number: ({ children }) => `<ol class="eme-pt__ol">${children}</ol>`,
+  },
+  listItem: {
+    bullet: ({ children }) => `<li>${children}</li>`,
+    number: ({ children }) => `<li>${children}</li>`,
+  },
+  marks: {
+    strong: ({ children }) => `<strong>${children}</strong>`,
+    em: ({ children }) => `<em>${children}</em>`,
+    code: ({ children }) =>
+      `<code class="eme-pt__code px-1.5 py-0.5 rounded text-sm">${children}</code>`,
+    link: ({ children, value: mark }) => {
+      const href = (mark as { href?: string } | undefined)?.href ?? '#';
+      const isExternal = /^https?:\/\//.test(href);
+      const rel = isExternal ? ' rel="noopener noreferrer"' : '';
+      const target = isExternal ? ' target="_blank"' : '';
+      return `<a class="eme-pt__a" href="${href}"${rel}${target}>${children}</a>`;
+    },
+  },
+  types: {
+    image: ({ value: imgValue }) => {
+      const v = imgValue as { asset?: { _ref?: string }; alt?: string; caption?: string };
+      if (!v?.asset?._ref) return '';
+      const url = urlFor(v).width(1200).fit('max').auto('format').url();
+      const alt = (v.alt ?? '').replace(/"/g, '&quot;');
+      const caption = v.caption
+        ? `<figcaption class="eme-pt__caption text-sm text-ink-muted mt-2">${v.caption.replace(/</g, '&lt;')}</figcaption>`
+        : '';
+      return `<figure class="eme-pt__figure my-8"><img src="${url}" alt="${alt}" loading="lazy" decoding="async" class="rounded-2xl w-full" />${caption}</figure>`;
+    },
+  },
+};
+
+const html = value ? toHTML(value as Parameters<typeof toHTML>[0], { components }) : '';
+---
+
+{html && <div class:list={['eme-pt', `eme-pt--${tone}`, className]} set:html={html} />}
+
+<style is:global>
+  .eme-pt {
+    font-size: var(--text-lg);
+    line-height: 1.7;
+  }
+
+  .eme-pt--paper {
+    color: var(--color-ink-soft);
+  }
+  .eme-pt--paper h2,
+  .eme-pt--paper h3,
+  .eme-pt--paper h4,
+  .eme-pt--paper strong {
+    color: var(--color-ink);
+  }
+  .eme-pt--paper .eme-pt__a {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .eme-pt--paper .eme-pt__a:hover {
+    color: var(--color-brand-800);
+  }
+  .eme-pt--paper .eme-pt__quote {
+    border-color: var(--color-accent-400);
+    color: var(--color-ink);
+  }
+  .eme-pt--paper .eme-pt__code {
+    background: var(--color-paper-soft);
+    color: var(--color-accent-700);
+  }
+
+  .eme-pt--paper-on-dark {
+    color: rgba(253, 252, 250, 0.85); /* paper @ 85% */
+  }
+  .eme-pt--paper-on-dark h2,
+  .eme-pt--paper-on-dark h3,
+  .eme-pt--paper-on-dark h4,
+  .eme-pt--paper-on-dark strong {
+    color: var(--color-paper);
+  }
+  .eme-pt--paper-on-dark .eme-pt__a {
+    color: var(--color-sun-300);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+  .eme-pt--paper-on-dark .eme-pt__a:hover {
+    color: var(--color-sun-200);
+  }
+  .eme-pt--paper-on-dark .eme-pt__quote {
+    border-color: var(--color-sun-400);
+    color: var(--color-paper);
+  }
+
+  .eme-pt__p + .eme-pt__p {
+    margin-top: 1.25em;
+  }
+
+  .eme-pt__ul,
+  .eme-pt__ol {
+    margin: 1em 0;
+    padding-left: 1.5em;
+  }
+  .eme-pt__ul {
+    list-style: disc;
+  }
+  .eme-pt__ol {
+    list-style: decimal;
+  }
+  .eme-pt__ul li,
+  .eme-pt__ol li {
+    margin: 0.4em 0;
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+// Layout compartido por las 4 landings locales. Centraliza el fetch a Sanity
+// y el render de secciones modulares para que cada page sea una sola línea.
+
+import BaseLayout from '@layouts/BaseLayout.astro';
+import LandingSections from '@components/sections/landing/SectionsRoot.astro';
+import { getLandingByLocality } from '@lib/sanity';
+import { localBusinessJsonLd } from '@lib/seo';
+
+interface Props {
+  /** Valor del enum `locality` en el schema de Sanity. */
+  locality: 'bormujos' | 'aljarafe' | 'sevilla' | 'online' | 'peritaje';
+  /** Path canónico de la landing (ej: /psicologo-bormujos). */
+  path: string;
+  /** Título por defecto si no hay landing en Sanity todavía. */
+  fallbackTitle: string;
+  /** Descripción por defecto si no hay landing en Sanity todavía. */
+  fallbackDescription: string;
+}
+
+const { locality, path, fallbackTitle, fallbackDescription } = Astro.props as Props;
+const landing = await getLandingByLocality(locality);
+
+const seo = {
+  title: landing?.seo?.metaTitle ?? landing?.title ?? fallbackTitle,
+  description: landing?.seo?.metaDescription ?? fallbackDescription,
+  path,
+};
+---
+
+<BaseLayout seo={seo} jsonLd={localBusinessJsonLd()}>
+  {
+    landing ? (
+      <LandingSections sections={landing.sections} />
+    ) : (
+      <section class="py-32">
+        <div class="text-center">
+          <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
+            En construcción
+          </p>
+          <h1 class="font-display mt-4 text-4xl font-semibold">{fallbackTitle}</h1>
+          <p class="text-ink-soft mx-auto mt-4 max-w-xl text-lg">
+            Esta landing está siendo cargada desde el CMS. Vuelve en breve.
+          </p>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
