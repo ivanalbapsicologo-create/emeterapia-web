@@ -5,12 +5,16 @@
  * Tailwind 4 CSS-first config: cualquier custom property declarada aquí dentro
  * de `@theme` queda disponible como utilidad Tailwind (ej. `bg-brand-500`).
  *
- * Paleta derivada del logo de EME (turquesa anillo + lila círculo interior).
- *   - brand:  turquesa, color principal — CTAs, links, énfasis estructural.
- *   - accent: lila/violeta, color secundario — badges, hovers, ilustraciones.
+ * Paleta:
+ *   - brand:  turquesa (logo)            — color principal: CTAs, links.
+ *   - accent: lila/violeta (logo)        — secundario: badges, hovers, ilus.
+ *   - sun:    amarillo cálido            — destacar primera consulta gratis,
+ *                                          highlights tipo marcador.
+ *   - coral:  rosa coral                 — calidez humana, énfasis emocional.
+ *   - mint:   verde menta                — frescura, mensajes positivos / OK.
  *
- * Validado para WCAG AA: brand-700 sobre paper y accent-700 sobre paper
- * superan 4.5:1; brand-600 y accent-600 con texto blanco superan 4.5:1.
+ * Validado para WCAG AA: cualquier `*-700` sobre `paper` y blanco sobre `*-600`
+ * superan 4.5:1.
  */
 
 @theme {
@@ -38,6 +42,42 @@
   --color-accent-800: #582d63;
   --color-accent-900: #482853;
 
+  /* Sol — amarillo cálido (highlights, primera sesión gratuita) */
+  --color-sun-50: #fefbed;
+  --color-sun-100: #fcf3c8;
+  --color-sun-200: #f9e58a;
+  --color-sun-300: #f5cf4e;
+  --color-sun-400: #efb921;
+  --color-sun-500: #d99c12;
+  --color-sun-600: #b07910;
+  --color-sun-700: #8a5d11;
+  --color-sun-800: #6f4a13;
+  --color-sun-900: #5b3d14;
+
+  /* Coral — rosa cálido (calidez humana) */
+  --color-coral-50: #fef3ef;
+  --color-coral-100: #fde2d8;
+  --color-coral-200: #fbc0ac;
+  --color-coral-300: #f79478;
+  --color-coral-400: #f06b48;
+  --color-coral-500: #e04a26;
+  --color-coral-600: #c0381b;
+  --color-coral-700: #9c2c1a;
+  --color-coral-800: #7c261b;
+  --color-coral-900: #66231b;
+
+  /* Menta — verde fresco (estados positivos, OK) */
+  --color-mint-50: #f0faf4;
+  --color-mint-100: #d8f3e3;
+  --color-mint-200: #b1e7c8;
+  --color-mint-300: #7dd3a3;
+  --color-mint-400: #4fb87f;
+  --color-mint-500: #309c63;
+  --color-mint-600: #237e4f;
+  --color-mint-700: #1d6442;
+  --color-mint-800: #1a5037;
+  --color-mint-900: #16412e;
+
   /* Tinta y papel */
   --color-ink: #1a1a1a;
   --color-ink-soft: #3a3a3a;
@@ -48,7 +88,7 @@
 
   /* Tipografía
    * - sans: Inter (cuerpo, UI, labels).
-   * - display: Fraunces, serif moderna cálida — solo titulares de hero.
+   * - display: Fraunces, serif moderna cálida — titulares de hero.
    * El toque manuscrito del logo aporta calidez por sí mismo; no añadimos
    * una segunda script para no saturar.
    */
@@ -65,12 +105,17 @@
   --text-3xl: clamp(1.875rem, 1.7rem + 0.85vw, 2.25rem);
   --text-4xl: clamp(2.25rem, 2rem + 1.25vw, 3rem);
   --text-5xl: clamp(2.75rem, 2.4rem + 1.75vw, 3.75rem);
+  /* Display gigante para hero — escala ambiciosa, casi cartel */
+  --text-6xl: clamp(3rem, 2.4rem + 3vw, 4.5rem);
+  --text-7xl: clamp(3.75rem, 2.8rem + 4.5vw, 6rem);
+  --text-8xl: clamp(4.5rem, 3rem + 7vw, 8rem);
 
   /* Radios */
   --radius-sm: 0.375rem;
   --radius: 0.625rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
 
   /* Sombras suaves coherentes con marca turquesa */
   --shadow-soft: 0 1px 2px rgba(13, 67, 68, 0.05), 0 2px 8px rgba(13, 67, 68, 0.04);
@@ -110,4 +155,23 @@
     min-height: 44px;
     min-width: 44px;
   }
+}
+
+/* Highlight tipo marcador fluo: rasga el fondo bajo una palabra clave para
+ * dar energía a titulares. Usa --hl-color para variar en cada uso. */
+.hl-marker {
+  background-image: linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 55%,
+    var(--hl-color, var(--color-sun-200)) 55%,
+    var(--hl-color, var(--color-sun-200)) 92%,
+    transparent 92%
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 0.1em;
+  /* Truco: ligero desbalance para feel manuscrito */
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }

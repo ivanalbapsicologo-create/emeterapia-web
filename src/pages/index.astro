@@ -3,7 +3,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
 import Button from '@components/ui/Button.astro';
-import Card from '@components/ui/Card.astro';
 import Reveal from '@components/ui/Reveal.astro';
 import { SERVICES, SITE } from '@lib/site';
 import { localBusinessJsonLd } from '@lib/seo';
@@ -14,61 +13,202 @@ const seo = {
     'EME Psicología, clínica en Bormujos (Sevilla) y online en toda España. Terapia individual, pareja, familiar, infantojuvenil, EMDR y peritaje psicológico forense.',
   path: '/',
 };
+
+// Rotación de fondos suaves para las cards de servicio.
+const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'bg-mint-50'];
 ---
 
 <BaseLayout seo={seo} jsonLd={localBusinessJsonLd()}>
-  <section class="py-16 md:py-24">
-    <Container size="xl">
-      <div class="max-w-3xl">
-        <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
-          {SITE.address.city}, {SITE.address.region} · Online en toda España
-        </p>
-        <Heading level={1} visual="display" class="mt-4">
-          {SITE.tagline}
-        </Heading>
-        <p class="text-ink-soft mt-6 text-lg">
-          Acompañamiento profesional con un enfoque que se ajusta a lo que necesitas. Trabajamos a
-          tu ritmo, sin recetas universales, en sesión presencial o por videollamada.
-        </p>
-        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <Button href="/agenda-tu-cita" size="lg" data-event="cta-click">Pedir cita</Button>
-          <Button href="/equipo" variant="secondary" size="lg">Conocer al equipo</Button>
+  {/* HERO ----------------------------------------------------------------- */}
+  <section class="relative overflow-hidden pt-10 pb-20 md:pt-16 md:pb-32">
+    {/* Blobs orgánicos de fondo */}
+    <svg
+      class="pointer-events-none absolute -top-24 -right-32 h-[36rem] w-[36rem] opacity-60"
+      viewBox="0 0 200 200"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        fill="var(--color-accent-100)"
+        d="M44.6,-66.5C57.1,-58.4,65.7,-43.8,71.4,-28.4C77,-13,79.6,3.2,75.7,17.7C71.8,32.2,61.4,45,48.5,55C35.7,65,20.4,72.3,3.7,68.5C-13,64.6,-31.2,49.7,-44.5,33.4C-57.9,17.1,-66.4,-0.5,-65.2,-17.5C-64.1,-34.6,-53.3,-51.1,-39,-59.7C-24.7,-68.3,-12.4,-69,-0.3,-68.5C11.7,-68,32.1,-74.7,44.6,-66.5Z"
+        transform="translate(100 100)"></path>
+    </svg>
+    <svg
+      class="pointer-events-none absolute -bottom-32 -left-24 h-[30rem] w-[30rem] opacity-50"
+      viewBox="0 0 200 200"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        fill="var(--color-sun-100)"
+        d="M37.6,-52.7C49.1,-43.1,58.7,-31.8,64.5,-18C70.3,-4.2,72.4,12.1,67.1,25.9C61.8,39.7,49.1,51,34.7,57.6C20.3,64.2,4.3,66.1,-11.3,63.2C-26.9,60.3,-42.1,52.6,-52.6,40.7C-63,28.8,-68.6,12.7,-68.4,-3.3C-68.2,-19.4,-62.2,-35.5,-51.4,-45.8C-40.6,-56.1,-25,-60.5,-10.6,-58.6C3.7,-56.7,26,-62.2,37.6,-52.7Z"
+        transform="translate(100 100)"></path>
+    </svg>
+
+    <Container size="xl" class="relative">
+      <div class="grid gap-10 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-7">
+          <p
+            class="bg-mint-100 text-mint-800 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium"
+          >
+            <span class="bg-mint-500 inline-block h-2 w-2 rounded-full"></span>
+            Primera sesión gratuita · 30 min
+          </p>
+          <Heading level={1} visual="hero" class="mt-6">
+            Psicología que se ajusta a
+            <span class="hl-marker" style="--hl-color: var(--color-coral-200);">ti</span>.
+          </Heading>
+          <p class="text-ink-soft mt-7 max-w-xl text-lg md:text-xl">
+            Acompañamiento profesional con un enfoque que se ajusta a lo que necesitas. Trabajamos a
+            tu ritmo, sin recetas universales, en sesión presencial en {SITE.address.city} o por videollamada
+            en toda España.
+          </p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Button href="/agenda-tu-cita" size="lg" data-event="cta-click">
+              Pedir cita ahora
+            </Button>
+            <Button href="/equipo" variant="secondary" size="lg">Conocer al equipo</Button>
+          </div>
+          <ul class="text-ink-muted mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+            <li class="flex items-center gap-2">
+              <span class="bg-brand-500 inline-block h-1.5 w-1.5 rounded-full"></span>
+              Bormujos · Aljarafe
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="bg-accent-500 inline-block h-1.5 w-1.5 rounded-full"></span>
+              Online toda España
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="bg-coral-500 inline-block h-1.5 w-1.5 rounded-full"></span>
+              Adultos · Pareja · Niños
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            {/* Anillo lila orgánico detrás del logo */}
+            <div
+              class="from-accent-200 to-brand-200 absolute inset-0 -rotate-6 rounded-[42%] bg-gradient-to-br opacity-60 blur-2xl"
+              aria-hidden="true"
+            >
+            </div>
+            <img
+              src="/logo-full.png"
+              alt=""
+              width="568"
+              height="540"
+              class="relative mx-auto w-full max-w-[280px] md:max-w-none"
+              loading="eager"
+              decoding="async"
+            />
+          </div>
         </div>
       </div>
     </Container>
   </section>
 
-  <section class="py-16">
+  {/* SERVICIOS ------------------------------------------------------------ */}
+  <section class="py-20">
     <Container size="xl">
-      <Reveal tag="div">
-        <Heading level={2}>Áreas de trabajo</Heading>
-        <p class="text-ink-soft mt-3 max-w-2xl">
+      <Reveal tag="div" class="max-w-2xl">
+        <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
+          En qué te acompañamos
+        </p>
+        <Heading level={2} visual="display" class="mt-3"> Áreas de trabajo. </Heading>
+        <p class="text-ink-soft mt-4 text-lg">
           Especialidades que cubrimos en presencial y en consulta online. Si tienes dudas sobre cuál
           encaja con tu situación, te orientamos en la primera llamada sin compromiso.
         </p>
       </Reveal>
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {
           SERVICES.map((service, idx) => (
             <Reveal tag="li" delay={Math.min(idx, 5) * 60}>
-              <Card padding="lg" elevation="soft" as="article">
-                <Heading level={3} visual="h4">
+              <a
+                href={`/servicios/${service.slug}`}
+                class={`block h-full rounded-2xl p-7 transition-transform duration-300 hover:-translate-y-1 ${cardTints[idx % cardTints.length]}`}
+              >
+                <Heading level={3} visual="h3" class="font-display">
                   {service.label}
                 </Heading>
                 <p class="text-ink-soft mt-3 text-sm">
                   Más información sobre cómo trabajamos esta especialidad.
                 </p>
-                <a
-                  href={`/servicios/${service.slug}`}
-                  class="text-brand-700 hover:text-brand-800 mt-4 inline-block text-sm font-medium"
-                >
-                  Ver detalle →
-                </a>
-              </Card>
+                <span class="text-ink mt-5 inline-flex items-center gap-1 text-sm font-semibold">
+                  Ver detalle <span aria-hidden="true">→</span>
+                </span>
+              </a>
             </Reveal>
           ))
         }
       </ul>
+    </Container>
+  </section>
+
+  {/* BLOQUE OSCURO — POR QUÉ EME ----------------------------------------- */}
+  <section class="bg-brand-800 text-paper relative overflow-hidden py-20">
+    <svg
+      class="pointer-events-none absolute -top-20 -right-20 h-[24rem] w-[24rem] opacity-20"
+      viewBox="0 0 200 200"
+      aria-hidden="true"
+    >
+      <path
+        fill="var(--color-accent-400)"
+        d="M44.6,-66.5C57.1,-58.4,65.7,-43.8,71.4,-28.4C77,-13,79.6,3.2,75.7,17.7C71.8,32.2,61.4,45,48.5,55C35.7,65,20.4,72.3,3.7,68.5C-13,64.6,-31.2,49.7,-44.5,33.4C-57.9,17.1,-66.4,-0.5,-65.2,-17.5C-64.1,-34.6,-53.3,-51.1,-39,-59.7C-24.7,-68.3,-12.4,-69,-0.3,-68.5C11.7,-68,32.1,-74.7,44.6,-66.5Z"
+        transform="translate(100 100)"></path>
+    </svg>
+    <Container size="xl" class="relative">
+      <Reveal tag="div" class="max-w-3xl">
+        <p class="text-sun-300 text-sm font-semibold tracking-wide uppercase">Por qué EME</p>
+        <Heading level={2} visual="display" class="text-paper mt-3">
+          No somos un protocolo. Somos
+          <span class="hl-marker" style="--hl-color: var(--color-sun-400);">tu</span>
+          equipo.
+        </Heading>
+        <p class="text-paper/80 mt-5 text-lg">
+          Cada persona que entra por la puerta es distinta. Por eso ajustamos el enfoque terapéutico
+          a tu situación: cognitivo-conductual, sistémico, EMDR, perspectiva de género o lo que tu
+          proceso necesite. Te explicamos qué hacemos, por qué, y cuánto va a durar.
+        </p>
+      </Reveal>
+      <div class="mt-12 grid gap-6 sm:grid-cols-3">
+        {
+          [
+            { kpi: '10+', label: 'años acompañando procesos' },
+            { kpi: '5', label: 'universidades que confían en EME' },
+            { kpi: '100%', label: 'sesiones adaptadas a ti' },
+          ].map((stat, idx) => (
+            <Reveal tag="div" delay={idx * 80}>
+              <p class="text-sun-300 font-display text-5xl font-semibold">{stat.kpi}</p>
+              <p class="text-paper/80 mt-2 text-sm">{stat.label}</p>
+            </Reveal>
+          ))
+        }
+      </div>
+    </Container>
+  </section>
+
+  {/* CTA FINAL ----------------------------------------------------------- */}
+  <section class="py-20">
+    <Container size="xl">
+      <Reveal tag="div" class="bg-coral-50 relative overflow-hidden rounded-3xl p-10 md:p-16">
+        <div class="grid gap-8 md:grid-cols-2 md:items-center">
+          <div>
+            <Heading level={2} visual="display" class="font-display"> ¿Hablamos? </Heading>
+            <p class="text-ink-soft mt-4 text-lg">
+              Reserva una primera sesión gratuita de 30 minutos. Sin compromiso. Vemos juntos qué
+              necesitas y si encajamos.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3 sm:flex-row md:justify-end">
+            <Button href="/agenda-tu-cita" size="lg" data-event="cta-click">
+              Pedir cita ahora
+            </Button>
+            <Button href={`tel:${SITE.phoneE164}`} variant="secondary" size="lg"> Llamar </Button>
+          </div>
+        </div>
+      </Reveal>
     </Container>
   </section>
 </BaseLayout>

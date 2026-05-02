@@ -2,7 +2,7 @@
 import { cn } from '@lib/cn';
 
 type Level = 1 | 2 | 3 | 4 | 5 | 6;
-type Visual = 'display' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+type Visual = 'hero' | 'display' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
 
 interface Props {
   level: Level;
@@ -16,7 +16,8 @@ const { level, visual, class: className, id, balance = true } = Astro.props as P
 const Tag = `h${level}` as const;
 
 const visualMap: Record<Visual, string> = {
-  display: 'text-5xl font-semibold tracking-tight',
+  hero: 'font-display text-7xl md:text-8xl font-semibold leading-[0.95] tracking-tight',
+  display: 'font-display text-5xl md:text-6xl font-semibold leading-tight tracking-tight',
   h1: 'text-4xl font-semibold tracking-tight',
   h2: 'text-3xl font-semibold tracking-tight',
   h3: 'text-2xl font-semibold',

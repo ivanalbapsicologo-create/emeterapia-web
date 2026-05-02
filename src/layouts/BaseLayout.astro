@@ -9,6 +9,7 @@ import SkipLink from '@components/nav/SkipLink.astro';
 import Header from '@components/nav/Header.astro';
 import Footer from '@components/nav/Footer.astro';
 import StickyCTA from '@components/nav/StickyCTA.astro';
+import IntroSplash from '@components/ui/IntroSplash.astro';
 
 interface Props {
   seo: SeoProps;
@@ -73,6 +74,7 @@ const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
   </head>
   <body class="bg-paper text-ink min-h-screen antialiased">
     <SkipLink />
+    <IntroSplash />
     <Header />
     <main id="main-content">
       <slot />
