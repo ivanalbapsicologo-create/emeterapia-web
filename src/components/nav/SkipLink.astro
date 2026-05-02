@@ -1,0 +1,30 @@
+---
+interface Props {
+  targetId?: string;
+  label?: string;
+}
+
+const { targetId = 'main-content', label = 'Saltar al contenido' } = Astro.props as Props;
+---
+
+<a href={`#${targetId}`} class="skip-link">{label}</a>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translateY(-100%);
+    padding: 0.75rem 1rem;
+    background: var(--color-brand-700);
+    color: var(--color-paper);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0 0 var(--radius) 0;
+    z-index: 100;
+    transition: transform 150ms;
+  }
+  .skip-link:focus-visible {
+    transform: translateY(0);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+import { cn } from '@lib/cn';
+
+interface Props {
+  label: string;
+  htmlFor: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  class?: string;
+}
+
+const { label, htmlFor, hint, error, required = false, class: className } = Astro.props as Props;
+const hintId = hint ? `${htmlFor}-hint` : undefined;
+const errorId = error ? `${htmlFor}-error` : undefined;
+---
+
+<div
+  class={cn('flex flex-col gap-1.5', className)}
+  data-field-hint={hintId}
+  data-field-error={errorId}
+>
+  <label for={htmlFor} class="text-ink text-sm font-medium">
+    {label}
+    {
+      required && (
+        <span class="text-red-700" aria-hidden="true">
+          *
+        </span>
+      )
+    }
+  </label>
+
+  <slot />
+
+  {
+    hint && !error && (
+      <p id={hintId} class="text-ink-soft text-sm">
+        {hint}
+      </p>
+    )
+  }
+  {
+    error && (
+      <p id={errorId} class="text-sm text-red-700" role="alert">
+        {error}
+      </p>
+    )
+  }
+</div>

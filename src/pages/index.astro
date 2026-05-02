@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Button from '@components/ui/Button.astro';
+import Card from '@components/ui/Card.astro';
+import { SERVICES, SITE } from '@lib/site';
+import { localBusinessJsonLd } from '@lib/seo';
+
+const seo = {
+  title: 'Psicología en Bormujos y online',
+  description:
+    'EME Psicología, clínica en Bormujos (Sevilla) y online en toda España. Terapia individual, pareja, familiar, infantojuvenil, EMDR y peritaje psicológico forense.',
+  path: '/',
+};
+---
+
+<BaseLayout seo={seo} jsonLd={localBusinessJsonLd()}>
+  <section class="py-16 md:py-24">
+    <Container size="xl">
+      <div class="max-w-3xl">
+        <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
+          {SITE.address.city}, {SITE.address.region} · Online en toda España
+        </p>
+        <Heading level={1} visual="display" class="mt-4">
+          {SITE.tagline}
+        </Heading>
+        <p class="text-ink-soft mt-6 text-lg">
+          Acompañamiento profesional con un enfoque que se ajusta a lo que necesitas. Trabajamos a
+          tu ritmo, sin recetas universales, en sesión presencial o por videollamada.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button href="/agenda-tu-cita" size="lg" data-event="cta-click">Pedir cita</Button>
+          <Button href="/equipo" variant="secondary" size="lg">Conocer al equipo</Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-16">
+    <Container size="xl">
+      <Heading level={2}>Áreas de trabajo</Heading>
+      <p class="text-ink-soft mt-3 max-w-2xl">
+        Especialidades que cubrimos en presencial y en consulta online. Si tienes dudas sobre cuál
+        encaja con tu situación, te orientamos en la primera llamada sin compromiso.
+      </p>
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          SERVICES.map((service) => (
+            <li>
+              <Card padding="lg" elevation="soft" as="article">
+                <Heading level={3} visual="h4">
+                  {service.label}
+                </Heading>
+                <p class="text-ink-soft mt-3 text-sm">
+                  Más información sobre cómo trabajamos esta especialidad.
+                </p>
+                <a
+                  href={`/servicios/${service.slug}`}
+                  class="text-brand-700 hover:text-brand-800 mt-4 inline-block text-sm font-medium"
+                >
+                  Ver detalle →
+                </a>
+              </Card>
+            </li>
+          ))
+        }
+      </ul>
+    </Container>
+  </section>
+</BaseLayout>

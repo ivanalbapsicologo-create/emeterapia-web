@@ -1,0 +1,72 @@
+---
+import { cn } from '@lib/cn';
+
+interface Option {
+  value: string;
+  label: string;
+}
+
+interface Props {
+  id: string;
+  name: string;
+  options: readonly Option[];
+  value?: string;
+  required?: boolean;
+  disabled?: boolean;
+  describedBy?: string;
+  invalid?: boolean;
+  class?: string;
+  placeholder?: string;
+}
+
+const {
+  id,
+  name,
+  options,
+  value,
+  required = false,
+  disabled = false,
+  describedBy,
+  invalid = false,
+  class: className,
+  placeholder,
+} = Astro.props as Props;
+
+const cls = cn(
+  'w-full appearance-none rounded-lg border bg-paper px-3.5 pr-10 py-2.5 text-base text-ink',
+  'transition-colors duration-150',
+  invalid
+    ? 'border-red-700 focus-visible:border-red-700'
+    : 'border-line focus-visible:border-brand-600',
+  'disabled:bg-brand-50 disabled:cursor-not-allowed',
+  'min-h-11',
+  // chevron via background-image
+  'bg-[url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2212%22%20height%3D%2212%22%20viewBox%3D%220%200%2012%2012%22%3E%3Cpath%20d%3D%22M2%204l4%204%204-4%22%20stroke%3D%22%236f5239%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E")] bg-no-repeat bg-[right_0.875rem_center]',
+  className,
+);
+---
+
+<select
+  id={id}
+  name={name}
+  class={cls}
+  required={required}
+  disabled={disabled}
+  aria-describedby={describedBy}
+  aria-invalid={invalid ? 'true' : undefined}
+>
+  {
+    placeholder && (
+      <option value="" disabled selected={!value}>
+        {placeholder}
+      </option>
+    )
+  }
+  {
+    options.map((opt) => (
+      <option value={opt.value} selected={opt.value === value}>
+        {opt.label}
+      </option>
+    ))
+  }
+</select>

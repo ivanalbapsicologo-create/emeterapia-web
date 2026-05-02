@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /_
+Disallow: /design-system
 
 Sitemap: https://emeterapia.es/sitemap-index.xml

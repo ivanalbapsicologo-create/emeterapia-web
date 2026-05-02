@@ -1,0 +1,41 @@
+---
+import { cn } from '@lib/cn';
+
+type Padding = 'none' | 'sm' | 'md' | 'lg';
+type Elevation = 'none' | 'soft' | 'lifted';
+
+interface Props {
+  padding?: Padding;
+  elevation?: Elevation;
+  as?: 'div' | 'article' | 'section' | 'li';
+  class?: string;
+  id?: string;
+}
+
+const {
+  padding = 'md',
+  elevation = 'soft',
+  as: Tag = 'div',
+  class: className,
+  id,
+} = Astro.props as Props;
+
+const paddings: Record<Padding, string> = {
+  none: '',
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
+};
+
+const elevations: Record<Elevation, string> = {
+  none: 'border border-line',
+  soft: 'shadow-soft border border-line/60',
+  lifted: 'shadow-lifted border border-line/40',
+};
+
+const cls = cn('bg-paper rounded-xl', paddings[padding], elevations[elevation], className);
+---
+
+<Tag class={cls} id={id}>
+  <slot />
+</Tag>

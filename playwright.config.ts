@@ -18,6 +18,10 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
+  // Tres viewports en Chromium. Mantenemos `isMobile: true` solo en 375 para
+  // disparar el `@media (pointer: coarse)` y reglas táctiles. Tablet y desktop
+  // se simulan con Desktop Chrome reescalado — nos importa el layout, no las
+  // particularidades de Safari/iPadOS (eso entrará en QA manual antes del lanzamiento).
   projects: [
     {
       name: 'mobile-375',
@@ -25,7 +29,7 @@ export default defineConfig({
     },
     {
       name: 'tablet-768',
-      use: { ...devices['iPad (gen 7)'], viewport: { width: 768, height: 1024 } },
+      use: { ...devices['Desktop Chrome'], viewport: { width: 768, height: 1024 } },
     },
     {
       name: 'desktop-1280',

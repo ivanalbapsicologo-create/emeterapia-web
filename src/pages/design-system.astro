@@ -1,0 +1,165 @@
+---
+/**
+ * Página de showcase del sistema de diseño.
+ * - `noindex` activo en SEO (ver `seo` más abajo).
+ * - Bloqueada por `public/robots.txt` (`Disallow: /design-system`).
+ * - Excluida del sitemap (`astro.config.mjs#sitemap.filter`).
+ * Usada por los tests E2E de Playwright para validar render en 3 viewports.
+ * No enlazar desde producción.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import Heading from '@components/ui/Heading.astro';
+import Button from '@components/ui/Button.astro';
+import Card from '@components/ui/Card.astro';
+import Field from '@components/ui/Field.astro';
+import Input from '@components/ui/Input.astro';
+import Textarea from '@components/ui/Textarea.astro';
+import Select from '@components/ui/Select.astro';
+import Prose from '@components/ui/Prose.astro';
+
+const seo = {
+  title: 'Design system (interno)',
+  description: 'Showcase de primitivos UI. Solo uso interno.',
+  path: '/design-system',
+  noindex: true,
+};
+
+const selectOptions = [
+  { value: 'individual', label: 'Terapia individual' },
+  { value: 'pareja', label: 'Terapia de pareja' },
+  { value: 'familiar', label: 'Terapia familiar' },
+];
+---
+
+<BaseLayout seo={seo} hideStickyCta>
+  <Container size="lg" as="section">
+    <div class="py-12">
+      <Heading level={1}>Design system</Heading>
+      <p class="text-ink-soft mt-3">
+        Showcase interno de los primitivos UI. Las pruebas Playwright recorren esta página en 375 /
+        768 / 1280 px.
+      </p>
+    </div>
+
+    <section class="border-line border-t py-12" data-testid="section-buttons">
+      <Heading level={2} visual="h3">Buttons</Heading>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <Button size="sm">Small</Button>
+        <Button size="md">Medium</Button>
+        <Button size="lg">Large</Button>
+      </div>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <Button disabled>Disabled</Button>
+        <Button href="/agenda-tu-cita">Como anchor</Button>
+        <Button fullWidth class="sm:max-w-xs">Full width</Button>
+      </div>
+    </section>
+
+    <section class="border-line border-t py-12" data-testid="section-headings">
+      <Heading level={2} visual="h3">Headings</Heading>
+      <div class="mt-6 space-y-3">
+        <Heading level={3} visual="display">Display</Heading>
+        <Heading level={3} visual="h1">Heading 1</Heading>
+        <Heading level={3} visual="h2">Heading 2</Heading>
+        <Heading level={3} visual="h3">Heading 3</Heading>
+        <Heading level={3} visual="h4">Heading 4</Heading>
+        <Heading level={3} visual="h5">Heading 5</Heading>
+        <Heading level={3} visual="h6">Heading 6</Heading>
+      </div>
+    </section>
+
+    <section class="border-line border-t py-12" data-testid="section-cards">
+      <Heading level={2} visual="h3">Cards</Heading>
+      <div class="mt-6 grid gap-4 sm:grid-cols-3">
+        <Card padding="md" elevation="none">
+          <Heading level={3} visual="h5">No elevation</Heading>
+          <p class="text-ink-soft mt-2 text-sm">Card con borde sin sombra.</p>
+        </Card>
+        <Card padding="md" elevation="soft">
+          <Heading level={3} visual="h5">Soft</Heading>
+          <p class="text-ink-soft mt-2 text-sm">Sombra sutil.</p>
+        </Card>
+        <Card padding="md" elevation="lifted">
+          <Heading level={3} visual="h5">Lifted</Heading>
+          <p class="text-ink-soft mt-2 text-sm">Sombra elevada para énfasis.</p>
+        </Card>
+      </div>
+    </section>
+
+    <section class="border-line border-t py-12" data-testid="section-forms">
+      <Heading level={2} visual="h3">Form controls</Heading>
+      <form class="mt-6 grid gap-5 sm:max-w-md">
+        <Field label="Nombre" htmlFor="ds-name" required>
+          <Input id="ds-name" name="name" autocomplete="name" required />
+        </Field>
+        <Field label="Email" htmlFor="ds-email" hint="No compartiremos tu email." required>
+          <Input
+            id="ds-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            required
+            describedBy="ds-email-hint"
+          />
+        </Field>
+        <Field label="Teléfono" htmlFor="ds-phone">
+          <Input id="ds-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" />
+        </Field>
+        <Field label="Servicio de interés" htmlFor="ds-service">
+          <Select
+            id="ds-service"
+            name="service"
+            options={selectOptions}
+            placeholder="Selecciona…"
+          />
+        </Field>
+        <Field
+          label="Mensaje"
+          htmlFor="ds-message"
+          hint="Cuéntanos brevemente cómo podemos ayudar."
+        >
+          <Textarea id="ds-message" name="message" rows={4} describedBy="ds-message-hint" />
+        </Field>
+        <Field label="Email con error" htmlFor="ds-email-err" error="Introduce un email válido.">
+          <Input
+            id="ds-email-err"
+            name="emailErr"
+            type="email"
+            invalid
+            value="no-es-un-email"
+            describedBy="ds-email-err-error"
+          />
+        </Field>
+        <Button type="submit" fullWidth>Enviar</Button>
+      </form>
+    </section>
+
+    <section class="border-line border-t py-12" data-testid="section-prose">
+      <Heading level={2} visual="h3">Prose</Heading>
+      <Prose class="mt-6">
+        <p>
+          La terapia es un espacio para entender lo que te pasa y construir herramientas que encajen
+          con tu vida. No hay un guion fijo: cada proceso se adapta a la persona.
+        </p>
+        <h2>Cómo trabajamos</h2>
+        <p>
+          Nuestra metodología combina <strong>enfoques basados en evidencia</strong> con una mirada cercana.
+        </p>
+        <ul>
+          <li>Primera consulta orientativa.</li>
+          <li>Plan de trabajo conjunto.</li>
+          <li>Sesiones de seguimiento al ritmo que necesites.</li>
+        </ul>
+        <blockquote>
+          “Trabajamos a tu ritmo, con un enfoque que se ajusta a lo que necesitas.”
+        </blockquote>
+      </Prose>
+    </section>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,56 @@
+---
+import Container from '@components/ui/Container.astro';
+import { SITE, SERVICES } from '@lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-line bg-brand-50/50 text-ink-soft mt-24 border-t py-12">
+  <Container size="xl">
+    <div class="grid gap-10 md:grid-cols-4">
+      <div class="md:col-span-2">
+        <p class="text-ink text-base font-semibold">{SITE.name}</p>
+        <address class="mt-3 text-sm leading-relaxed not-italic">
+          {SITE.address.street}<br />
+          {SITE.address.postalCode}
+          {SITE.address.city} ({SITE.address.region})
+        </address>
+        <p class="mt-3 text-sm">
+          <a href={`mailto:${SITE.email}`} class="hover:text-brand-700">{SITE.email}</a><br />
+          <a href={`tel:${SITE.phoneE164}`} class="hover:text-brand-700">{SITE.phone}</a>
+        </p>
+      </div>
+
+      <div>
+        <p class="text-ink text-sm font-semibold">Servicios</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          {
+            SERVICES.slice(0, 6).map((s) => (
+              <li>
+                <a href={`/servicios/${s.slug}`} class="hover:text-brand-700">
+                  {s.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-ink text-sm font-semibold">Recursos</p>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="/equipo" class="hover:text-brand-700">Equipo</a></li>
+          <li><a href="/blog" class="hover:text-brand-700">Blog</a></li>
+          <li><a href="/agenda-tu-cita" class="hover:text-brand-700">Pedir cita</a></li>
+          <li><a href="/aviso-legal" class="hover:text-brand-700">Aviso legal</a></li>
+          <li><a href="/privacidad" class="hover:text-brand-700">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="border-line mt-10 border-t pt-6 text-xs">
+      © {year}
+      {SITE.name}. Todos los derechos reservados.
+    </p>
+  </Container>
+</footer>
