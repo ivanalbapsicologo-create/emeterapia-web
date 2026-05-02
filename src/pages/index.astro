@@ -4,6 +4,7 @@ import Container from '@components/ui/Container.astro';
 import Heading from '@components/ui/Heading.astro';
 import Button from '@components/ui/Button.astro';
 import Card from '@components/ui/Card.astro';
+import Reveal from '@components/ui/Reveal.astro';
 import { SERVICES, SITE } from '@lib/site';
 import { localBusinessJsonLd } from '@lib/seo';
 
@@ -39,15 +40,17 @@ const seo = {
 
   <section class="py-16">
     <Container size="xl">
-      <Heading level={2}>Áreas de trabajo</Heading>
-      <p class="text-ink-soft mt-3 max-w-2xl">
-        Especialidades que cubrimos en presencial y en consulta online. Si tienes dudas sobre cuál
-        encaja con tu situación, te orientamos en la primera llamada sin compromiso.
-      </p>
+      <Reveal tag="div">
+        <Heading level={2}>Áreas de trabajo</Heading>
+        <p class="text-ink-soft mt-3 max-w-2xl">
+          Especialidades que cubrimos en presencial y en consulta online. Si tienes dudas sobre cuál
+          encaja con tu situación, te orientamos en la primera llamada sin compromiso.
+        </p>
+      </Reveal>
       <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
-          SERVICES.map((service) => (
-            <li>
+          SERVICES.map((service, idx) => (
+            <Reveal tag="li" delay={Math.min(idx, 5) * 60}>
               <Card padding="lg" elevation="soft" as="article">
                 <Heading level={3} visual="h4">
                   {service.label}
@@ -62,7 +65,7 @@ const seo = {
                   Ver detalle →
                 </a>
               </Card>
-            </li>
+            </Reveal>
           ))
         }
       </ul>

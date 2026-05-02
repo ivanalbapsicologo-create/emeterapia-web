@@ -1,0 +1,147 @@
+---
+/**
+ * Logo de EME Psicología.
+ *
+ * Renderiza el logotipo oficial (`/logo-full.png`) con una animación de
+ * "pintado" en la primera carga de la sesión. El efecto se consigue con
+ * una `conic-gradient` como `mask-image`: el ángulo de la máscara se
+ * anima de 0° a 360°, revelando el logo como si una pincelada circular
+ * lo trazara.
+ *
+ * - La animación corre **una sola vez por sesión** (sessionStorage).
+ *   Si ya se ha visto, el logo aparece estático en navegaciones internas.
+ * - Respeta `prefers-reduced-motion` (animation-duration → 0.01ms via
+ *   regla global en tokens.css).
+ * - Si JS está desactivado, no animamos: el logo se ve igual de bien
+ *   gracias al fallback CSS.
+ *
+ * TODO[branding]: cuando llegue el SVG vectorial original del logo
+ * (de la diseñadora), sustituir el `<img>` por el SVG inline para
+ * poder animar trazos individuales con `stroke-dasharray`.
+ */
+
+interface Props {
+  /** Altura visual en px. El ancho se ajusta proporcionalmente. */
+  height?: number;
+  /** Etiqueta accesible (queda en `<img alt>`). */
+  alt?: string;
+  /** Forzar ejecución de la animación (ignora flag de sesión). */
+  forceAnimate?: boolean;
+  /** Clases extra para el contenedor. */
+  class?: string;
+}
+
+const {
+  height = 56,
+  alt = 'EME Psicología — Espacio Macarena Espigares',
+  forceAnimate = false,
+  class: className = '',
+} = Astro.props as Props;
+---
+
+<span
+  class:list={['eme-logo', className]}
+  style={`--logo-h:${height}px`}
+  data-force-animate={forceAnimate ? 'true' : undefined}
+>
+  <img
+    src="/logo-full.png"
+    alt={alt}
+    width="568"
+    height="540"
+    decoding="async"
+    fetchpriority="high"
+  />
+</span>
+
+<style>
+  .eme-logo {
+    display: inline-block;
+    position: relative;
+    line-height: 0;
+  }
+
+  .eme-logo img {
+    height: var(--logo-h);
+    width: auto;
+    display: block;
+  }
+
+  /* Estado animable: el JS añade `is-painting` en la primera carga.
+   * Sin la clase, el logo se muestra estático (fallback sin JS). */
+  .eme-logo.is-painting img {
+    /* Conic gradient como máscara: blanco = visible, transparente = oculto.
+     * El ángulo `--paint` se anima de 0deg a 360deg. */
+    mask-image: conic-gradient(
+      from -90deg,
+      black 0deg,
+      black var(--paint, 0deg),
+      transparent var(--paint, 0deg),
+      transparent 360deg
+    );
+    -webkit-mask-image: conic-gradient(
+      from -90deg,
+      black 0deg,
+      black var(--paint, 0deg),
+      transparent var(--paint, 0deg),
+      transparent 360deg
+    );
+    animation: eme-paint 1600ms cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  }
+
+  @property --paint {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  @keyframes eme-paint {
+    from {
+      --paint: 0deg;
+    }
+    to {
+      --paint: 360deg;
+    }
+  }
+
+  /* prefers-reduced-motion ya está cubierto globalmente en tokens.css
+   * (animation-duration: 0.01ms), pero aquí garantizamos visibilidad. */
+  @media (prefers-reduced-motion: reduce) {
+    .eme-logo.is-painting img {
+      mask-image: none;
+      -webkit-mask-image: none;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Activa la animación de pintado solo la primera vez por sesión.
+  // Marcamos al final del listener para no perder la animación si el
+  // usuario navega muy rápido.
+  const KEY = 'eme:logo-painted';
+
+  function paintOnce() {
+    const logos = document.querySelectorAll<HTMLElement>('.eme-logo');
+    if (logos.length === 0) return;
+
+    const force = Array.from(logos).some((el) => el.dataset.forceAnimate === 'true');
+    const alreadyPainted = sessionStorage.getItem(KEY) === '1';
+
+    if (alreadyPainted && !force) return;
+
+    logos.forEach((el) => {
+      el.classList.add('is-painting');
+      el.addEventListener(
+        'animationend',
+        () => {
+          sessionStorage.setItem(KEY, '1');
+        },
+        { once: true },
+      );
+    });
+  }
+
+  // Astro View Transitions: re-evaluar en cada navegación cliente.
+  document.addEventListener('astro:page-load', paintOnce);
+</script>

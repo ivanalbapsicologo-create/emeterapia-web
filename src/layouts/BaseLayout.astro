@@ -2,6 +2,7 @@
 import '@styles/tokens.css';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/fraunces';
+import { ClientRouter } from 'astro:transitions';
 
 import { buildSeo, type SeoProps } from '@lib/seo';
 import SkipLink from '@components/nav/SkipLink.astro';
@@ -50,6 +51,8 @@ const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     {meta.modifiedTime && <meta property="article:modified_time" content={meta.modifiedTime} />}
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <ClientRouter fallback="swap" />
 
     {
       plausibleDomain && (
