@@ -1,0 +1,88 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import HeroBand from '@components/sections/HeroBand.astro';
+import MatchingWizard from '@components/ai/MatchingWizard';
+import { getServices, getTherapists } from '@lib/sanity';
+import type { ServiceRef, TherapistRef } from '@components/ai/matching-types';
+import { SITE } from '@lib/site';
+
+// Catálogos: los leemos en build y los serializamos al wizard.
+const [rawServices, rawTherapists] = await Promise.all([getServices(), getTherapists()]);
+
+const services: ServiceRef[] = rawServices
+  .filter((s): s is NonNullable<typeof s> => Boolean(s?.slug && s?.title))
+  .map((s) => ({
+    slug: s.slug ?? '',
+    title: s.title ?? '',
+    lead: s.lead ?? '',
+  }));
+
+// Reconstruimos las especialidades de cada terapeuta consultando los slugs
+// que figuran en su array de specialties (ya viene resuelto en la query).
+// `getTherapists` solo trae el resumen — pedimos detalle para cada uno solo
+// si hace falta. Por ahora, los seeds traen specialties en el resumen, así
+// que con los slugs implícitos basta.
+const therapists: TherapistRef[] = rawTherapists
+  .filter((t): t is NonNullable<typeof t> => Boolean(t?.slug && t?.name))
+  .map((t) => ({
+    slug: t.slug ?? '',
+    name: t.name ?? '',
+    jobTitle: t.jobTitle ?? '',
+    // Sin detalle de specialties en el index — el matching cae al fallback.
+    // Cuando queramos refinar, sustituir por una query con specialty refs.
+    specialtySlugs: [],
+  }));
+
+const seo = {
+  title: '¿Encajamos? — Encuentra tu enfoque en 5 preguntas',
+  description:
+    'Cinco preguntas, sin diagnóstico. Te orientamos hacia el formato y la profesional de EME que mejor encaja con lo que te trae aquí. Primera sesión gratuita.',
+  path: '/encajamos',
+};
+
+const bookingUrl = `https://cal.com/${SITE.calUsername}`;
+---
+
+<BaseLayout seo={seo}>
+  <HeroBand
+    eyebrow="¿Encajamos?"
+    title="Cinco preguntas para empezar."
+    highlight="empezar"
+    highlightColor="mint"
+    subtitle="Sin etiquetas clínicas. Sin diagnóstico. Solo orientación rápida para que la primera sesión gratuita sea más útil desde el minuto uno."
+  />
+
+  <section class="pb-16">
+    <Container size="lg">
+      <MatchingWizard
+        client:load
+        services={services}
+        therapists={therapists}
+        bookingUrl={bookingUrl}
+      />
+
+      <div class="mt-10 grid gap-4 sm:grid-cols-3">
+        <div class="bg-sun-50 rounded-2xl p-5">
+          <p class="text-ink font-display text-lg font-semibold">No es un diagnóstico</p>
+          <p class="text-ink-soft mt-2 text-sm">
+            Es una orientación. La sesión es el espacio donde de verdad se afina lo que pasa.
+          </p>
+        </div>
+        <div class="bg-coral-50 rounded-2xl p-5">
+          <p class="text-ink font-display text-lg font-semibold">Sin enviar tus datos</p>
+          <p class="text-ink-soft mt-2 text-sm">
+            Las respuestas viven en tu navegador. No las almacenamos ni las pasamos a ningún sistema
+            de IA.
+          </p>
+        </div>
+        <div class="bg-mint-50 rounded-2xl p-5">
+          <p class="text-ink font-display text-lg font-semibold">Primera sesión gratuita</p>
+          <p class="text-ink-soft mt-2 text-sm">
+            30 minutos sin compromiso. Si encajamos, decidimos el siguiente paso juntas.
+          </p>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

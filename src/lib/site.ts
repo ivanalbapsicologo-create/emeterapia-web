@@ -42,6 +42,7 @@ export interface NavItem {
 export const NAV_PRIMARY: readonly NavItem[] = [
   { href: '/servicios', label: 'Servicios' },
   { href: '/equipo', label: 'Equipo' },
+  { href: '/encajamos', label: '¿Encajamos?' },
   { href: '/blog', label: 'Blog' },
   { href: '/agenda-tu-cita', label: 'Pedir cita', cta: true },
 ] as const;

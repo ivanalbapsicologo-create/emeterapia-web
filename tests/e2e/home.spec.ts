@@ -11,7 +11,7 @@ test.describe('Home', () => {
     await expect(pedirCita).toBeVisible();
     await expect(pedirCita).toHaveAttribute('href', '/agenda-tu-cita');
 
-    await expect(page.getByRole('link', { name: /Conocer al equipo/i })).toBeVisible();
+    await expect(page.getByRole('link', { name: /¿Encajamos\?/ }).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Áreas de trabajo' })).toBeVisible();
   });
 

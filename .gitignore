@@ -11,6 +11,10 @@ dist/
 # (es la salida tipada que consumen las páginas) pero `schema.json` no.
 schema.json
 
+# Datos de análisis (Search Console exports, etc.). No versionar — pueden
+# contener queries con PII de usuarios reales del sitio antiguo.
+data/
+
 # Caché de tests
 playwright-report/
 test-results/
