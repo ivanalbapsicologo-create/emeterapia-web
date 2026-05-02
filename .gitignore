@@ -7,6 +7,10 @@ dist/
 .vercel/
 .output/
 
+# Sanity TypeGen artefacto intermedio. `src/lib/sanity.types.ts` SÍ se commitea
+# (es la salida tipada que consumen las páginas) pero `schema.json` no.
+schema.json
+
 # Caché de tests
 playwright-report/
 test-results/

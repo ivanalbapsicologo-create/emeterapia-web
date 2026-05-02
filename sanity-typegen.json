@@ -1,0 +1,7 @@
+{
+  "$schema": "https://raw.githubusercontent.com/sanity-io/sanity/refs/heads/next/packages/%40sanity/codegen/schema.json",
+  "path": "./src/**/*.{ts,tsx,astro}",
+  "schema": "./schema.json",
+  "generates": "./src/lib/sanity.types.ts",
+  "overloadClientMethods": false
+}
