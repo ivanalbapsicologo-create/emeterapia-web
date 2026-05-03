@@ -8,7 +8,9 @@
  *   pnpm tsx scripts/upload-team-photos.ts
  *
  * Idempotente: detecta si el asset ya está subido (mismo SHA) y solo patchea.
- * Macarena no aparece en /equipo_eme/ — su foto la sube Iván en /studio.
+ * La foto de Macarena estaba como background-image (no como <img>), por
+ * eso scripts/import-wp-images.ts no la pilló. La encontramos con el
+ * scan en browser real (scripts/find-macarena-photo.ts).
  */
 
 import { createClient } from '@sanity/client';
@@ -41,6 +43,11 @@ interface Mapping {
 }
 
 const mappings: Mapping[] = [
+  {
+    therapistId: 'therapist-macarena-espigares',
+    fileName: 'macarena-whatsapp.webp',
+    alt: 'Macarena Espigares, psicóloga sanitaria y directora de EME Psicología',
+  },
   {
     therapistId: 'therapist-loli',
     fileName: 'Loli-rejn96aul67z22ruildk6yl81njo53gbqpop73hgmo--loli.jpg',
@@ -90,7 +97,9 @@ async function run() {
       console.error(`✖ falló ${m.therapistId}: ${(err as Error).message}`);
     }
   }
-  console.log('\nNota: Macarena no aparece en /equipo_eme/ — su foto la sube Iván en /studio.');
+  console.log(
+    '\n✓ Listo. Verifica en /equipo y /equipo/<slug> que cada foto encaja con el terapeuta.',
+  );
 }
 
 run().catch((err: unknown) => {
