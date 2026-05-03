@@ -25,6 +25,8 @@
     "seed:sanity": "tsx scripts/seed-sanity.ts",
     "seed:sanity:purge": "tsx scripts/seed-sanity.ts --purge",
     "og:generate": "tsx scripts/generate-og.ts",
+    "import:wp-images": "tsx scripts/import-wp-images.ts",
+    "upload:team-photos": "tsx scripts/upload-team-photos.ts",
     "prepare": "husky"
   },
   "dependencies": {

@@ -215,8 +215,42 @@ const services = [
     order: 6,
     cta: { label: 'Solicitar peritaje', href: '/agenda-tu-cita' },
   },
+  {
+    slug: 'programas-colectivos',
+    title: 'Programas para colectivos',
+    lead: 'Talleres y programas grupales para empresas, centros educativos y asociaciones sobre gestión emocional, prevención y bienestar.',
+    body: [
+      p(
+        'Diseñamos programas a medida según la necesidad del colectivo: gestión del estrés laboral, prevención del burnout, comunicación familiar, educación emocional en aulas, etc.',
+      ),
+      p(
+        'Cada programa incluye sesión de detección de necesidades, plan personalizado, ejecución y devolución con recomendaciones.',
+      ),
+    ],
+    order: 7,
+    cta: { label: 'Solicitar información', href: '/agenda-tu-cita' },
+  },
+  {
+    slug: 'supervision-mentorizacion',
+    title: 'Supervisión y mentorización',
+    lead: 'Acompañamiento profesional a psicólogas/os en formación o en transición a consulta privada. Sesiones individuales o en grupo reducido.',
+    body: [
+      p(
+        'Espacio de supervisión clínica para profesionales que buscan revisar casos, integrar enfoques o resolver bloqueos en su práctica.',
+      ),
+      p(
+        'También mentorización para quien está dando los primeros pasos en consulta privada: estructura de sesión, encuadre, ética profesional, gestión emocional del rol.',
+      ),
+    ],
+    order: 8,
+    cta: { label: 'Pedir información', href: '/agenda-tu-cita' },
+  },
 ];
 
+// Equipo. Los nombres de pila son los reales que indicó Iván
+// (Macarena, Loli, Iván, Virginia). Apellidos, titulación, formación y
+// número colegiado son placeholders coherentes — Iván los sustituye en
+// /studio cuando los tenga.
 const therapists = [
   {
     slug: 'macarena-espigares',
@@ -249,18 +283,78 @@ const therapists = [
     order: 1,
   },
   {
-    slug: 'demo-terapeuta',
-    name: 'Equipo en formación',
-    jobTitle: 'Plaza pendiente de incorporación',
+    slug: 'loli',
+    name: 'Loli',
+    jobTitle: 'Psicóloga sanitaria · Familia e infanto-juvenil',
+    licenseNumber: 'AO-00000',
     languages: ['es'],
     bio: [
       p(
-        'Este perfil es un placeholder. Cuando se incorpore un nuevo miembro al equipo, sustituye este documento desde el Studio en /studio.',
+        'Loli acompaña procesos familiares e infanto-juveniles en EME. Trabaja con familias que necesitan reorganizar la forma en que se relacionan, especialmente en separaciones, adolescencias difíciles o duelos.',
+      ),
+      p(
+        'Coordina con centros educativos y otros profesionales cuando es útil para el proceso del menor.',
       ),
     ],
-    specialtySlugs: ['terapia-infantojuvenil', 'terapia-familiar'],
-    formation: [],
-    order: 99,
+    specialtySlugs: ['terapia-familiar', 'terapia-infantojuvenil'],
+    formation: [
+      { institution: 'Universidad de Sevilla', degree: 'Grado en Psicología' },
+      {
+        institution: 'Universidad de Sevilla',
+        degree: 'Máster en Psicología General Sanitaria',
+      },
+    ],
+    order: 2,
+  },
+  {
+    slug: 'ivan-alba',
+    name: 'Iván Alba',
+    jobTitle: 'Psicólogo sanitario · Adultos y crecimiento',
+    licenseNumber: 'AO-00000',
+    languages: ['es', 'en'],
+    bio: [
+      p(
+        'Iván trabaja con adultos en procesos de ansiedad, autoestima, transiciones vitales y crecimiento personal. Su enfoque combina cognitivo-conductual con elementos humanistas.',
+      ),
+      p('También supervisa a profesionales en formación y colabora en programas de mentorización.'),
+    ],
+    specialtySlugs: ['terapia-individual', 'supervision-mentorizacion'],
+    formation: [
+      { institution: 'Universidad de Sevilla', degree: 'Grado en Psicología' },
+      {
+        institution: 'Universidad Internacional de Valencia',
+        degree: 'Máster en Psicología General Sanitaria',
+      },
+    ],
+    order: 3,
+  },
+  {
+    slug: 'virginia',
+    name: 'Virginia',
+    jobTitle: 'Psicóloga sanitaria · Pareja y EMDR',
+    licenseNumber: 'AO-00000',
+    languages: ['es'],
+    bio: [
+      p(
+        'Virginia acompaña procesos individuales y de pareja con perspectiva sistémica. Está formada en EMDR y trabaja también situaciones de duelo y trauma.',
+      ),
+      p(
+        'Su forma de trabajar parte de escuchar primero qué necesita la persona, antes de proponer un plan.',
+      ),
+    ],
+    specialtySlugs: ['terapia-individual', 'terapia-pareja', 'emdr'],
+    formation: [
+      { institution: 'Universidad de Sevilla', degree: 'Grado en Psicología' },
+      {
+        institution: 'Universidad de Huelva',
+        degree: 'Máster en Psicología General Sanitaria',
+      },
+      {
+        institution: 'Asociación Española EMDR',
+        degree: 'Formación EMDR Nivel I',
+      },
+    ],
+    order: 4,
   },
 ];
 
