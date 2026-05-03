@@ -1,0 +1,99 @@
+---
+// BrainArt: ilustración decorativa SVG de un cerebro estilizado en
+// líneas finas. Pensado como elemento de fondo (opacity 25-40%, escala
+// libre). No es una representación anatómica; es un símbolo visual.
+
+interface Props {
+  size?: number;
+  /** Color de las líneas (CSS color o var). Default brand-300 */
+  stroke?: string;
+  class?: string;
+  /** Si true, las líneas tienen una animación sutil tipo "respiración". */
+  breathing?: boolean;
+}
+
+const {
+  size = 320,
+  stroke = 'var(--color-brand-300)',
+  class: className = '',
+  breathing = false,
+} = Astro.props as Props;
+---
+
+<svg
+  class:list={['eme-brain', breathing && 'is-breathing', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 200 200"
+  fill="none"
+  stroke={stroke}
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <!-- Hemisferio izquierdo: dos curvas anidadas -->
+  <path d="M85 50 C 55 55, 35 80, 40 110 C 42 130, 55 145, 75 152 C 78 153, 82 153, 85 152"></path>
+  <path d="M82 65 C 60 70, 50 90, 55 110 C 58 125, 70 138, 85 142" opacity="0.7"></path>
+
+  <!-- Hemisferio derecho: simetría -->
+  <path
+    d="M115 50 C 145 55, 165 80, 160 110 C 158 130, 145 145, 125 152 C 122 153, 118 153, 115 152"
+  ></path>
+  <path d="M118 65 C 140 70, 150 90, 145 110 C 142 125, 130 138, 115 142" opacity="0.7"></path>
+
+  <!-- Surco central (cisura inter-hemisférica) -->
+  <path d="M100 50 C 100 80, 100 120, 100 152" stroke-dasharray="3 4" opacity="0.5"></path>
+
+  <!-- Pliegues / sulci - líneas decorativas -->
+  <path d="M60 85 C 70 88, 78 92, 82 100" opacity="0.6"></path>
+  <path d="M55 110 C 65 110, 75 115, 82 120" opacity="0.6"></path>
+  <path d="M62 130 C 72 130, 78 135, 85 138" opacity="0.6"></path>
+  <path d="M118 100 C 122 92, 130 88, 140 85" opacity="0.6"></path>
+  <path d="M118 120 C 125 115, 135 110, 145 110" opacity="0.6"></path>
+  <path d="M115 138 C 122 135, 128 130, 138 130" opacity="0.6"></path>
+
+  <!-- Cerebelo (parte inferior posterior) -->
+  <path d="M85 155 C 85 165, 95 172, 100 172 C 105 172, 115 165, 115 155"></path>
+  <path d="M90 162 L 110 162" opacity="0.4"></path>
+
+  <!-- Tronco encefálico - línea central descendente -->
+  <path d="M100 172 L 100 185"></path>
+
+  <!-- Conexión sináptica - puntos decorativos en hemisferios -->
+  <circle cx="70" cy="95" r="1.5" fill={stroke} opacity="0.6"></circle>
+  <circle cx="78" cy="115" r="1.5" fill={stroke} opacity="0.6"></circle>
+  <circle cx="68" cy="125" r="1.5" fill={stroke} opacity="0.6"></circle>
+  <circle cx="130" cy="95" r="1.5" fill={stroke} opacity="0.6"></circle>
+  <circle cx="122" cy="115" r="1.5" fill={stroke} opacity="0.6"></circle>
+  <circle cx="132" cy="125" r="1.5" fill={stroke} opacity="0.6"></circle>
+</svg>
+
+<style>
+  .eme-brain {
+    display: block;
+  }
+
+  /* Respiración sutil: dilata-contrae 1% sobre 6s (lento, no se nota
+   * conscientemente pero da sensación de estar vivo). */
+  .eme-brain.is-breathing {
+    animation: brain-breathe 6s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes brain-breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eme-brain.is-breathing {
+      animation: none;
+    }
+  }
+</style>

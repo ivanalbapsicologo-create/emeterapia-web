@@ -1,0 +1,109 @@
+---
+// EyeFollowingArt: ilustración decorativa para la página /servicios/emdr.
+// Un ojo abstracto en líneas finas con una pupila + un dedo (o foco)
+// que se mueve horizontalmente, simulando la estimulación bilateral
+// que define EMDR. No es realismo médico: es un símbolo evocativo.
+
+interface Props {
+  size?: number;
+  /** Color principal de las líneas. */
+  stroke?: string;
+  class?: string;
+  /** Activa el movimiento bilateral del foco. */
+  animate?: boolean;
+}
+
+const {
+  size = 320,
+  stroke = 'var(--color-brand-400)',
+  class: className = '',
+  animate = true,
+} = Astro.props as Props;
+---
+
+<svg
+  class:list={['eme-eye', animate && 'is-animated', className]}
+  width={size}
+  height={Math.round(size * 0.55)}
+  viewBox="0 0 320 180"
+  fill="none"
+  stroke={stroke}
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  <!-- Forma del ojo (almendra abierta) -->
+  <path class="eme-eye__shape" d="M30 90 Q 160 10, 290 90 Q 160 170, 30 90 Z" fill="none"></path>
+
+  <!-- Iris (círculo central) -->
+  <circle cx="160" cy="90" r="35" stroke-opacity="0.9"></circle>
+  <!-- Pupila (sigue al foco) -->
+  <circle class="eme-eye__pupil" cx="160" cy="90" r="14" fill={stroke}></circle>
+  <!-- Brillo -->
+  <circle cx="167" cy="83" r="3" fill="var(--color-paper)" stroke="none"></circle>
+
+  <!-- Pestañas estilizadas (líneas cortas) -->
+  <path d="M60 60 L 55 50" opacity="0.5"></path>
+  <path d="M90 45 L 88 35" opacity="0.5"></path>
+  <path d="M125 38 L 125 26" opacity="0.5"></path>
+  <path d="M160 35 L 160 22" opacity="0.5"></path>
+  <path d="M195 38 L 195 26" opacity="0.5"></path>
+  <path d="M230 45 L 232 35" opacity="0.5"></path>
+  <path d="M260 60 L 265 50" opacity="0.5"></path>
+
+  <!-- Foco (dedo / luz) que recorre horizontalmente -->
+  <g class="eme-eye__focus">
+    <circle cx="0" cy="160" r="6" fill="var(--color-coral-500)" stroke="none"></circle>
+    <circle cx="0" cy="160" r="14" fill="none" stroke="var(--color-coral-400)" stroke-opacity="0.5"
+    ></circle>
+    <line x1="0" y1="155" x2="0" y2="135" stroke-opacity="0.4" stroke-dasharray="2 3"></line>
+  </g>
+</svg>
+
+<style>
+  .eme-eye {
+    display: block;
+    overflow: visible;
+  }
+
+  /* Foco: punto que se mueve de izquierda a derecha y vuelve, en bucle.
+   * 4s por ciclo completo = ~25 BPM, ritmo cómodo, no agitado. */
+  .eme-eye.is-animated .eme-eye__focus {
+    animation: eye-track 4s ease-in-out infinite;
+  }
+
+  /* Pupila: sigue al foco con un offset sutil. */
+  .eme-eye.is-animated .eme-eye__pupil {
+    animation: pupil-follow 4s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  @keyframes eye-track {
+    0%,
+    100% {
+      transform: translateX(60px);
+    }
+    50% {
+      transform: translateX(260px);
+    }
+  }
+
+  @keyframes pupil-follow {
+    0%,
+    100% {
+      transform: translateX(-6px);
+    }
+    50% {
+      transform: translateX(6px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .eme-eye.is-animated .eme-eye__focus,
+    .eme-eye.is-animated .eme-eye__pupil {
+      animation: none;
+    }
+  }
+</style>

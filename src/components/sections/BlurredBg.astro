@@ -1,0 +1,75 @@
+---
+// BlurredBg: sección con imagen de fondo difuminada + overlay de
+// color de marca. Rompe el "todo blanco" sin saturar visualmente.
+//
+// Uso típico: una banda emocional entre dos secciones de contenido,
+// con una frase corta y un CTA.
+
+interface Props {
+  /** Path a la imagen en /public, sin slash inicial. */
+  image: string;
+  /** Tinte del overlay. Default brand. */
+  tint?: 'brand' | 'accent' | 'coral' | 'sun' | 'mint';
+  /** Intensidad del blur (px). */
+  blur?: number;
+  /** Altura mínima de la sección. */
+  minHeight?: string;
+  class?: string;
+}
+
+const {
+  image,
+  tint = 'brand',
+  blur = 14,
+  minHeight = '24rem',
+  class: className = '',
+} = Astro.props as Props;
+
+const tintColors: Record<NonNullable<Props['tint']>, string> = {
+  brand: 'rgba(17, 105, 107, 0.78)', // brand-700
+  accent: 'rgba(108, 53, 122, 0.78)', // accent-700
+  coral: 'rgba(156, 44, 26, 0.72)', // coral-700
+  sun: 'rgba(138, 93, 17, 0.72)', // sun-700
+  mint: 'rgba(29, 100, 66, 0.78)', // mint-700
+};
+const overlay = tintColors[tint];
+---
+
+<section
+  class:list={['eme-blur-bg relative overflow-hidden', className]}
+  style={`min-height:${minHeight};--bg-img:url('/${image}');--bg-blur:${blur}px;--bg-overlay:${overlay};`}
+>
+  <div class="eme-blur-bg__image" aria-hidden="true"></div>
+  <div class="eme-blur-bg__overlay" aria-hidden="true"></div>
+  <div class="eme-blur-bg__content relative">
+    <slot />
+  </div>
+</section>
+
+<style>
+  .eme-blur-bg {
+    isolation: isolate;
+  }
+
+  .eme-blur-bg__image {
+    position: absolute;
+    inset: -10px; /* extra para que el blur no muestre bordes */
+    background-image: var(--bg-img);
+    background-size: cover;
+    background-position: center;
+    filter: blur(var(--bg-blur)) saturate(1.05);
+    transform: scale(1.03); /* suave parallax sensation */
+    z-index: 0;
+  }
+
+  .eme-blur-bg__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--bg-overlay);
+    z-index: 1;
+  }
+
+  .eme-blur-bg__content {
+    z-index: 2;
+  }
+</style>

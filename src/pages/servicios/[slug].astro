@@ -8,6 +8,8 @@ import HeroBand from '@components/sections/HeroBand.astro';
 import FaqAccordion from '@components/sections/FaqAccordion.astro';
 import PortableText from '@components/ui/PortableText.astro';
 import SanityImage from '@components/ui/SanityImage.astro';
+import EyeFollowingArt from '@components/ui/EyeFollowingArt.astro';
+import BrainArt from '@components/ui/BrainArt.astro';
 import { getAllServiceSlugs, getServiceBySlug } from '@lib/sanity';
 import { faqJsonLd, type FaqItem } from '@lib/seo';
 
@@ -81,6 +83,46 @@ const jsonLd = faqsForLd.length > 0 ? faqJsonLd(faqsForLd) : undefined;
               sizes="(min-width: 1280px) 1280px, 100vw"
               class="h-auto w-full object-cover"
             />
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  {/* Ilustración decorativa específica por servicio */}
+  {
+    service.slug === 'emdr' && (
+      <section class="bg-brand-50 -mt-6 overflow-hidden py-12 md:py-16">
+        <Container size="lg" class="text-center">
+          <p class="text-brand-700 text-xs font-semibold tracking-wide uppercase">
+            La estimulación bilateral
+          </p>
+          <p class="font-display text-ink mx-auto mt-3 max-w-2xl text-2xl leading-snug md:text-3xl">
+            Una estimulación rítmica de izquierda a derecha que ayuda al cerebro a reprocesar lo que
+            quedó atascado.
+          </p>
+          <div class="mt-8 flex justify-center">
+            <EyeFollowingArt size={420} />
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  {
+    service.slug === 'terapia-individual' && (
+      <section class="bg-paper-soft overflow-hidden py-12 md:py-16">
+        <Container size="lg" class="grid items-center gap-10 md:grid-cols-2">
+          <div>
+            <p class="text-brand-700 text-xs font-semibold tracking-wide uppercase">
+              Cada cabeza, un mundo
+            </p>
+            <p class="font-display text-ink mt-3 text-2xl leading-snug md:text-3xl">
+              No hay un único enfoque. Combinamos lo que tu proceso pida.
+            </p>
+          </div>
+          <div class="flex justify-center md:justify-end">
+            <BrainArt size={300} stroke="var(--color-accent-400)" breathing />
           </div>
         </Container>
       </section>

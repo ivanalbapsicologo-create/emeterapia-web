@@ -7,7 +7,7 @@ import { NAV_PRIMARY, SITE } from '@lib/site';
 const items = NAV_PRIMARY;
 ---
 
-<header class="border-line bg-paper/95 sticky top-0 z-40 border-b backdrop-blur">
+<header class="eme-header sticky top-0 z-40">
   <Container size="xl">
     <div class="flex h-24 items-center justify-between">
       <a href="/" class="text-ink flex items-center gap-3" aria-label={`${SITE.name} — inicio`}>
@@ -88,7 +88,32 @@ const items = NAV_PRIMARY;
   </Container>
 </header>
 
+<style>
+  /* El header arranca transparente sobre el hero (no compite con el splash
+   * ni con la composición del hero). Cuando el usuario empieza a scrollear,
+   * gana fondo paper translúcido + sombra suave para asegurar contraste. */
+  .eme-header {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 250ms ease,
+      border-color 250ms ease,
+      box-shadow 250ms ease,
+      backdrop-filter 250ms ease;
+  }
+  .eme-header.is-scrolled {
+    background: rgba(253, 252, 250, 0.9); /* paper @ 90% */
+    border-bottom-color: var(--color-line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow:
+      0 1px 0 rgba(13, 67, 68, 0.04),
+      0 4px 12px rgba(13, 67, 68, 0.06);
+  }
+</style>
+
 <script>
+  // Mobile menu toggle
   const toggle = document.getElementById('mobile-menu-toggle');
   const menu = document.getElementById('mobile-menu');
   if (toggle && menu) {
@@ -99,7 +124,6 @@ const items = NAV_PRIMARY;
       toggle.setAttribute('aria-label', next ? 'Cerrar menú' : 'Abrir menú');
       menu.classList.toggle('hidden', !next);
     });
-    // Cierra el menú con Escape para accesibilidad por teclado.
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         toggle.setAttribute('aria-expanded', 'false');
@@ -109,4 +133,18 @@ const items = NAV_PRIMARY;
       }
     });
   }
+
+  // Sticky header: se opaca al scrollear más de 40px.
+  function setupHeaderScroll() {
+    const header = document.querySelector<HTMLElement>('.eme-header');
+    if (!header) return;
+    const update = () => {
+      if (window.scrollY > 40) header.classList.add('is-scrolled');
+      else header.classList.remove('is-scrolled');
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+
+  document.addEventListener('astro:page-load', setupHeaderScroll);
 </script>

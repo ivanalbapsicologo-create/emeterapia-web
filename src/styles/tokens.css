@@ -158,7 +158,13 @@
 }
 
 /* Highlight tipo marcador fluo: rasga el fondo bajo una palabra clave para
- * dar energía a titulares. Usa --hl-color para variar en cada uso. */
+ * dar energía a titulares. Usa --hl-color para variar en cada uso.
+ *
+ * Animación: en la primera aparición, el marcador se "pinta" de izquierda
+ * a derecha (background-size 0% → 100%) imitando el trazo de un rotulador
+ * sobre el papel. Se reproduce al entrar en viewport (Reveal lo activa)
+ * o al primer paint si está en el primer fold.
+ */
 .hl-marker {
   background-image: linear-gradient(
     180deg,
@@ -170,8 +176,55 @@
   );
   background-repeat: no-repeat;
   background-size: 100% 100%;
+  background-position: 0 0;
   padding: 0 0.1em;
   /* Truco: ligero desbalance para feel manuscrito */
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  /* Animación inicial: el rotulador "traza" la palabra */
+  animation: hl-draw 750ms cubic-bezier(0.55, 0, 0.2, 1) 200ms backwards;
+}
+
+@keyframes hl-draw {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hl-marker {
+    animation: none;
+  }
+}
+
+/* Cards de servicio con tint de color: hover más rico (lift + scale +
+ * sombra extendida) en lugar del simple translate-Y. */
+.eme-card-tint {
+  transition:
+    transform 320ms cubic-bezier(0.2, 0, 0.2, 1),
+    box-shadow 320ms ease;
+  box-shadow: 0 1px 2px rgba(13, 67, 68, 0.04);
+  will-change: transform;
+}
+.eme-card-tint:hover {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow:
+    0 12px 28px rgba(13, 67, 68, 0.1),
+    0 4px 10px rgba(13, 67, 68, 0.06);
+}
+.eme-card-tint:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 12px rgba(13, 67, 68, 0.08),
+    0 0 0 3px var(--color-brand-200);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eme-card-tint,
+  .eme-card-tint:hover {
+    transform: none;
+    transition: box-shadow 200ms ease;
+  }
 }
