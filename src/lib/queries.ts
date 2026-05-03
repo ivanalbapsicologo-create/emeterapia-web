@@ -204,6 +204,23 @@ export const LANDING_BY_LOCALITY_QUERY = defineQuery(`
   }
 `);
 
+// Páginas estáticas (legales) -----------------------------------------------
+
+export const PAGE_BY_SLUG_QUERY = defineQuery(`
+  *[_type == "page" && slug.current == $slug][0] {
+    _id,
+    title,
+    "slug": slug.current,
+    lead,
+    body,
+    updatedAt
+  }
+`);
+
+export const ALL_PAGE_SLUGS_QUERY = defineQuery(`
+  *[_type == "page" && defined(slug.current)].slug.current
+`);
+
 // Settings + redirects ------------------------------------------------------
 
 export const SETTINGS_QUERY = defineQuery(`

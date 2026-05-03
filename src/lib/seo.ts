@@ -139,6 +139,78 @@ export function personJsonLd(p: PersonInput): Record<string, unknown> {
   return node;
 }
 
+export interface ServiceJsonLdInput {
+  name: string;
+  description: string;
+  url: string;
+}
+
+/**
+ * Schema MedicalBusiness para una página de servicio concreto.
+ * Más específico que el LocalBusiness genérico de la home.
+ */
+export function serviceJsonLd(s: ServiceJsonLdInput): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': ['MedicalBusiness', 'Psychologist'],
+    name: `${s.name} — ${SITE.name}`,
+    description: s.description,
+    url: s.url,
+    serviceType: s.name,
+    provider: {
+      '@type': 'Organization',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    areaServed: ['Bormujos', 'Aljarafe', 'Sevilla', 'España (online)'],
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: SITE.address.street,
+      addressLocality: SITE.address.city,
+      addressRegion: SITE.address.region,
+      postalCode: SITE.address.postalCode,
+      addressCountry: SITE.address.country,
+    },
+  };
+}
+
+export interface CollectionItem {
+  name: string;
+  url: string;
+}
+
+/**
+ * Schema CollectionPage / ItemList para listados (/servicios, /equipo, /blog).
+ */
+export function collectionJsonLd(
+  pageName: string,
+  pageDescription: string,
+  pageUrl: string,
+  items: readonly CollectionItem[],
+): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageName,
+    description: pageDescription,
+    url: pageUrl,
+    isPartOf: {
+      '@type': 'WebSite',
+      name: SITE.name,
+      url: SITE.url,
+    },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: items.map((it, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: it.name,
+        url: it.url,
+      })),
+    },
+  };
+}
+
 export function articleJsonLd(a: ArticleInput): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',

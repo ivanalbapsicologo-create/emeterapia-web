@@ -6,6 +6,8 @@ import Reveal from '@components/ui/Reveal.astro';
 import SanityImage from '@components/ui/SanityImage.astro';
 import HeroBand from '@components/sections/HeroBand.astro';
 import { getTherapists } from '@lib/sanity';
+import { collectionJsonLd } from '@lib/seo';
+import { SITE } from '@lib/site';
 
 const therapists = await getTherapists();
 
@@ -15,12 +17,21 @@ const seo = {
     'Conoce al equipo de EME Psicología: psicólogas y psicólogos colegiados con formación en EMDR, terapia sistémica, peritaje forense y más.',
   path: '/equipo',
 };
+
+const jsonLd = collectionJsonLd(
+  'Equipo — EME Psicología',
+  seo.description,
+  `${SITE.url}/equipo`,
+  therapists
+    .filter((t): t is NonNullable<typeof t> => Boolean(t?.name && t?.slug))
+    .map((t) => ({ name: t.name ?? '', url: `${SITE.url}/equipo/${t.slug}` })),
+);
 ---
 
-<BaseLayout seo={seo}>
+<BaseLayout seo={seo} jsonLd={jsonLd}>
   <HeroBand
     eyebrow="Equipo"
-    title="Quienes te acompañamos."
+    title="Quienes te acompañamos"
     highlight="acompañamos"
     highlightColor="accent"
     subtitle="Psicólogas y psicólogos sanitarios colegiados, con formación específica en distintas líneas terapéuticas. Cada profesional ajusta el enfoque a tu proceso."

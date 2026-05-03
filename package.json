@@ -27,6 +27,8 @@
     "og:generate": "tsx scripts/generate-og.ts",
     "import:wp-images": "tsx scripts/import-wp-images.ts",
     "upload:team-photos": "tsx scripts/upload-team-photos.ts",
+    "migrate:wp": "tsx scripts/migrate-wp.ts",
+    "build:redirects": "tsx scripts/build-redirects.ts",
     "prepare": "husky"
   },
   "dependencies": {
@@ -64,6 +66,7 @@
     "globals": "^15.14.0",
     "husky": "^9.1.7",
     "lint-staged": "^15.2.11",
+    "node-html-parser": "^7.1.0",
     "prettier": "^3.4.2",
     "prettier-plugin-astro": "^0.14.1",
     "prettier-plugin-tailwindcss": "^0.6.9",

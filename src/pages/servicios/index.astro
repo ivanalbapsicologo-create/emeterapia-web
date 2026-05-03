@@ -6,6 +6,8 @@ import Reveal from '@components/ui/Reveal.astro';
 import SanityImage from '@components/ui/SanityImage.astro';
 import HeroBand from '@components/sections/HeroBand.astro';
 import { getServices } from '@lib/sanity';
+import { collectionJsonLd } from '@lib/seo';
+import { SITE } from '@lib/site';
 
 const services = await getServices();
 
@@ -16,14 +18,26 @@ const seo = {
   path: '/servicios',
 };
 
+const jsonLd = collectionJsonLd(
+  'Servicios — EME Psicología',
+  seo.description,
+  `${SITE.url}/servicios`,
+  services
+    .filter((s): s is NonNullable<typeof s> => Boolean(s?.title && s?.slug))
+    .map((s) => ({
+      name: s.title ?? '',
+      url: `${SITE.url}/servicios/${s.slug}`,
+    })),
+);
+
 // Rotación de fondos suaves para las cards.
 const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'bg-mint-50'];
 ---
 
-<BaseLayout seo={seo}>
+<BaseLayout seo={seo} jsonLd={jsonLd}>
   <HeroBand
     eyebrow="Servicios"
-    title="En qué te acompañamos."
+    title="En qué te acompañamos"
     highlight="acompañamos"
     highlightColor="coral"
     subtitle="Especialidades que cubrimos en presencial en el Aljarafe y por videollamada en toda España. Si dudas sobre cuál encaja con lo que necesitas, te orientamos en la primera consulta gratuita."

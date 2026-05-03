@@ -111,6 +111,53 @@ export type Faq = {
   order?: number;
 };
 
+export type Page = {
+  _id: string;
+  _type: 'page';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+  slug?: Slug;
+  lead?: string;
+  body?: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: 'span';
+          _key: string;
+        }>;
+        style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote';
+        listItem?: 'bullet' | 'number';
+        markDefs?: Array<{
+          href?: string;
+          _type: 'link';
+          _key: string;
+        }>;
+        level?: number;
+        _type: 'block';
+        _key: string;
+      }
+    | {
+        asset?: {
+          _ref: string;
+          _type: 'reference';
+          _weak?: boolean;
+          [internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+        };
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: 'image';
+        _key: string;
+      }
+  >;
+  updatedAt?: string;
+};
+
 export type Landing = {
   _id: string;
   _type: 'landing';
@@ -581,6 +628,7 @@ export type AllSanitySchemaTypes =
   | Settings
   | Redirect
   | Faq
+  | Page
   | Landing
   | Post
   | Therapist
@@ -1242,6 +1290,53 @@ export type LANDING_BY_LOCALITY_QUERYResult = {
     };
   } | null;
 } | null;
+// Variable: PAGE_BY_SLUG_QUERY
+// Query: *[_type == "page" && slug.current == $slug][0] {    _id,    title,    "slug": slug.current,    lead,    body,    updatedAt  }
+export type PAGE_BY_SLUG_QUERYResult = {
+  _id: string;
+  title: string | null;
+  slug: string | null;
+  lead: string | null;
+  body: Array<
+    | {
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: 'span';
+          _key: string;
+        }>;
+        style?: 'blockquote' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'normal';
+        listItem?: 'bullet' | 'number';
+        markDefs?: Array<{
+          href?: string;
+          _type: 'link';
+          _key: string;
+        }>;
+        level?: number;
+        _type: 'block';
+        _key: string;
+      }
+    | {
+        asset?: {
+          _ref: string;
+          _type: 'reference';
+          _weak?: boolean;
+          [internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+        };
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        caption?: string;
+        _type: 'image';
+        _key: string;
+      }
+  > | null;
+  updatedAt: string | null;
+} | null;
+// Variable: ALL_PAGE_SLUGS_QUERY
+// Query: *[_type == "page" && defined(slug.current)].slug.current
+export type ALL_PAGE_SLUGS_QUERYResult = Array<string | null>;
 // Variable: SETTINGS_QUERY
 // Query: *[_type == "settings"][0] {    siteName,    tagline,    nap,    social,    universities,    footerText,    defaultOgImage  }
 export type SETTINGS_QUERYResult = {

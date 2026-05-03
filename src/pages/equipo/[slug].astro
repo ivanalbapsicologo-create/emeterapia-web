@@ -23,10 +23,31 @@ if (!therapist) {
   return Astro.redirect('/404');
 }
 
+// Meta description: combinamos jobTitle + ubicación + idiomas para alcanzar
+// la longitud SEO recomendada (140-160 chars) sin parecer relleno.
+const langLabelMap: Record<string, string> = {
+  es: 'español',
+  en: 'inglés',
+  fr: 'francés',
+  it: 'italiano',
+  pt: 'portugués',
+};
+const langsForDesc = (therapist.languages ?? [])
+  .filter((l): l is string => typeof l === 'string')
+  .map((l) => langLabelMap[l] ?? l);
+const therapistDesc = [
+  therapist.name,
+  therapist.jobTitle ? `— ${therapist.jobTitle}` : '',
+  '— Atiende presencial en Bormujos (Aljarafe, Sevilla) y por videollamada.',
+  langsForDesc.length > 0 ? `Habla ${langsForDesc.join(' y ')}.` : '',
+  'Primera sesión gratuita.',
+]
+  .filter(Boolean)
+  .join(' ');
+
 const seo = {
   title: `${therapist.name} — EME Psicología`,
-  description:
-    therapist.jobTitle ?? 'Profesional del equipo de EME Psicología en Bormujos (Aljarafe).',
+  description: therapistDesc,
   path: `/equipo/${therapist.slug}`,
 };
 

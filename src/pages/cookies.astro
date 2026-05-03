@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Container from '@components/ui/Container.astro';
+import HeroBand from '@components/sections/HeroBand.astro';
+import PortableText from '@components/ui/PortableText.astro';
+import { sanityClient } from '../../sanity/lib/client';
+import { PAGE_BY_SLUG_QUERY } from '@lib/queries';
+import type { PAGE_BY_SLUG_QUERYResult } from '@lib/sanity.types';
+
+const page: PAGE_BY_SLUG_QUERYResult = await sanityClient.fetch(PAGE_BY_SLUG_QUERY, {
+  slug: 'cookies',
+});
+
+const seo = {
+  title: page?.title ?? 'Política de cookies',
+  description:
+    page?.lead ??
+    'Política de cookies del sitio web de EME Psicología y opciones de configuración.',
+  path: '/cookies',
+};
+
+const formattedUpdated = page?.updatedAt
+  ? new Date(page.updatedAt).toLocaleDateString('es-ES', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    })
+  : null;
+---
+
+<BaseLayout seo={seo} hideStickyCta>
+  <HeroBand
+    eyebrow="Legal"
+    title={page?.title ?? 'Política de cookies'}
+    subtitle={page?.lead ?? undefined}
+    align="center"
+    blobs={false}
+  />
+  <section class="pb-24">
+    <Container size="lg">
+      {
+        page ? (
+          <article class="mx-auto max-w-3xl">
+            <PortableText value={page.body} />
+            {formattedUpdated && (
+              <p class="text-ink-muted border-line/60 mt-12 border-t pt-6 text-sm">
+                Última actualización: {formattedUpdated}
+              </p>
+            )}
+          </article>
+        ) : (
+          <div class="text-ink-soft mx-auto max-w-2xl text-center">
+            <p>El contenido de esta página todavía no se ha cargado en el CMS.</p>
+            <p class="mt-2 text-sm">
+              Si has llegado por error, vuelve a la{' '}
+              <a class="text-brand-700 underline" href="/">
+                home
+              </a>
+              .
+            </p>
+          </div>
+        )
+      }
+    </Container>
+  </section>
+</BaseLayout>
