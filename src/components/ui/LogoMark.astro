@@ -1,0 +1,257 @@
+---
+// LogoMark: SVG inline del logo de EME, animado con efecto pincelada.
+//
+// Concepto de la animación (validado con Iván):
+//   1. Fase turquesa (~1.5s): se "pinta" primero todo lo verde —
+//      arco superior con texto "Espacio Macarena Espigares", arco
+//      inferior con "Psicología", anillo exterior, "eme" en lettering
+//      script y la onda bajo el wordmark. Cada trazo va dibujándose
+//      con `stroke-dasharray` animado.
+//   2. Fase lila (~1.1s): finalmente aparece el círculo lila central,
+//      como si una pincelada circular gruesa lo rodeara (stroke
+//      circular muy ancha que se traza alrededor del eme).
+//
+// El truco para que `stroke-dasharray` sea reusable a cualquier tamaño
+// es `pathLength="100"` — normaliza la longitud de cada path a 100
+// independientemente de su geometría real, así el dashoffset se
+// expresa siempre en 0..100.
+//
+// Uso en plantilla:
+//   <LogoMark height={120} animate />            (animado, splash)
+//   <LogoMark height={56} />                     (estático, header)
+
+interface Props {
+  height?: number;
+  /** Si true, ejecuta la secuencia paint-on. Default false (estático). */
+  animate?: boolean;
+  /** Etiqueta accesible. */
+  ariaLabel?: string;
+  class?: string;
+}
+
+const {
+  height = 120,
+  animate = false,
+  ariaLabel = 'EME Psicología — Espacio Macarena Espigares',
+  class: className = '',
+} = Astro.props as Props;
+
+// Tonos de la paleta — usamos var() pero también valores explícitos
+// como fallback por si el SVG se renderiza fuera del contexto Tailwind.
+const turquoise = 'var(--color-brand-500, #1ea0a3)';
+const turquoiseDeep = 'var(--color-brand-700, #11696b)';
+const lilac = 'var(--color-accent-400, #b97ec9)';
+---
+
+<span
+  class:list={['eme-logomark', className]}
+  style={`--lm-h:${height}px`}
+  role="img"
+  aria-label={ariaLabel}
+  data-animate={animate ? 'true' : undefined}
+>
+  <svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <!-- Arco superior (texto curvo "Espacio Macarena Espigares") -->
+      <path id="lm-arc-top" d="M 110 300 A 190 190 0 0 1 490 300" fill="none"></path>
+      <!-- Arco inferior (texto curvo "Psicología") -->
+      <path id="lm-arc-bottom" d="M 130 320 A 170 170 0 0 0 470 320" fill="none"></path>
+    </defs>
+
+    <!-- ===== Fase lila (al fondo, aparece la última) ===== -->
+    <g class="lm-lilac">
+      <!-- Disco lila: stroke MUY ancha sobre un círculo pequeño = relleno. -->
+      <circle
+        class="lm-disk"
+        cx="300"
+        cy="290"
+        r="70"
+        fill="none"
+        stroke={lilac}
+        stroke-width="140"
+        stroke-linecap="round"
+        pathLength="100"></circle>
+    </g>
+
+    <!-- ===== Fase turquesa (encima del disco) ===== -->
+    <g class="lm-turquoise" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Anillo exterior, partido en 2 brushstrokes -->
+      <path
+        class="lm-ring lm-ring-1"
+        d="M 100 270 A 200 200 0 0 1 500 240"
+        stroke={turquoise}
+        stroke-width="14"
+        pathLength="100"></path>
+      <path
+        class="lm-ring lm-ring-2"
+        d="M 500 360 A 200 200 0 0 1 100 330"
+        stroke={turquoise}
+        stroke-width="14"
+        pathLength="100"></path>
+
+      <!-- Onda decorativa bajo "eme" -->
+      <path
+        class="lm-wave"
+        d="M 195 360 Q 230 345, 265 360 T 335 360 T 405 360"
+        stroke={turquoiseDeep}
+        stroke-width="6"
+        pathLength="100"></path>
+    </g>
+
+    <!-- Texto curvo arriba -->
+    <text
+      class="lm-text-top"
+      font-family="Caveat, 'Brush Script MT', cursive"
+      font-size="44"
+      font-weight="600"
+      fill={turquoise}
+    >
+      <textPath href="#lm-arc-top" startOffset="50%" text-anchor="middle">
+        Espacio Macarena Espigares
+      </textPath>
+    </text>
+
+    <!-- Texto curvo abajo -->
+    <text
+      class="lm-text-bottom"
+      font-family="Caveat, 'Brush Script MT', cursive"
+      font-size="42"
+      font-weight="600"
+      fill={turquoise}
+    >
+      <textPath href="#lm-arc-bottom" startOffset="50%" text-anchor="middle"> Psicología </textPath>
+    </text>
+
+    <!-- Wordmark "eme" central, encima del disco lila -->
+    <text
+      class="lm-eme"
+      x="300"
+      y="320"
+      font-family="Caveat, 'Brush Script MT', cursive"
+      font-size="120"
+      font-weight="700"
+      fill={turquoiseDeep}
+      text-anchor="middle"
+    >
+      eme
+    </text>
+  </svg>
+</span>
+
+<style is:global>
+  /* Cargamos Caveat solo si va a usarse — Astro inserta el @import una vez. */
+  @import '@fontsource/caveat/400.css';
+  @import '@fontsource/caveat/700.css';
+</style>
+
+<style>
+  .eme-logomark {
+    display: inline-block;
+    line-height: 0;
+  }
+  .eme-logomark svg {
+    height: var(--lm-h, 120px);
+    width: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  /* === Estado estático (sin animación) ============================= */
+  .eme-logomark:not(.is-animated) .lm-disk,
+  .eme-logomark:not(.is-animated) .lm-ring,
+  .eme-logomark:not(.is-animated) .lm-wave {
+    /* No animamos, el path se ve completo. */
+  }
+  .eme-logomark:not(.is-animated) .lm-text-top,
+  .eme-logomark:not(.is-animated) .lm-text-bottom,
+  .eme-logomark:not(.is-animated) .lm-eme {
+    opacity: 1;
+  }
+
+  /* === Estado animado ============================================== */
+  /* Estado inicial: nada visible — los trazos arrancan vacíos
+   * (dashoffset = 100 sobre pathLength=100), los textos a opacity 0. */
+  .eme-logomark.is-animated .lm-ring,
+  .eme-logomark.is-animated .lm-wave,
+  .eme-logomark.is-animated .lm-disk {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  .eme-logomark.is-animated .lm-text-top,
+  .eme-logomark.is-animated .lm-text-bottom,
+  .eme-logomark.is-animated .lm-eme {
+    opacity: 0;
+  }
+
+  /* Animaciones — ritmo "velocidad media", total ~2.8s.
+   * Curva "ease-out" para que entre con energía y se asiente.
+   *
+   * Timeline:
+   *    0.0 - 0.7s  → ring-1 (turquesa, arco superior)
+   *    0.4 - 1.1s  → ring-2 (turquesa, arco inferior)
+   *    0.5 - 1.2s  → texto curvo "Espacio Macarena Espigares" (fade)
+   *    0.8 - 1.5s  → texto curvo "Psicología" (fade)
+   *    1.0 - 1.6s  → "eme" wordmark (fade)
+   *    1.3 - 1.6s  → wave bajo eme (trazado)
+   *    1.6 - 2.8s  → disco lila (pincelada circular gruesa)
+   */
+  .eme-logomark.is-animated .lm-ring-1 {
+    animation: lm-draw 700ms cubic-bezier(0.55, 0, 0.2, 1) 0ms forwards;
+  }
+  .eme-logomark.is-animated .lm-ring-2 {
+    animation: lm-draw 700ms cubic-bezier(0.55, 0, 0.2, 1) 400ms forwards;
+  }
+  .eme-logomark.is-animated .lm-text-top {
+    animation: lm-fade 700ms ease-out 500ms forwards;
+  }
+  .eme-logomark.is-animated .lm-text-bottom {
+    animation: lm-fade 700ms ease-out 800ms forwards;
+  }
+  .eme-logomark.is-animated .lm-eme {
+    animation: lm-fade-up 600ms cubic-bezier(0.2, 0, 0.2, 1) 1000ms forwards;
+  }
+  .eme-logomark.is-animated .lm-wave {
+    animation: lm-draw 400ms cubic-bezier(0.55, 0, 0.2, 1) 1300ms forwards;
+  }
+  .eme-logomark.is-animated .lm-disk {
+    animation: lm-draw 1200ms cubic-bezier(0.55, 0, 0.25, 1) 1600ms forwards;
+  }
+
+  @keyframes lm-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes lm-fade {
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes lm-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* prefers-reduced-motion: el logo se muestra estático directamente. */
+  @media (prefers-reduced-motion: reduce) {
+    .eme-logomark.is-animated .lm-ring,
+    .eme-logomark.is-animated .lm-wave,
+    .eme-logomark.is-animated .lm-disk {
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+      animation: none;
+    }
+    .eme-logomark.is-animated .lm-text-top,
+    .eme-logomark.is-animated .lm-text-bottom,
+    .eme-logomark.is-animated .lm-eme {
+      opacity: 1;
+      animation: none;
+    }
+  }
+</style>
