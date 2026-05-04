@@ -1,0 +1,309 @@
+---
+/**
+ * ServiceHeroArt — ilustración hero específica por servicio.
+ *
+ * Por qué SVG inline en lugar de foto stock:
+ *  - Cero bytes de imagen → ayuda a Lighthouse mobile ≥ 95.
+ *  - Identidad de marca consistente; no hay riesgo de "AI slop" genérico.
+ *  - Reutiliza tokens de paleta (`var(--color-*)`) — si cambia la marca,
+ *    cambian todas las hero art.
+ *  - El terapeuta puede subir foto propia desde /studio: el `[slug].astro`
+ *    da prioridad a `service.heroImage` cuando existe.
+ *
+ * Cada slug tiene su propio motivo abstracto (no fotorrealista, no clínico):
+ *  · terapia-individual         → halo interior, foco hacia adentro.
+ *  · terapia-pareja             → dos arcos entrelazados.
+ *  · terapia-familiar           → racimo de óvalos concéntricos.
+ *  · terapia-infantojuvenil     → constelación lúdica de formas.
+ *  · emdr                       → onda bilateral + pulso ocular.
+ *  · peritaje-psicologico       → líneas equilibradas (balanza abstracta).
+ *  · programas-colectivos       → círculos solapados (grupo).
+ *  · supervision-mentorizacion  → pasos ascendentes + nodos conectados.
+ */
+
+interface Props {
+  slug: string;
+  /** Texto descriptivo para lectores (no decorativo del todo). */
+  alt?: string;
+  class?: string;
+}
+
+const { slug, alt, class: className = '' } = Astro.props as Props;
+
+interface Variant {
+  /** Color principal (gradient origen). */
+  hue: string;
+  /** Color secundario (gradient destino). */
+  hueAlt: string;
+  /** Color de acento de la figura. */
+  ink: string;
+  /** Cómo se renderiza el motivo abstracto. */
+  motif:
+    | 'individual'
+    | 'pareja'
+    | 'familia'
+    | 'infanto'
+    | 'emdr'
+    | 'peritaje'
+    | 'colectivos'
+    | 'supervision';
+}
+
+const VARIANTS: Record<string, Variant> = {
+  'terapia-individual': {
+    hue: 'var(--color-brand-100)',
+    hueAlt: 'var(--color-mint-100)',
+    ink: 'var(--color-brand-600)',
+    motif: 'individual',
+  },
+  'terapia-pareja': {
+    hue: 'var(--color-coral-100)',
+    hueAlt: 'var(--color-sun-100)',
+    ink: 'var(--color-coral-600)',
+    motif: 'pareja',
+  },
+  'terapia-familiar': {
+    hue: 'var(--color-mint-100)',
+    hueAlt: 'var(--color-sun-50)',
+    ink: 'var(--color-mint-700)',
+    motif: 'familia',
+  },
+  'terapia-infantojuvenil': {
+    hue: 'var(--color-sun-100)',
+    hueAlt: 'var(--color-coral-100)',
+    ink: 'var(--color-coral-600)',
+    motif: 'infanto',
+  },
+  emdr: {
+    hue: 'var(--color-accent-100)',
+    hueAlt: 'var(--color-brand-100)',
+    ink: 'var(--color-accent-700)',
+    motif: 'emdr',
+  },
+  'peritaje-psicologico': {
+    hue: 'var(--color-paper-soft)',
+    hueAlt: 'var(--color-brand-50)',
+    ink: 'var(--color-ink-soft)',
+    motif: 'peritaje',
+  },
+  'programas-colectivos': {
+    hue: 'var(--color-mint-50)',
+    hueAlt: 'var(--color-accent-100)',
+    ink: 'var(--color-accent-700)',
+    motif: 'colectivos',
+  },
+  'supervision-mentorizacion': {
+    hue: 'var(--color-brand-50)',
+    hueAlt: 'var(--color-accent-50)',
+    ink: 'var(--color-brand-700)',
+    motif: 'supervision',
+  },
+};
+
+const v: Variant = VARIANTS[slug] ?? {
+  hue: 'var(--color-brand-100)',
+  hueAlt: 'var(--color-paper-soft)',
+  ink: 'var(--color-brand-600)',
+  motif: 'individual',
+};
+
+const gradId = `eme-svc-grad-${slug}`;
+const grainId = `eme-svc-grain-${slug}`;
+---
+
+<svg
+  class:list={['eme-service-hero', className]}
+  viewBox="0 0 1280 640"
+  preserveAspectRatio="xMidYMid slice"
+  role="img"
+  aria-label={alt ?? `Ilustración del servicio ${slug.replace(/-/g, ' ')}`}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color={v.hue}></stop>
+      <stop offset="100%" stop-color={v.hueAlt}></stop>
+    </linearGradient>
+    <radialGradient id={`${gradId}-spot`} cx="0.7" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="white" stop-opacity="0.6"></stop>
+      <stop offset="60%" stop-color="white" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id={grainId} x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"
+      ></feTurbulence>
+      <feColorMatrix
+        type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.06 0"
+      ></feColorMatrix>
+    </filter>
+  </defs>
+
+  <!-- Fondo gradiente base + spotlight + grano -->
+  <rect width="1280" height="640" fill={`url(#${gradId})`}></rect>
+  <rect width="1280" height="640" fill={`url(#${gradId}-spot)`}></rect>
+  <rect width="1280" height="640" filter={`url(#${grainId})`} opacity="0.85"></rect>
+
+  {
+    v.motif === 'individual' && (
+      <g stroke={v.ink} stroke-width="1.5" fill="none" opacity="0.9">
+        {/* Halo concéntrico — foco interior */}
+        <circle cx="640" cy="320" r="90" fill={v.ink} opacity="0.12" stroke="none" />
+        <circle cx="640" cy="320" r="140" opacity="0.55" />
+        <circle cx="640" cy="320" r="200" opacity="0.4" />
+        <circle cx="640" cy="320" r="280" opacity="0.25" />
+        <circle cx="640" cy="320" r="370" opacity="0.15" stroke-dasharray="2 6" />
+        {/* Rayo lateral */}
+        <line x1="640" y1="60" x2="640" y2="100" opacity="0.5" />
+        <line x1="900" y1="320" x2="940" y2="320" opacity="0.5" />
+        <line x1="380" y1="320" x2="340" y2="320" opacity="0.5" />
+        <line x1="640" y1="540" x2="640" y2="580" opacity="0.5" />
+      </g>
+    )
+  }
+
+  {
+    v.motif === 'pareja' && (
+      <g stroke={v.ink} stroke-width="2" fill="none">
+        {/* Dos arcos que se entrelazan */}
+        <path d="M 380 460 C 380 240 540 160 740 240 C 900 320 920 460 740 540" opacity="0.7" />
+        <path d="M 900 180 C 900 400 740 480 540 400 C 380 320 360 180 540 100" opacity="0.7" />
+        <circle cx="540" cy="300" r="14" fill={v.ink} stroke="none" opacity="0.6" />
+        <circle cx="740" cy="340" r="14" fill={v.ink} stroke="none" opacity="0.6" />
+      </g>
+    )
+  }
+
+  {
+    v.motif === 'familia' && (
+      <g stroke={v.ink} stroke-width="1.5" fill="none">
+        {/* Racimo: 5 elipses concéntricas con tamaños diferentes (familia) */}
+        <ellipse cx="500" cy="340" rx="80" ry="100" opacity="0.45" />
+        <ellipse cx="640" cy="280" rx="100" ry="130" opacity="0.6" />
+        <ellipse cx="780" cy="340" rx="80" ry="100" opacity="0.45" />
+        <ellipse cx="560" cy="440" rx="60" ry="75" opacity="0.5" />
+        <ellipse cx="720" cy="440" rx="60" ry="75" opacity="0.5" />
+        {/* Línea base — suelo común */}
+        <line x1="380" y1="540" x2="900" y2="540" opacity="0.3" stroke-dasharray="3 5" />
+      </g>
+    )
+  }
+
+  {
+    v.motif === 'infanto' && (
+      <g>
+        {/* Constelación lúdica: triángulos, círculos, asterisco — alegre */}
+        <circle cx="380" cy="200" r="22" fill={v.ink} opacity="0.4" />
+        <circle cx="540" cy="380" r="36" fill={v.ink} opacity="0.55" />
+        <circle cx="800" cy="220" r="18" fill={v.ink} opacity="0.45" />
+        <polygon points="900,400 940,470 860,470" fill={v.ink} opacity="0.5" />
+        <polygon points="640,140 680,210 600,210" fill={v.ink} opacity="0.4" />
+        <g stroke={v.ink} stroke-width="2" stroke-linecap="round">
+          {/* Asterisco — chispa */}
+          <line x1="320" y1="460" x2="320" y2="500" />
+          <line x1="300" y1="480" x2="340" y2="480" />
+          <line x1="306" y1="466" x2="334" y2="494" />
+          <line x1="306" y1="494" x2="334" y2="466" />
+        </g>
+        {/* Líneas onduladas — trazo infantil */}
+        <path
+          d="M 400 540 Q 460 520 520 540 T 640 540 T 760 540 T 880 540"
+          stroke={v.ink}
+          stroke-width="2"
+          fill="none"
+          opacity="0.6"
+        />
+      </g>
+    )
+  }
+
+  {
+    v.motif === 'emdr' && (
+      <g stroke={v.ink} stroke-width="2" fill="none">
+        {/* Onda bilateral central + pulso ocular abstracto */}
+        <path
+          d="M 200 320 Q 320 220 440 320 T 680 320 T 920 320 T 1160 320"
+          opacity="0.55"
+          stroke-width="2.5"
+        />
+        <path
+          d="M 200 360 Q 320 460 440 360 T 680 360 T 920 360 T 1160 360"
+          opacity="0.4"
+          stroke-width="2"
+          stroke-dasharray="6 6"
+        />
+        {/* Iris / pupila como pulso central */}
+        <circle cx="640" cy="340" r="60" opacity="0.7" />
+        <circle cx="640" cy="340" r="32" opacity="0.5" />
+        <circle cx="640" cy="340" r="10" fill={v.ink} stroke="none" />
+        {/* Reticulado horizontal — bilateralidad */}
+        <line x1="200" y1="160" x2="1080" y2="160" opacity="0.18" stroke-dasharray="2 8" />
+        <line x1="200" y1="520" x2="1080" y2="520" opacity="0.18" stroke-dasharray="2 8" />
+      </g>
+    )
+  }
+
+  {
+    v.motif === 'peritaje' && (
+      <g stroke={v.ink} stroke-width="1.5" fill="none">
+        {/* Balanza abstracta: barra horizontal con dos pesos a los lados */}
+        <line x1="640" y1="140" x2="640" y2="320" opacity="0.7" />
+        <line x1="420" y1="320" x2="860" y2="320" opacity="0.7" />
+        {/* Cuerdas */}
+        <line x1="420" y1="320" x2="420" y2="420" opacity="0.5" />
+        <line x1="860" y1="320" x2="860" y2="420" opacity="0.5" />
+        {/* Platos como elipses */}
+        <ellipse cx="420" cy="430" rx="80" ry="14" opacity="0.6" />
+        <ellipse cx="860" cy="430" rx="80" ry="14" opacity="0.6" />
+        {/* Trama como pliegos de papel */}
+        <rect x="140" y="160" width="140" height="180" opacity="0.25" />
+        <rect x="160" y="180" width="140" height="180" opacity="0.18" />
+        <rect x="1000" y="160" width="140" height="180" opacity="0.25" />
+        <rect x="1020" y="180" width="140" height="180" opacity="0.18" />
+      </g>
+    )
+  }
+
+  {
+    v.motif === 'colectivos' && (
+      <g stroke={v.ink} stroke-width="1.6" fill="none">
+        {/* Grupo: 6 círculos solapados como red de personas */}
+        <circle cx="440" cy="300" r="80" opacity="0.55" />
+        <circle cx="560" cy="380" r="80" opacity="0.55" />
+        <circle cx="680" cy="280" r="80" opacity="0.55" />
+        <circle cx="800" cy="380" r="80" opacity="0.55" />
+        <circle cx="920" cy="300" r="80" opacity="0.55" />
+        <circle cx="680" cy="460" r="80" opacity="0.55" />
+        {/* Centro — círculo con relleno (grupo unido) */}
+        <circle cx="680" cy="370" r="20" fill={v.ink} stroke="none" opacity="0.45" />
+      </g>
+    )
+  }
+
+  {
+    v.motif === 'supervision' && (
+      <g stroke={v.ink} stroke-width="1.8" fill="none">
+        {/* Pasos ascendentes: tres barras subiendo + línea conectora */}
+        <rect x="320" y="440" width="120" height="80" opacity="0.55" />
+        <rect x="500" y="380" width="120" height="140" opacity="0.65" />
+        <rect x="680" y="320" width="120" height="200" opacity="0.75" />
+        <rect x="860" y="240" width="120" height="280" opacity="0.85" />
+        {/* Camino punteado de mentor */}
+        <path d="M 320 200 Q 480 240 640 220 T 920 180" stroke-dasharray="6 6" opacity="0.6" />
+        <circle cx="320" cy="200" r="10" fill={v.ink} stroke="none" opacity="0.7" />
+        <circle cx="920" cy="180" r="10" fill={v.ink} stroke="none" opacity="0.7" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .eme-service-hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+</style>
