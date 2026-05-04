@@ -28,6 +28,7 @@
     "import:wp-images": "tsx scripts/import-wp-images.ts",
     "upload:team-photos": "tsx scripts/upload-team-photos.ts",
     "migrate:wp": "tsx scripts/migrate-wp.ts",
+    "migrate:wp-extra": "tsx scripts/migrate-wp-extra.ts",
     "build:redirects": "tsx scripts/build-redirects.ts",
     "prepare": "husky"
   },
