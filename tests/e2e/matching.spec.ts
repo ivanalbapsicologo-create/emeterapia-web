@@ -7,7 +7,7 @@ import { test, expect } from '@playwright/test';
  */
 
 test.describe('Matching wizard', () => {
-  test('reach the result page through the 5 steps', async ({ page }) => {
+  test('reach the result page through the 7 steps', async ({ page }) => {
     await page.goto('/encajamos');
     // Dev server may take several seconds to compile the React island chunk
     // on first load — give the hydration flag a generous timeout.
@@ -39,7 +39,19 @@ test.describe('Matching wizard', () => {
     await page.getByRole('button', { name: /Online/ }).click();
     await page.getByRole('button', { name: /Siguiente/ }).click();
 
-    // Step 5: preferences (opcional)
+    // Step 5: context (multi-select chips, nuevo)
+    // Elegimos "Salud" para evitar la regla laboral (que dependería de que
+    // el catálogo de Sanity tenga un terapeuta con jobTitle "laboral|coach").
+    await expect(page.getByRole('heading', { name: '¿Dónde está pasando esto?' })).toBeVisible();
+    await page.getByRole('button', { name: /^Salud$/ }).click();
+    await page.getByRole('button', { name: /Siguiente/ }).click();
+
+    // Step 6: urgency (single-select, nuevo)
+    await expect(page.getByRole('heading', { name: '¿Cuándo te gustaría empezar?' })).toBeVisible();
+    await page.getByRole('button', { name: /Estoy explorando/ }).click();
+    await page.getByRole('button', { name: /Siguiente/ }).click();
+
+    // Step 7: preferences (opcional)
     await expect(
       page.getByRole('heading', { name: '¿Hay algo más que te importe?' }),
     ).toBeVisible();
@@ -61,7 +73,7 @@ test.describe('Matching wizard', () => {
       timeout: 20_000,
     });
 
-    // Avanza rápido hasta el paso de notes.
+    // Avanza rápido hasta el paso de notes (7 pasos hasta llegar a preferences).
     await page.getByRole('button', { name: /Crecimiento personal/ }).click();
     await expect(page.getByRole('button', { name: /Crecimiento personal/ })).toHaveAttribute(
       'aria-pressed',
@@ -73,6 +85,12 @@ test.describe('Matching wizard', () => {
     await page.getByRole('button', { name: /^Sí$/ }).click();
     await page.getByRole('button', { name: /Siguiente/ }).click();
     await page.getByRole('button', { name: /^Online/ }).click();
+    await page.getByRole('button', { name: /Siguiente/ }).click();
+    // Step 5: context
+    await page.getByRole('button', { name: /^Otro$/ }).click();
+    await page.getByRole('button', { name: /Siguiente/ }).click();
+    // Step 6: urgency
+    await page.getByRole('button', { name: /Estoy explorando/ }).click();
     await page.getByRole('button', { name: /Siguiente/ }).click();
 
     // Escribe palabra clave de crisis.

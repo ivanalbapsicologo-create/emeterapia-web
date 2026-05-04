@@ -62,10 +62,26 @@ function pickServiceSlug(answers: Answers): string {
 
 function pickTherapist(
   serviceSlug: string,
+  answers: Answers,
   therapists: readonly TherapistRef[],
 ): TherapistRef | undefined {
   if (therapists.length === 0) return undefined;
-  // Prefiere el primer terapeuta que liste el servicio entre sus especialidades.
+
+  // Regla especial: si el contexto incluye "trabajo" Y el motivo es individual
+  // (terapia-individual), priorizamos al/la terapeuta cuyo jobTitle indica
+  // psicología laboral. Hoy esto matchea Iván Alba ("Psicología laboral" en
+  // su jobTitle migrado del WP). Si no hay nadie así, sigue el flujo normal.
+  if (
+    serviceSlug === 'terapia-individual' &&
+    answers.contexts.includes('trabajo') &&
+    answers.who === 'yo'
+  ) {
+    const laboralExpert = therapists.find((t) => /laboral|coach/i.test(t.jobTitle ?? ''));
+    if (laboralExpert) return laboralExpert;
+  }
+
+  // Por defecto: prefiere el primer terapeuta que liste el servicio entre
+  // sus especialidades.
   const specialist = therapists.find((t) => t.specialtySlugs.includes(serviceSlug));
   if (specialist) return specialist;
   // Fallback: el primero del catálogo (los seeds lo ordenan).
@@ -74,6 +90,13 @@ function pickTherapist(
 
 function buildReason(answers: Answers, service: ServiceRef): string {
   // Frases cortas, sin diagnóstico. Reflejan literalmente lo que el usuario marcó.
+  if (
+    answers.contexts.includes('trabajo') &&
+    answers.who === 'yo' &&
+    service.slug === 'terapia-individual'
+  ) {
+    return `Lo que cuentas tiene un componente laboral. ${service.title} con enfoque integrador encaja.`;
+  }
   if (answers.who === 'pareja') {
     return `Vienes con tu pareja: lo trabajamos en ${service.title.toLowerCase()}.`;
   }
@@ -125,7 +148,7 @@ export function match(
       lead: '',
     };
 
-  const therapist = pickTherapist(serviceSlug, catalog.therapists);
+  const therapist = pickTherapist(serviceSlug, answers, catalog.therapists);
 
   return {
     service,

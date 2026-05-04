@@ -22,11 +22,21 @@ export type Format = 'presencial' | 'online' | 'indiferente';
 
 export type Gender = 'mujer' | 'hombre' | 'indiferente';
 
+/** Contexto vital: dónde está pasando lo que trae a la persona aquí. */
+export type Context = 'trabajo' | 'estudios' | 'familia' | 'pareja' | 'salud' | 'otro';
+
+/** Cuándo le gustaría empezar. Pista para priorizar respuesta del equipo. */
+export type Urgency = 'ya' | 'esta-semana' | 'explorando';
+
 export interface Answers {
   areas: Area[];
   who: Who;
   prior: Prior;
   format: Format;
+  /** Contextos vitales (multi-select). "trabajo" enruta hacia Iván Alba. */
+  contexts: Context[];
+  /** Cuándo le gustaría empezar. */
+  urgency: Urgency;
   /** Texto libre opcional. NUNCA enviado a un LLM en este flujo determinista. */
   notes?: string;
   preferences: {

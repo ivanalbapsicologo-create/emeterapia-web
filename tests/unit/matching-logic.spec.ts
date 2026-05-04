@@ -36,6 +36,8 @@ const baseAnswers: Answers = {
   who: 'yo',
   prior: 'no',
   format: 'indiferente',
+  contexts: [],
+  urgency: 'explorando',
   preferences: { gender: 'indiferente' },
 };
 
@@ -94,6 +96,43 @@ test.describe('matching-logic > pickTherapist', () => {
     const r = match(baseAnswers, { services, therapists: [] });
     expect(r.therapist).toBeUndefined();
     expect(r.service.slug).toBe('terapia-individual');
+  });
+
+  test('contexto laboral + who=yo + servicio individual → terapeuta con jobTitle laboral', () => {
+    const therapistsWithLaboral: TherapistRef[] = [
+      ...therapists,
+      {
+        slug: 'ivan-alba',
+        name: 'Iván Alba',
+        jobTitle: 'Psicólogo sanitario · Executive Coach · Psicología Laboral',
+        specialtySlugs: ['terapia-individual'],
+      },
+    ];
+    const r = match(
+      { ...baseAnswers, contexts: ['trabajo'], areas: ['ansiedad'] },
+      { services, therapists: therapistsWithLaboral },
+    );
+    expect(r.service.slug).toBe('terapia-individual');
+    expect(r.therapist?.slug).toBe('ivan-alba');
+  });
+
+  test('contexto laboral pero who=pareja → ignora la regla laboral', () => {
+    const therapistsWithLaboral: TherapistRef[] = [
+      ...therapists,
+      {
+        slug: 'ivan-alba',
+        name: 'Iván Alba',
+        jobTitle: 'Psicólogo sanitario · Psicología Laboral',
+        specialtySlugs: ['terapia-individual'],
+      },
+    ];
+    const r = match(
+      { ...baseAnswers, contexts: ['trabajo'], who: 'pareja' },
+      { services, therapists: therapistsWithLaboral },
+    );
+    expect(r.service.slug).toBe('terapia-pareja');
+    // No debe ir a Iván porque viene en pareja
+    expect(r.therapist?.slug).not.toBe('ivan-alba');
   });
 });
 

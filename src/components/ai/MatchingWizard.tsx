@@ -19,11 +19,13 @@ import { detectCrisis, match as runMatch } from './matching-logic';
 import type {
   Answers,
   Area,
+  Context,
   Format,
   Gender,
   MatchResult,
   ServiceRef,
   TherapistRef,
+  Urgency,
   Who,
 } from './matching-types';
 
@@ -65,7 +67,22 @@ const GENDER_OPTIONS: Array<{ value: Gender; label: string }> = [
   { value: 'hombre', label: 'Hombre' },
 ];
 
-const STEPS = ['areas', 'who', 'prior', 'format', 'preferences'] as const;
+const CONTEXT_OPTIONS: Array<{ value: Context; label: string; emoji: string }> = [
+  { value: 'trabajo', label: 'Trabajo', emoji: '◆' },
+  { value: 'estudios', label: 'Estudios', emoji: '◇' },
+  { value: 'familia', label: 'Familia', emoji: '◯' },
+  { value: 'pareja', label: 'Pareja', emoji: '◈' },
+  { value: 'salud', label: 'Salud', emoji: '✚' },
+  { value: 'otro', label: 'Otro', emoji: '∗' },
+];
+
+const URGENCY_OPTIONS: Array<{ value: Urgency; label: string; sub: string }> = [
+  { value: 'ya', label: 'Es urgente', sub: 'Quiero empezar ya' },
+  { value: 'esta-semana', label: 'Esta semana o la próxima', sub: 'Pronto, sin prisa' },
+  { value: 'explorando', label: 'Estoy explorando', sub: 'Sin urgencia' },
+];
+
+const STEPS = ['areas', 'who', 'prior', 'format', 'context', 'urgency', 'preferences'] as const;
 type StepId = (typeof STEPS)[number];
 
 function Chip({
@@ -222,6 +239,8 @@ export default function MatchingWizard({ services, therapists, bookingUrl }: Pro
   const [who, setWho] = useState<Who | null>(null);
   const [prior, setPrior] = useState<'si' | 'no' | null>(null);
   const [format, setFormat] = useState<Format | null>(null);
+  const [contexts, setContexts] = useState<Context[]>([]);
+  const [urgency, setUrgency] = useState<Urgency | null>(null);
   const [gender, setGender] = useState<Gender>('indiferente');
   const [notes, setNotes] = useState('');
   const [done, setDone] = useState(false);
@@ -242,18 +261,24 @@ export default function MatchingWizard({ services, therapists, bookingUrl }: Pro
         return prior !== null;
       case 'format':
         return format !== null;
+      case 'context':
+        return contexts.length > 0;
+      case 'urgency':
+        return urgency !== null;
       case 'preferences':
         return true; // step opcional
     }
-  }, [currentStep, areas, who, prior, format]);
+  }, [currentStep, areas, who, prior, format, contexts, urgency]);
 
   const result = useMemo<MatchResult | null>(() => {
-    if (!done || who === null || prior === null || format === null) return null;
+    if (!done || who === null || prior === null || format === null || urgency === null) return null;
     const answers: Answers = {
       areas,
       who,
       prior,
       format,
+      contexts,
+      urgency,
       preferences: { gender },
       ...(notes.trim() ? { notes: notes.trim() } : {}),
     };
@@ -266,7 +291,7 @@ export default function MatchingWizard({ services, therapists, bookingUrl }: Pro
       w.plausible?.('matching:complete', { props: { service: r.service.slug } });
     }
     return r;
-  }, [done, areas, who, prior, format, gender, notes, services, therapists]);
+  }, [done, areas, who, prior, format, contexts, urgency, gender, notes, services, therapists]);
 
   const showCrisis = notes.trim().length > 0 && detectCrisis(notes);
 
@@ -277,6 +302,8 @@ export default function MatchingWizard({ services, therapists, bookingUrl }: Pro
     setWho(null);
     setPrior(null);
     setFormat(null);
+    setContexts([]);
+    setUrgency(null);
     setGender('indiferente');
     setNotes('');
   };
@@ -431,6 +458,67 @@ export default function MatchingWizard({ services, therapists, bookingUrl }: Pro
                       : 'border-line bg-paper hover:border-brand-300')
                   }
                   aria-pressed={format === opt.value}
+                >
+                  <p className="text-ink font-semibold">{opt.label}</p>
+                  <p className="text-ink-soft mt-1 text-sm">{opt.sub}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {currentStep === 'context' && (
+          <div>
+            <h2 className="font-display text-ink text-3xl font-semibold">
+              ¿Dónde está pasando esto?
+            </h2>
+            <p className="text-ink-soft mt-2">
+              Marca lo que aplique. Nos ayuda a entender el contexto.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {CONTEXT_OPTIONS.map((opt) => (
+                <Chip
+                  key={opt.value}
+                  active={contexts.includes(opt.value)}
+                  onClick={() => {
+                    setContexts((prev) =>
+                      prev.includes(opt.value)
+                        ? prev.filter((c) => c !== opt.value)
+                        : [...prev, opt.value],
+                    );
+                  }}
+                >
+                  <span className="mr-1.5" aria-hidden="true">
+                    {opt.emoji}
+                  </span>
+                  {opt.label}
+                </Chip>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {currentStep === 'urgency' && (
+          <div>
+            <h2 className="font-display text-ink text-3xl font-semibold">
+              ¿Cuándo te gustaría empezar?
+            </h2>
+            <p className="text-ink-soft mt-2">
+              Esto solo nos ayuda a priorizar el contacto, no influye en lo que te recomendamos.
+            </p>
+            <div className="mt-6 grid gap-3 sm:grid-cols-3">
+              {URGENCY_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setUrgency(opt.value)}
+                  className={
+                    'min-h-20 rounded-2xl border p-5 text-left transition-all ' +
+                    (urgency === opt.value
+                      ? 'border-brand-600 bg-brand-50 ring-brand-200 ring-2'
+                      : 'border-line bg-paper hover:border-brand-300')
+                  }
+                  aria-pressed={urgency === opt.value}
                 >
                   <p className="text-ink font-semibold">{opt.label}</p>
                   <p className="text-ink-soft mt-1 text-sm">{opt.sub}</p>
