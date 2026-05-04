@@ -74,6 +74,7 @@ const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
   </head>
   <body class="bg-paper text-ink min-h-screen antialiased">
     <SkipLink />
+    <div class="eme-scroll-progress" aria-hidden="true"></div>
     <IntroSplash />
     <Header />
     <main id="main-content">
@@ -81,5 +82,29 @@ const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     </main>
     <Footer />
     {!hideStickyCta && <StickyCTA />}
+    <script>
+      // Indicador de progreso de scroll. Actualiza --scroll-progress en
+      // la barra fija con rAF; tolerante a prefers-reduced-motion (no se
+      // anima la transición pero el valor se sigue actualizando).
+      const bar = document.querySelector('.eme-scroll-progress') as HTMLElement | null;
+      if (bar) {
+        let ticking = false;
+        const update = () => {
+          const max = (document.documentElement.scrollHeight || 0) - window.innerHeight;
+          const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.setProperty('--scroll-progress', String(ratio));
+          ticking = false;
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+          }
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll, { passive: true });
+        update();
+      }
+    </script>
   </body>
 </html>

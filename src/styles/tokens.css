@@ -200,6 +200,91 @@
   }
 }
 
+/* Indicador de progreso de scroll — barra fina, fija arriba, gradiente de
+ * marca. Se conduce con --scroll-progress (0 → 1) actualizado por JS. */
+.eme-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-500) 0%,
+    var(--color-accent-500) 50%,
+    var(--color-coral-500) 100%
+  );
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  transition: transform 80ms linear;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .eme-scroll-progress {
+    transition: none;
+  }
+}
+
+/* Grano de papel — patrón sutil que añade tactilidad a fondos planos.
+ * Usar como overlay encima de cualquier sección con position:relative. */
+.eme-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  opacity: 0.7;
+  mix-blend-mode: multiply;
+}
+
+/* Gradiente mesh atmosférico — capa decorativa con tres focos suaves de
+ * color. Útil en hero/feature bands para sumar profundidad sin imágenes. */
+.eme-mesh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(at 20% 20%, var(--color-brand-100), transparent 50%),
+    radial-gradient(at 80% 30%, var(--color-accent-100), transparent 55%),
+    radial-gradient(at 50% 90%, var(--color-coral-100), transparent 60%);
+  opacity: 0.55;
+}
+
+/* Hero entrance — fade + rise escalonado sobre el bloque hero.
+ * El bloque debe llevar `.eme-hero-rise`. Hijos directos animan en orden.
+ * Respeta `prefers-reduced-motion`. */
+.eme-hero-rise > * {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: eme-hero-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.eme-hero-rise > *:nth-child(1) {
+  animation-delay: 60ms;
+}
+.eme-hero-rise > *:nth-child(2) {
+  animation-delay: 180ms;
+}
+.eme-hero-rise > *:nth-child(3) {
+  animation-delay: 320ms;
+}
+.eme-hero-rise > *:nth-child(n + 4) {
+  animation-delay: 440ms;
+}
+@keyframes eme-hero-rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .eme-hero-rise > * {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
 /* Cards de servicio con tint de color: hover más rico (lift + scale +
  * sombra extendida) en lugar del simple translate-Y. */
 .eme-card-tint {
