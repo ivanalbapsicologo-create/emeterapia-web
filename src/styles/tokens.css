@@ -92,8 +92,11 @@
    * El toque manuscrito del logo aporta calidez por sí mismo; no añadimos
    * una segunda script para no saturar.
    */
-  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Fraunces Variable', 'Inter Variable', ui-serif, Georgia, serif;
+  --font-sans:
+    'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-display:
+    'Fraunces Variable', 'Fraunces Fallback', 'Inter Variable', ui-serif, Georgia, serif;
 
   /* Tamaños tipográficos fluidos */
   --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
@@ -126,6 +129,33 @@
   --breakpoint-md: 48rem; /*  768px */
   --breakpoint-lg: 64rem; /* 1024px */
   --breakpoint-xl: 80rem; /* 1280px */
+}
+
+/* Fallbacks de tipografía con métricas ajustadas para evitar layout-shift
+ * (CLS) cuando Fraunces/Inter terminan de cargar. Las propiedades
+ * size-adjust + *-override hacen que la fuente del sistema "calce" las
+ * mismas medidas (x-height, alturas, anchuras) que la fuente real. Cuando
+ * la real entra, no hay reflow.
+ *
+ * Métricas tomadas del proyecto Fontaine (capsizecss/fontaine) para
+ * Fraunces variable y para Inter — son aproximadas pero buenas.
+ * Si en el futuro queremos precisión total, hay que usar la integración
+ * de Fontaine con Astro y dejar que las calcule en build. */
+@font-face {
+  font-family: 'Fraunces Fallback';
+  src: local('Times New Roman'), local('Times');
+  size-adjust: 105%;
+  ascent-override: 92%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
 }
 
 /* Respeta prefers-reduced-motion globalmente. */

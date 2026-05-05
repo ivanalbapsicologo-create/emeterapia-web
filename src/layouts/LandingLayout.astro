@@ -34,11 +34,17 @@ const seo = {
       <LandingSections sections={landing.sections} />
     ) : (
       <section class="py-32">
+        {/* Fallback "en construcción": deliberadamente uso system-ui (no
+            font-display) para evitar el reflow al cargar Fraunces. Cuando
+            la landing tenga contenido en sanity, esta rama no se renderiza
+            y el resto de la página sí usa la tipografía de marca. */}
         <div class="text-center">
           <p class="text-brand-700 text-sm font-semibold tracking-wide uppercase">
             En construcción
           </p>
-          <h1 class="font-display mt-4 text-4xl font-semibold">{fallbackTitle}</h1>
+          <h1 class="mt-4 text-3xl font-semibold" style="font-family: ui-serif, Georgia, serif;">
+            {fallbackTitle}
+          </h1>
           <p class="text-ink-soft mx-auto mt-4 max-w-xl text-lg">
             Esta landing está siendo cargada desde el CMS. Vuelve en breve.
           </p>
