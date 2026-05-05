@@ -86,8 +86,15 @@ const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
       // Indicador de progreso de scroll. Actualiza --scroll-progress en
       // la barra fija con rAF; tolerante a prefers-reduced-motion (no se
       // anima la transición pero el valor se sigue actualizando).
-      const bar = document.querySelector('.eme-scroll-progress') as HTMLElement | null;
-      if (bar) {
+      //
+      // Re-instala los listeners en cada navegación de <ClientRouter> y
+      // limpia los anteriores para no acumularlos en sesiones largas.
+      let cleanupProgress: (() => void) | null = null;
+      const setupScrollProgress = () => {
+        cleanupProgress?.();
+        cleanupProgress = null;
+        const bar = document.querySelector('.eme-scroll-progress') as HTMLElement | null;
+        if (!bar) return;
         let ticking = false;
         const update = () => {
           const max = (document.documentElement.scrollHeight || 0) - window.innerHeight;
@@ -104,7 +111,13 @@ const jsonLdNodes = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
         window.addEventListener('scroll', onScroll, { passive: true });
         window.addEventListener('resize', onScroll, { passive: true });
         update();
-      }
+        cleanupProgress = () => {
+          window.removeEventListener('scroll', onScroll);
+          window.removeEventListener('resize', onScroll);
+        };
+      };
+      document.addEventListener('astro:page-load', setupScrollProgress);
+      document.addEventListener('astro:before-swap', () => cleanupProgress?.());
     </script>
   </body>
 </html>

@@ -27,7 +27,8 @@ const tintClass = tintMap[props.tint ?? 'coral'];
 <section class="py-20">
   <Container size="xl">
     <Reveal tag="div" class:list={['relative overflow-hidden rounded-3xl p-10 md:p-16', tintClass]}>
-      <div class="grid gap-8 md:grid-cols-2 md:items-center">
+      <div class="eme-mesh" aria-hidden="true"></div>
+      <div class="relative grid gap-8 md:grid-cols-2 md:items-center">
         <div>
           {
             props.heading && (

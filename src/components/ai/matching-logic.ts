@@ -76,7 +76,7 @@ function pickTherapist(
     answers.contexts.includes('trabajo') &&
     answers.who === 'yo'
   ) {
-    const laboralExpert = therapists.find((t) => /laboral|coach/i.test(t.jobTitle ?? ''));
+    const laboralExpert = therapists.find((t) => /laboral|coach/i.test(t.jobTitle));
     if (laboralExpert) return laboralExpert;
   }
 

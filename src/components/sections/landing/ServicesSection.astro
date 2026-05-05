@@ -26,8 +26,9 @@ const services = (props.services ?? []).filter((s): s is ServiceCard =>
 const tints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'bg-mint-50'];
 ---
 
-<section class="bg-paper-soft py-20">
-  <Container size="xl">
+<section class="bg-paper-soft relative overflow-hidden py-20">
+  <div class="eme-grain" aria-hidden="true"></div>
+  <Container size="xl" class="relative">
     <Reveal tag="div" class="max-w-2xl">
       {
         props.heading && (
@@ -46,7 +47,7 @@ const tints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'bg-mi
               <a
                 href={`/servicios/${sv.slug}`}
                 class:list={[
-                  'eme-card-tint block h-full rounded-2xl p-7',
+                  'eme-card-tint eme-card-deluxe block h-full rounded-2xl p-7',
                   tints[idx % tints.length],
                 ]}
               >
