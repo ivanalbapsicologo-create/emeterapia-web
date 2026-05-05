@@ -1,0 +1,77 @@
+name: Deploy to GitHub Pages
+
+# Despliega el `dist/` de Astro a GitHub Pages cada push a main.
+# Se usa como host del piloto en `ivanalbasanchez.com` mientras llega
+# el cutover a `emeterapia.es`.
+#
+# Requisito previo: el repo debe ser público (cuenta Free), o tener
+# GitHub Pro/Team. Si el repo es privado y la cuenta es Free, este
+# workflow no podrá publicar y fallará en `actions/deploy-pages`.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos mínimos necesarios para Pages + OIDC.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Solo un deploy a Pages a la vez.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  PUBLIC_SITE_URL: https://ivanalbasanchez.com
+  PUBLIC_INDEXABLE: 'false'
+  PUBLIC_SANITY_PROJECT_ID: ${{ vars.PUBLIC_SANITY_PROJECT_ID }}
+  PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET }}
+  PUBLIC_SANITY_API_VERSION: ${{ vars.PUBLIC_SANITY_API_VERSION }}
+
+jobs:
+  build:
+    name: Build static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # version viene de packageManager en package.json — declarar ambos rompe.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: pnpm build
+
+      # Pages necesita el dominio en un fichero CNAME dentro del artifact
+      # cuando se usa custom domain. Lo escribimos aquí en lugar de en
+      # /public para no contaminar otros builds.
+      - name: Write CNAME for custom domain
+        run: echo 'ivanalbasanchez.com' > dist/CNAME
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    name: Deploy artifact
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
