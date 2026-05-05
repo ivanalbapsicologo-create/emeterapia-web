@@ -43,9 +43,11 @@ jobs:
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || 'https://emeterapia.es' }}
       PUBLIC_INDEXABLE: ${{ vars.PUBLIC_INDEXABLE || 'false' }}
       PUBLIC_PLAUSIBLE_DOMAIN: ${{ vars.PUBLIC_PLAUSIBLE_DOMAIN || 'emeterapia.es' }}
-      PUBLIC_SANITY_PROJECT_ID: ${{ secrets.PUBLIC_SANITY_PROJECT_ID }}
+      # PUBLIC_* viajan al bundle cliente, no son secretos. Definidos como
+      # `vars` en Settings → Variables (no en Secrets).
+      PUBLIC_SANITY_PROJECT_ID: ${{ vars.PUBLIC_SANITY_PROJECT_ID }}
       PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET || 'production' }}
-      PUBLIC_SANITY_API_VERSION: '2024-10-01'
+      PUBLIC_SANITY_API_VERSION: ${{ vars.PUBLIC_SANITY_API_VERSION || '2024-10-01' }}
       SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
       CALCOM_USERNAME: ${{ vars.CALCOM_USERNAME || 'ivan-alba-sanchez-d5j2uo' }}
 

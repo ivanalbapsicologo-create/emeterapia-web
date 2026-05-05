@@ -12,6 +12,9 @@ on:
 env:
   PUBLIC_SITE_URL: https://emeterapia.es
   PUBLIC_INDEXABLE: 'false'
+  PUBLIC_SANITY_PROJECT_ID: ${{ vars.PUBLIC_SANITY_PROJECT_ID }}
+  PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET }}
+  PUBLIC_SANITY_API_VERSION: ${{ vars.PUBLIC_SANITY_API_VERSION }}
 
 jobs:
   lighthouse:

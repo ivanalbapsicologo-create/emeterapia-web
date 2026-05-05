@@ -12,6 +12,12 @@ concurrency:
 env:
   PUBLIC_SITE_URL: https://emeterapia.es
   PUBLIC_INDEXABLE: 'false'
+  # Variables públicas de Sanity. Definidas como `vars` (no secrets):
+  # `PUBLIC_*` se inyecta en el bundle cliente, así que no son secretos.
+  # Configurar en: Settings → Secrets and variables → Actions → Variables.
+  PUBLIC_SANITY_PROJECT_ID: ${{ vars.PUBLIC_SANITY_PROJECT_ID }}
+  PUBLIC_SANITY_DATASET: ${{ vars.PUBLIC_SANITY_DATASET }}
+  PUBLIC_SANITY_API_VERSION: ${{ vars.PUBLIC_SANITY_API_VERSION }}
 
 jobs:
   build:
