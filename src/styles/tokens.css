@@ -313,3 +313,38 @@
     transition: box-shadow 200ms ease;
   }
 }
+
+/* Variante deluxe: añade un brillo diagonal que cruza la card en hover.
+ * Se combina con `.eme-card-tint` para conservar el lift + sombra. El
+ * pseudo-elemento queda recortado por overflow:hidden + position:relative.
+ * Usa `aria-hidden`-style: ningún contenido semántico afectado.
+ */
+.eme-card-deluxe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.eme-card-deluxe::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 66%
+  );
+  transform: translateX(-110%);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  pointer-events: none;
+}
+.eme-card-deluxe:hover::after,
+.eme-card-deluxe:focus-visible::after {
+  transform: translateX(110%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .eme-card-deluxe::after {
+    display: none;
+  }
+}

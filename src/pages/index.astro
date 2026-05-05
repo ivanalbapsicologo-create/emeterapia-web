@@ -24,6 +24,7 @@ const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'b
 <BaseLayout seo={seo} jsonLd={localBusinessJsonLd()}>
   {/* HERO ----------------------------------------------------------------- */}
   <section class="relative overflow-hidden pt-10 pb-20 md:pt-16 md:pb-32">
+    <div class="eme-grain" aria-hidden="true"></div>
     {/* Blobs orgánicos de fondo */}
     <svg
       class="pointer-events-none absolute -top-24 -right-32 h-[36rem] w-[36rem] opacity-60"
@@ -71,7 +72,7 @@ const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'b
               Pedir cita ahora
             </Button>
             <Button href="/encajamos" variant="secondary" size="lg" data-event="matching:open">
-              ¿Encajamos? · 5 preguntas
+              ¿Encajamos? · 7 preguntas
             </Button>
           </div>
           <ul class="text-ink-muted mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
@@ -126,7 +127,7 @@ const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'b
             <Reveal tag="li" delay={Math.min(idx, 5) * 60}>
               <a
                 href={`/servicios/${service.slug}`}
-                class={`eme-card-tint block h-full rounded-2xl p-7 ${cardTints[idx % cardTints.length]}`}
+                class={`eme-card-tint eme-card-deluxe block h-full rounded-2xl p-7 ${cardTints[idx % cardTints.length]}`}
               >
                 <Heading level={3} visual="h3" class="font-display">
                   {service.label}
@@ -146,7 +147,7 @@ const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'b
   </section>
 
   {/* BANDA EMOCIONAL CON IMAGEN DIFUMINADA ------------------------------- */}
-  <BlurredBg image="bg/people-warm.jpg" tint="brand" minHeight="22rem" class="my-8">
+  <BlurredBg image="bg/people-warm.webp" tint="brand" minHeight="22rem" class="my-8">
     <Container size="lg" class="grid place-items-center py-20 text-center">
       <p class="text-sun-300 text-xs font-semibold tracking-wide uppercase">Sin recetas</p>
       <Heading level={2} visual="display" class="text-paper mt-3">
@@ -164,6 +165,7 @@ const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'b
 
   {/* BLOQUE OSCURO — POR QUÉ EME ----------------------------------------- */}
   <section class="bg-brand-800 text-paper relative overflow-hidden py-20">
+    <div class="eme-grain" aria-hidden="true"></div>
     {/* Cerebro estilizado al fondo, sustituye al blob anterior */}
     <div class="pointer-events-none absolute -top-10 -right-10 opacity-25">
       <BrainArt size={360} stroke="var(--color-sun-300)" breathing />
@@ -203,7 +205,8 @@ const cardTints = ['bg-brand-50', 'bg-accent-50', 'bg-sun-50', 'bg-coral-50', 'b
   <section class="py-20">
     <Container size="xl">
       <Reveal tag="div" class="bg-coral-50 relative overflow-hidden rounded-3xl p-10 md:p-16">
-        <div class="grid gap-8 md:grid-cols-2 md:items-center">
+        <div class="eme-mesh" aria-hidden="true"></div>
+        <div class="relative grid gap-8 md:grid-cols-2 md:items-center">
           <div>
             <Heading level={2} visual="display" class="font-display"> ¿Hablamos? </Heading>
             <p class="text-ink-soft mt-4 text-lg">

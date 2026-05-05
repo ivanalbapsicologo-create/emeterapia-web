@@ -20,6 +20,9 @@ playwright-report/
 test-results/
 .lighthouseci/
 
+# Estado local de Claude Code (settings.local.json, etc.)
+.claude/
+
 # Variables de entorno locales
 .env
 .env.*

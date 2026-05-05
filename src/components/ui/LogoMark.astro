@@ -44,7 +44,7 @@ const {
           class="eme-logomark__layer eme-logomark__layer--turquoise"
         />
         <img
-          src="/logo-lilac.png"
+          src="/logo-lilac.webp"
           alt=""
           width="568"
           height="540"
@@ -77,6 +77,10 @@ const {
   .eme-logomark__static {
     height: var(--lm-h, 120px);
     width: auto;
+    /* Aspect lock para evitar squish cuando el contenedor padre fuerza
+     * un ancho distinto (Lighthouse: image-aspect-ratio). */
+    aspect-ratio: 568 / 540;
+    object-fit: contain;
     display: block;
   }
 
