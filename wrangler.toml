@@ -1,0 +1,17 @@
+# Configuración de Cloudflare Workers + Static Assets para el piloto.
+#
+# Cloudflare unificó Workers y Pages: ahora un sitio estático se despliega
+# como un "Worker con static assets" — sin script de servidor, solo el
+# directorio `dist/` que produce `astro build`.
+#
+# Cuando lleguemos a la Fase 6 y necesitemos endpoints (wizard "Que me
+# llamen antes", módulos AI), añadimos un `main = "src/worker.ts"` aquí
+# y usamos los binding de Workers para Resend / Anthropic. Por ahora,
+# solo assets.
+
+name = "emeterapia-web"
+compatibility_date = "2024-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
