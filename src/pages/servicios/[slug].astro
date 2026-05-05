@@ -9,7 +9,6 @@ import FaqAccordion from '@components/sections/FaqAccordion.astro';
 import PortableText from '@components/ui/PortableText.astro';
 import SanityImage from '@components/ui/SanityImage.astro';
 import EyeFollowingArt from '@components/ui/EyeFollowingArt.astro';
-import BrainArt from '@components/ui/BrainArt.astro';
 import ServiceHeroArt from '@components/ui/ServiceHeroArt.astro';
 import { getAllServiceSlugs, getServiceBySlug } from '@lib/sanity';
 import { faqJsonLd, serviceJsonLd, type FaqItem } from '@lib/seo';
@@ -136,7 +135,15 @@ const jsonLd = faqsForLd.length > 0 ? [serviceLd, faqJsonLd(faqsForLd)] : servic
             </p>
           </div>
           <div class="flex justify-center md:justify-end">
-            <BrainArt size={300} stroke="var(--color-accent-400)" breathing />
+            <img
+              src="/img/illustration-brain.webp"
+              alt="Ilustración de un cerebro del que emergen mariposas, representando los pensamientos"
+              width="400"
+              height="400"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full max-w-[360px] mix-blend-multiply"
+            />
           </div>
         </Container>
       </section>
