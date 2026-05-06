@@ -150,63 +150,63 @@ const seo = {
 </BaseLayout>
 
 <script>
-  // Carga el embed oficial de Cal.com bajo demanda. Usamos el módulo ESM
-  // `@calcom/embed-snippet` cargado dinámicamente desde el CDN — más limpio
-  // que copiar el IIFE clásico.
+  // Embed inline de Cal.com siguiendo el snippet oficial:
+  // https://cal.com/docs/embed/install-with-javascript
+  //
+  // El IIFE encola llamadas (init/inline/ui) antes de que cargue el script,
+  // y luego las re-ejecuta cuando window.Cal está listo. Hacerlo a mano con
+  // setTimeout(0) sobre embed.js no es fiable.
   //
   // Lazy: el iframe solo arranca cuando el contenedor entra en viewport.
 
-  const SCRIPT_SRC = 'https://app.cal.com/embed/embed.js';
+  type CalApi = ((...args: unknown[]) => void) & {
+    loaded?: boolean;
+    ns?: Record<string, CalApi>;
+    q?: unknown[][];
+  };
+
   const cssVarsLight = { 'cal-brand': '#138184' } as const;
+  let mounted = false;
 
-  type CalApi = (...args: unknown[]) => void;
-
-  function ensureCalScript(): Promise<CalApi> {
-    return new Promise((resolve, reject) => {
-      const existing = document.querySelector<HTMLScriptElement>(`script[src="${SCRIPT_SRC}"]`);
-      const checkReady = () => {
-        const Cal = (window as unknown as { Cal?: CalApi }).Cal;
-        if (Cal) resolve(Cal);
-      };
-      if (existing) {
-        if ((window as unknown as { Cal?: CalApi }).Cal) {
-          checkReady();
-        } else {
-          existing.addEventListener('load', checkReady, { once: true });
-        }
-        return;
-      }
-      const s = document.createElement('script');
-      s.src = SCRIPT_SRC;
-      s.async = true;
-      s.addEventListener('load', () => {
-        // Espera al siguiente tick para que el snippet se autoinicialice.
-        setTimeout(() => {
-          const Cal = (window as unknown as { Cal?: CalApi }).Cal;
-          if (Cal) resolve(Cal);
-          else reject(new Error('Cal.com embed no se inicializó'));
-        }, 0);
-      });
-      s.addEventListener('error', () => reject(new Error('Fallo cargando Cal.com')));
-      document.head.appendChild(s);
-    });
+  function bootstrapCal(): CalApi {
+    const w = window as unknown as { Cal?: CalApi };
+    if (w.Cal) return w.Cal;
+    const SRC = 'https://app.cal.com/embed/embed.js';
+    const queue: unknown[][] = [];
+    const cal: CalApi = function (...args: unknown[]) {
+      queue.push(args);
+    } as CalApi;
+    cal.q = queue;
+    cal.loaded = false;
+    w.Cal = cal;
+    const s = document.createElement('script');
+    s.src = SRC;
+    s.async = true;
+    document.head.appendChild(s);
+    return cal;
   }
 
-  async function mountCal(username: string) {
+  function mountCal(username: string) {
+    if (mounted) return;
     const el = document.getElementById('cal-inline');
     if (!el) return;
     try {
-      const Cal = await ensureCalScript();
+      const Cal = bootstrapCal();
+      Cal('init', { origin: 'https://cal.com' });
       Cal('inline', { elementOrSelector: '#cal-inline', calLink: username, layout: 'month_view' });
-      Cal('ui', { cssVarsPerTheme: { light: cssVarsLight }, layout: 'month_view' });
+      Cal('ui', {
+        theme: 'light',
+        cssVarsPerTheme: { light: cssVarsLight },
+        hideEventTypeDetails: false,
+        layout: 'month_view',
+      });
+      mounted = true;
     } catch (err) {
-      // Fallback: enlace directo al perfil público.
       el.innerHTML = `
         <div class="p-10 text-center">
           <p>No se pudo cargar el calendario embebido.</p>
           <p class="mt-3"><a class="text-brand-700 underline" href="https://cal.com/${username}">Reservar en cal.com/${username}</a></p>
         </div>`;
-
       console.error(err);
     }
   }
@@ -217,14 +217,14 @@ const seo = {
     const username = el.getAttribute('data-cal-username');
     if (!username) return;
     if (!('IntersectionObserver' in window)) {
-      void mountCal(username);
+      mountCal(username);
       return;
     }
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            void mountCal(username);
+            mountCal(username);
             io.disconnect();
             break;
           }
