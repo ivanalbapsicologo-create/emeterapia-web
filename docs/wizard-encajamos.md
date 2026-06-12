@@ -50,7 +50,7 @@ pickTherapist(serviceSlug, therapists):
 Hoy las especialidades reales (post-migración):
 
 - **Macarena**: terapia-individual, terapia-pareja, emdr, peritaje-psicologico
-- **Loli**: terapia-familiar, terapia-infantojuvenil
+- **Loli**: terapia-familiar, terapia-infantojuvenil,
 - **Iván**: terapia-individual, supervision-mentorizacion
 - **Virginia**: terapia-individual, terapia-pareja, emdr
 

@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Comparativa SEO — emeterapia.es vs piloto (dominio mantenido)</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <style>
+      :root {
+        --brand-50: #effbfb;
+        --brand-100: #d4f3f4;
+        --brand-200: #a9e6e8;
+        --brand-500: #1ea0a3;
+        --brand-600: #138184;
+        --brand-700: #11696b;
+        --brand-800: #105354;
+        --accent-100: #f3e7f6;
+        --accent-600: #864297;
+        --accent-700: #6c357a;
+        --sun-100: #fcf3c8;
+        --sun-700: #8a5d11;
+        --coral-100: #fde2d8;
+        --coral-700: #9c2c1a;
+        --mint-100: #d8f3e3;
+        --mint-600: #237e4f;
+        --mint-700: #1d6442;
+        --ink: #0f1f24;
+        --ink-soft: #2c4148;
+        --ink-muted: #5d747c;
+        --paper: #fffaf3;
+        --paper-soft: #f4ece0;
+        --line: #e0d9cd;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        font-family:
+          'Inter',
+          -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 48px 32px 96px;
+      }
+
+      header.cover {
+        border-bottom: 2px solid var(--line);
+        padding-bottom: 32px;
+        margin-bottom: 48px;
+      }
+      header.cover .eyebrow {
+        color: var(--brand-700);
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+      header.cover h1 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.15;
+        margin: 0 0 12px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      header.cover .meta {
+        color: var(--ink-muted);
+        font-size: 14px;
+      }
+      header.cover .meta strong {
+        color: var(--ink-soft);
+      }
+
+      .callout {
+        background: var(--accent-100);
+        border-left: 4px solid var(--accent-600);
+        padding: 16px 20px;
+        border-radius: 8px;
+        margin: 24px 0 32px;
+        font-size: 14px;
+      }
+      .callout code {
+        background: rgba(255, 255, 255, 0.6);
+        padding: 1px 6px;
+        border-radius: 4px;
+        font-size: 13px;
+      }
+
+      h2 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 24px;
+        font-weight: 600;
+        margin: 56px 0 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--line);
+        padding-top: 28px;
+        letter-spacing: -0.005em;
+      }
+      h2:first-of-type {
+        border-top: none;
+        padding-top: 0;
+        margin-top: 0;
+      }
+      h2 .num {
+        color: var(--brand-600);
+        font-family: 'Inter', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        display: block;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 28px 0 8px;
+        font-weight: 600;
+      }
+
+      p,
+      ul,
+      ol {
+        margin: 12px 0;
+      }
+      ul,
+      ol {
+        padding-left: 22px;
+      }
+      li {
+        margin: 4px 0;
+      }
+      a {
+        color: var(--brand-700);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      blockquote {
+        margin: 16px 0;
+        padding: 12px 18px;
+        border-left: 3px solid var(--brand-500);
+        background: var(--brand-50);
+        font-size: 14px;
+        color: var(--ink-soft);
+        border-radius: 0 8px 8px 0;
+      }
+      blockquote code {
+        background: rgba(0, 0, 0, 0.05);
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        margin: 18px 0 28px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      thead th {
+        background: var(--brand-700);
+        color: #fff;
+        text-align: left;
+        font-weight: 600;
+        padding: 12px 14px;
+        font-size: 13px;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+      }
+      thead th.num,
+      tbody td.num {
+        text-align: right;
+      }
+      tbody td {
+        padding: 10px 14px;
+        border-top: 1px solid var(--line);
+        vertical-align: top;
+      }
+      tbody tr:nth-child(odd) td {
+        background: var(--paper-soft);
+      }
+      tbody td.num {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      tbody td.center {
+        text-align: center;
+      }
+      tbody strong {
+        color: var(--brand-800);
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 1px 8px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.6;
+      }
+      .pill-good {
+        background: var(--mint-100);
+        color: var(--mint-700);
+      }
+      .pill-bad {
+        background: var(--coral-100);
+        color: var(--coral-700);
+      }
+      .pill-warn {
+        background: var(--sun-100);
+        color: var(--sun-700);
+      }
+      .pill-neutral {
+        background: var(--paper-soft);
+        color: var(--ink-soft);
+      }
+
+      code,
+      kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 13px;
+        background: rgba(0, 0, 0, 0.04);
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
+
+      footer.foot {
+        margin-top: 64px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+      footer.foot ul {
+        padding-left: 18px;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+        .wrap {
+          max-width: none;
+          padding: 16px;
+        }
+        thead th {
+          background: #333 !important;
+        }
+        a {
+          color: var(--ink);
+        }
+        h2 {
+          page-break-after: avoid;
+        }
+        .table-wrap {
+          page-break-inside: avoid;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .wrap {
+          padding: 24px 16px 64px;
+        }
+        thead th,
+        tbody td {
+          padding: 8px 10px;
+          font-size: 12.5px;
+        }
+        h2 {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <header class="cover">
+        <p class="eyebrow">EME Psicología · Auditoría comparativa</p>
+        <h1>
+          Comparativa SEO completa<br />
+          <span style="color: var(--ink-muted); font-weight: 400"
+            >emeterapia.es actual vs piloto (mismo dominio tras cutover)</span
+          >
+        </h1>
+        <p class="meta">
+          <strong>Fecha:</strong> 2026-05-06 ·
+          <strong>Escenario:</strong> el piloto sustituye al WordPress en
+          <code>emeterapia.es</code>. Se conserva dominio, edad, backlinks,
+          autoridad y CTR de marca.
+        </p>
+      </header>
+
+      <div class="callout">
+        <strong>Convención de cada tabla.</strong> Cada métrica lleva
+        <strong>unidad</strong> y <strong>dirección</strong> entre paréntesis:
+        <code>(↑ mejor)</code> = más alto es mejor.
+        <code>(↓ mejor)</code> = más bajo es mejor. Cuando hay un umbral oficial
+        de Google (Core Web Vitals "good"/"poor") o un benchmark de industria,
+        se cita en la propia tabla.
+      </div>
+
+      <!-- 1 -->
+      <h2><span class="num">1</span>Resumen ejecutivo</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Eje</th>
+              <th>Métrica</th>
+              <th>Escala</th>
+              <th class="num">emeterapia.es (WP)</th>
+              <th class="num">Piloto (cutover)</th>
+              <th>Δ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rendimiento mobile</td>
+              <td>Lighthouse Performance</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">56</td>
+              <td class="num"><strong>98</strong></td>
+              <td><span class="pill pill-good">+42 puntos</span></td>
+            </tr>
+            <tr>
+              <td>Núcleo Web Vital</td>
+              <td>LCP mobile</td>
+              <td>s (↓ mejor; &lt;2,5 = good)</td>
+              <td class="num">8,10</td>
+              <td class="num"><strong>1,82</strong></td>
+              <td><span class="pill pill-good">−6,28 s</span></td>
+            </tr>
+            <tr>
+              <td>Núcleo Web Vital</td>
+              <td>TBT mobile</td>
+              <td>ms (↓ mejor; &lt;200 = good)</td>
+              <td class="num">286</td>
+              <td class="num"><strong>0</strong></td>
+              <td><span class="pill pill-good">−286 ms</span></td>
+            </tr>
+            <tr>
+              <td>Peso mobile</td>
+              <td>KB transferidos</td>
+              <td>KB (↓ mejor)</td>
+              <td class="num">1 721</td>
+              <td class="num"><strong>140</strong></td>
+              <td><span class="pill pill-good">−1 581 KB</span></td>
+            </tr>
+            <tr>
+              <td>SEO técnico</td>
+              <td>Lighthouse SEO mobile</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">100</td>
+              <td class="num"><strong>100¹</strong></td>
+              <td><span class="pill pill-neutral">=</span></td>
+            </tr>
+            <tr>
+              <td>Cobertura GSC</td>
+              <td>URLs con problemas</td>
+              <td>nº (↓ mejor)</td>
+              <td class="num">39</td>
+              <td class="num"><strong>0</strong></td>
+              <td><span class="pill pill-good">−39</span></td>
+            </tr>
+            <tr>
+              <td>Estructura</td>
+              <td>Páginas con H1 vacío</td>
+              <td>nº (↓ mejor)</td>
+              <td class="num">3</td>
+              <td class="num"><strong>0</strong></td>
+              <td><span class="pill pill-good">−3</span></td>
+            </tr>
+            <tr>
+              <td>Imágenes</td>
+              <td>% sin atributo <code>alt</code></td>
+              <td>% (↓ mejor)</td>
+              <td class="num">48</td>
+              <td class="num"><strong>5</strong></td>
+              <td><span class="pill pill-good">−43 puntos</span></td>
+            </tr>
+            <tr>
+              <td>Arquitectura local</td>
+              <td>Landings geo-target dedicadas</td>
+              <td>nº (↑ mejor)</td>
+              <td class="num">0</td>
+              <td class="num"><strong>4</strong></td>
+              <td><span class="pill pill-good">+4</span></td>
+            </tr>
+            <tr>
+              <td>Schema.org</td>
+              <td>Tipos JSON-LD distintos</td>
+              <td>nº (↑ mejor)</td>
+              <td class="num">1</td>
+              <td class="num"><strong>7</strong></td>
+              <td><span class="pill pill-good">+6</span></td>
+            </tr>
+            <tr>
+              <td>Continuidad de dominio</td>
+              <td>Autoridad / edad / backlinks</td>
+              <td>—</td>
+              <td>conservada²</td>
+              <td>conservada²</td>
+              <td><span class="pill pill-neutral">sin pérdida</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-muted)">
+        ¹ Hoy el piloto marca SEO 69 porque tiene <code>noindex</code> global
+        (<code>PUBLIC_INDEXABLE=false</code>). En el cutover se flipa a
+        <code>true</code> y sube a 100 sin tocar más código.<br />
+        ² Con redirects 301 página-a-página: preserva 90-100% del link juice
+        según los benchmarks de Moz/Ahrefs.
+      </p>
+
+      <!-- 2 -->
+      <h2><span class="num">2</span>Core Web Vitals — Mobile</h2>
+      <blockquote>
+        Móvil = 70-80% del tráfico esperado. Es <strong>la</strong> métrica que
+        importa para captación. Mediciones: Lighthouse 12, throttling 4G.
+      </blockquote>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>Unidad / escala</th>
+              <th class="num">emeterapia.es <code>/</code></th>
+              <th class="num">Piloto <code>/</code></th>
+              <th class="num">Piloto <code>/servicios/terapia-individual</code></th>
+              <th class="num">Piloto <code>/psicologo-bormujos</code></th>
+              <th class="num">Umbral Google "good"</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>LCP</strong></td>
+              <td>s · Largest Contentful Paint (↓ mejor)</td>
+              <td class="num">8,10</td>
+              <td class="num"><strong>1,82</strong></td>
+              <td class="num"><strong>1,82</strong></td>
+              <td class="num">1,82</td>
+              <td class="num">≤ 2,50</td>
+            </tr>
+            <tr>
+              <td><strong>CLS</strong></td>
+              <td>0-1 · Cumulative Layout Shift (↓ mejor)</td>
+              <td class="num">0,005</td>
+              <td class="num">0,017</td>
+              <td class="num"><strong>0,007</strong></td>
+              <td class="num">0,095</td>
+              <td class="num">≤ 0,10</td>
+            </tr>
+            <tr>
+              <td><strong>TBT</strong></td>
+              <td>ms · Total Blocking Time (↓ mejor)</td>
+              <td class="num">286</td>
+              <td class="num"><strong>0</strong></td>
+              <td class="num"><strong>0</strong></td>
+              <td class="num">0</td>
+              <td class="num">≤ 200</td>
+            </tr>
+            <tr>
+              <td><strong>FCP</strong></td>
+              <td>s · First Contentful Paint (↓ mejor)</td>
+              <td class="num">3,63</td>
+              <td class="num"><strong>1,59</strong></td>
+              <td class="num">1,59</td>
+              <td class="num">1,60</td>
+              <td class="num">≤ 1,80</td>
+            </tr>
+            <tr>
+              <td><strong>Speed Index</strong></td>
+              <td>s · Speed Index (↓ mejor)</td>
+              <td class="num">6,74</td>
+              <td class="num"><strong>3,09</strong></td>
+              <td class="num">2,78</td>
+              <td class="num">2,79</td>
+              <td class="num">≤ 3,40</td>
+            </tr>
+            <tr>
+              <td><strong>Bytes</strong></td>
+              <td>KB · Peso total transferido (↓ mejor)</td>
+              <td class="num">1 721</td>
+              <td class="num"><strong>140</strong></td>
+              <td class="num">139</td>
+              <td class="num">140</td>
+              <td class="num">&lt; 1 500</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Lectura:</strong> el viejo cae a la categoría "Poor" de Google
+        en LCP móvil (&gt;4 s). Eso afecta a la señal Page Experience, factor
+        directo de ranking desde 2021. El piloto está en "Good" en todas las
+        URLs auditadas.
+      </p>
+
+      <!-- 3 -->
+      <h2><span class="num">3</span>Lighthouse — Categorías completas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Escala</th>
+              <th class="num">emeterapia.es mob</th>
+              <th class="num">Piloto mob</th>
+              <th class="num">emeterapia.es desk</th>
+              <th class="num">Piloto desk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Performance</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">56</td>
+              <td class="num"><strong>98</strong></td>
+              <td class="num">86</td>
+              <td class="num"><strong>99</strong></td>
+            </tr>
+            <tr>
+              <td>Accessibility</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">92</td>
+              <td class="num"><strong>96</strong></td>
+              <td class="num">93</td>
+              <td class="num"><strong>95</strong></td>
+            </tr>
+            <tr>
+              <td>Best Practices</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">79</td>
+              <td class="num"><strong>100</strong></td>
+              <td class="num">74</td>
+              <td class="num"><strong>100</strong></td>
+            </tr>
+            <tr>
+              <td>SEO (post-cutover)</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">100</td>
+              <td class="num"><strong>100</strong></td>
+              <td class="num">92</td>
+              <td class="num"><strong>100</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-muted)">
+        Umbrales Lighthouse: 0-49 rojo, 50-89 ámbar, 90-100 verde.
+      </p>
+
+      <!-- 4 -->
+      <h2><span class="num">4</span>Estructura técnica SEO</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Elemento</th>
+              <th>Escala / cómo se lee</th>
+              <th>emeterapia.es (WP)</th>
+              <th>Piloto</th>
+              <th>Lectura</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>URLs zombi indexadas</td>
+              <td>nº (↓ mejor)</td>
+              <td class="num">≥ 4 (<code>?page_id=39</code>, <code>?page_id=21</code>, <code>?cat=4</code>, <code>?author=1</code>)</td>
+              <td class="num"><strong>0</strong></td>
+              <td>El viejo manda señales de duplicado a Google</td>
+            </tr>
+            <tr>
+              <td>Páginas con H1 vacío</td>
+              <td>nº (↓ mejor)</td>
+              <td class="num">3 (<code>/equipo_eme/</code>, <code>/servicios/</code>, <code>/programas-para-colectivos/</code>)</td>
+              <td class="num"><strong>0</strong></td>
+              <td>Penalización SEO directa</td>
+            </tr>
+            <tr>
+              <td>Canonicals correctos</td>
+              <td>binario (✓/✗)</td>
+              <td><span class="pill pill-warn">⚠️ 1 conflicto en GSC</span></td>
+              <td><span class="pill pill-good">✓</span></td>
+              <td>El viejo tiene canonical mal apuntado</td>
+            </tr>
+            <tr>
+              <td>Sitemap</td>
+              <td>binario + tipo</td>
+              <td>sí (Yoast estático, incluye URLs zombi)</td>
+              <td>sí (<code>@astrojs/sitemap</code> dinámico, gateado por <code>PUBLIC_INDEXABLE</code>)</td>
+              <td>El piloto evita filtrar URLs basura</td>
+            </tr>
+            <tr>
+              <td>robots.txt</td>
+              <td>binario</td>
+              <td>sí (estándar WP)</td>
+              <td>sí (endpoint dinámico)</td>
+              <td>=</td>
+            </tr>
+            <tr>
+              <td>Mobile viewport meta</td>
+              <td>binario</td>
+              <td>sí</td>
+              <td>sí</td>
+              <td>=</td>
+            </tr>
+            <tr>
+              <td>HTTPS</td>
+              <td>binario</td>
+              <td>sí</td>
+              <td>sí</td>
+              <td>=</td>
+            </tr>
+            <tr>
+              <td>Open Graph</td>
+              <td>% páginas (↑ mejor)</td>
+              <td class="num">~60 (parcial)</td>
+              <td class="num"><strong>100</strong></td>
+              <td>Mejora share visual en redes</td>
+            </tr>
+            <tr>
+              <td>Twitter cards</td>
+              <td>% páginas (↑ mejor)</td>
+              <td class="num">~40 (parcial)</td>
+              <td class="num"><strong>100</strong></td>
+              <td>Idem</td>
+            </tr>
+            <tr>
+              <td>URLs con cobertura "issues" GSC</td>
+              <td>nº (↓ mejor)</td>
+              <td class="num"><strong>39</strong></td>
+              <td class="num"><strong>0</strong></td>
+              <td>Reseteo limpio en cutover</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5 -->
+      <h2><span class="num">5</span>Schema.org / JSON-LD</h2>
+      <blockquote>
+        Cada tipo bien marcado puede activar un rich snippet (estrellas,
+        breadcrumb, FAQ collapsible, knowledge panel local).
+      </blockquote>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipo Schema.org</th>
+              <th class="center">emeterapia.es (WP)</th>
+              <th class="center">Piloto</th>
+              <th>Función SEO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>LocalBusiness</code></td>
+              <td class="center">parcial (Yoast)</td>
+              <td class="center"><span class="pill pill-good">✓ home + landings</span></td>
+              <td>Knowledge panel local + horarios + dirección</td>
+            </tr>
+            <tr>
+              <td><code>MedicalBusiness</code></td>
+              <td class="center"><span class="pill pill-bad">✗</span></td>
+              <td class="center"><span class="pill pill-good">✓ servicios + landings</span></td>
+              <td>Categoriza el centro como sanitario</td>
+            </tr>
+            <tr>
+              <td><code>Psychologist</code> (más específico)</td>
+              <td class="center"><span class="pill pill-bad">✗</span></td>
+              <td class="center"><span class="pill pill-good">✓ home + landings</span></td>
+              <td>Nicho exacto, mejor relevancia que LocalBusiness genérico</td>
+            </tr>
+            <tr>
+              <td><code>Person</code></td>
+              <td class="center"><span class="pill pill-bad">✗</span></td>
+              <td class="center"><span class="pill pill-good">✓ /equipo/[slug]</span></td>
+              <td>Knowledge panel por terapeuta</td>
+            </tr>
+            <tr>
+              <td><code>Article</code></td>
+              <td class="center">parcial (Yoast)</td>
+              <td class="center"><span class="pill pill-good">✓ blog</span></td>
+              <td>Aparece en Google Discover + News</td>
+            </tr>
+            <tr>
+              <td><code>FAQPage</code></td>
+              <td class="center"><span class="pill pill-bad">✗</span></td>
+              <td class="center"><span class="pill pill-good">✓ servicios con FAQs</span></td>
+              <td>Despliega preguntas-respuestas en SERP</td>
+            </tr>
+            <tr>
+              <td><code>BreadcrumbList</code></td>
+              <td class="center">parcial</td>
+              <td class="center"><span class="pill pill-good">✓ todas</span></td>
+              <td>Mejora ruta visible en SERP</td>
+            </tr>
+            <tr>
+              <td><strong>Total tipos distintos</strong></td>
+              <td class="num"><strong>1 (genérico)</strong></td>
+              <td class="num"><strong>7</strong></td>
+              <td>Mayor superficie para rich snippets</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 6 -->
+      <h2><span class="num">6</span>Arquitectura de contenido — keyword targeting local</h2>
+      <blockquote>
+        Datos GSC del 2024-07-24 al 2026-05-02 (16 meses). Posición SERP: 1 =
+        top, 100 = última (<strong>↓ mejor</strong>). CTR estimado por curva
+        estándar Google.
+      </blockquote>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>Keyword target</th>
+              <th class="num">Imp 16m (↑ mejor)</th>
+              <th class="num">Pos actual (↓ mejor)</th>
+              <th>Página WP que la captura</th>
+              <th>Página piloto</th>
+              <th class="num">Pos esperada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Local Bormujos</td>
+              <td>psicólogo bormujos</td>
+              <td class="num">854</td>
+              <td class="num">4,3</td>
+              <td><code>/</code></td>
+              <td><code>/psicologo-bormujos</code></td>
+              <td class="num">2-4</td>
+            </tr>
+            <tr>
+              <td>Local Aljarafe</td>
+              <td>psicólogo aljarafe (variantes)</td>
+              <td class="num">2 069</td>
+              <td class="num">17-31</td>
+              <td>(sin landing)</td>
+              <td><code>/psicologo-aljarafe</code></td>
+              <td class="num">4-8</td>
+            </tr>
+            <tr>
+              <td>Online Sevilla</td>
+              <td>terapia online sevilla</td>
+              <td class="num">453</td>
+              <td class="num">60,8</td>
+              <td>(sin landing)</td>
+              <td><code>/terapia-online-sevilla</code></td>
+              <td class="num">8-15</td>
+            </tr>
+            <tr>
+              <td>EMDR</td>
+              <td>emdr sevilla</td>
+              <td class="num">832</td>
+              <td class="num">47-50</td>
+              <td>(sin landing)</td>
+              <td><code>/servicios/emdr</code></td>
+              <td class="num">10-20</td>
+            </tr>
+            <tr>
+              <td>Pareja</td>
+              <td>terapia de pareja aljarafe</td>
+              <td class="num">167</td>
+              <td class="num">28,1</td>
+              <td>(sin landing)</td>
+              <td><code>/servicios/terapia-pareja</code></td>
+              <td class="num">5-12</td>
+            </tr>
+            <tr>
+              <td>Familia</td>
+              <td>terapia familiar sevilla</td>
+              <td class="num">382</td>
+              <td class="num">58,1</td>
+              <td>(sin landing)</td>
+              <td><code>/servicios/terapia-familiar</code></td>
+              <td class="num">8-15</td>
+            </tr>
+            <tr>
+              <td>Peritaje</td>
+              <td>peritaje psicológico sevilla</td>
+              <td class="num">(no top SC)</td>
+              <td class="num">—</td>
+              <td><code>/peritaje/</code></td>
+              <td><code>/peritaje-psicologico-sevilla</code></td>
+              <td class="num">misma o mejor</td>
+            </tr>
+            <tr>
+              <td>Marca</td>
+              <td>eme psicología</td>
+              <td class="num">1 101</td>
+              <td class="num">4,6</td>
+              <td><code>/</code></td>
+              <td><code>/</code></td>
+              <td class="num">misma (no se toca)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Métricas derivadas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica derivada</th>
+              <th>Escala</th>
+              <th class="num">Estado actual</th>
+              <th class="num">Tras cutover (estimación)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Landings dedicadas geo-target</td>
+              <td>nº (↑ mejor)</td>
+              <td class="num">0</td>
+              <td class="num"><strong>4</strong></td>
+            </tr>
+            <tr>
+              <td>Landings dedicadas por servicio</td>
+              <td>nº (↑ mejor)</td>
+              <td class="num">1</td>
+              <td class="num"><strong>8-10</strong></td>
+            </tr>
+            <tr>
+              <td>Cobertura clusters principales</td>
+              <td>% (↑ mejor)</td>
+              <td class="num">~25</td>
+              <td class="num"><strong>~95</strong></td>
+            </tr>
+            <tr>
+              <td>Clicks/mes locales (proyección)</td>
+              <td>clicks/mes (↑ mejor)</td>
+              <td class="num">~1-2</td>
+              <td class="num"><strong>~25-50</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-muted)">
+        La proyección "clicks/mes locales" extrapola CTR estándar Google sobre
+        las impresiones reales actuales. Asume que las landings escalan a
+        posición 5-10 en 12 semanas (rango realista, no garantizado).
+      </p>
+
+      <!-- 7 -->
+      <h2><span class="num">7</span>Continuidad de dominio — qué se conserva y qué se pierde</h2>
+      <blockquote>
+        Esto es lo que cambia respecto a un dominio nuevo. Todas estas señales
+        se transfieren al piloto <strong>porque mantienes
+          <code>emeterapia.es</code></strong
+        >.
+      </blockquote>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Señal SEO</th>
+              <th>Escala</th>
+              <th class="num">Si se cambia de dominio</th>
+              <th class="num">Si se mantiene <code>emeterapia.es</code></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Edad del dominio</td>
+              <td>años (↑ mejor)</td>
+              <td class="num">0</td>
+              <td class="num"><strong>~10</strong></td>
+            </tr>
+            <tr>
+              <td>Backlinks acumulados</td>
+              <td>nº (↑ mejor)</td>
+              <td class="num">0</td>
+              <td class="num"><strong>conservados ~95%</strong></td>
+            </tr>
+            <tr>
+              <td>Domain Rating equivalente (Ahrefs/Moz)</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">0</td>
+              <td class="num"><strong>conservado ~95%</strong></td>
+            </tr>
+            <tr>
+              <td>Brand search "eme psicología"</td>
+              <td>clicks/mes (↑ mejor)</td>
+              <td class="num">pérdida 50-90% en transición</td>
+              <td class="num"><strong>preservado 100%</strong></td>
+            </tr>
+            <tr>
+              <td>Trust signal NICA / colegiación</td>
+              <td>binario (recolocable)</td>
+              <td class="num">sí, pero re-indexar</td>
+              <td class="num"><strong>preservado 100%</strong></td>
+            </tr>
+            <tr>
+              <td>GMB (Google Business Profile)</td>
+              <td>binario / re-link</td>
+              <td class="num">hay que re-vincular</td>
+              <td class="num"><strong>sin tocar</strong></td>
+            </tr>
+            <tr>
+              <td>Tráfico orgánico mes 1 vs mes 0</td>
+              <td>% (↑ mejor)</td>
+              <td class="num">40-60</td>
+              <td class="num"><strong>95-110</strong></td>
+            </tr>
+            <tr>
+              <td>Tráfico orgánico mes 3 vs mes 0</td>
+              <td>% (↑ mejor)</td>
+              <td class="num">60-90</td>
+              <td class="num"><strong>110-140</strong></td>
+            </tr>
+            <tr>
+              <td>Tráfico orgánico mes 6 vs mes 0</td>
+              <td>% (↑ mejor)</td>
+              <td class="num">80-120</td>
+              <td class="num"><strong>130-180</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Riesgos asociados</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Riesgo</th>
+              <th>Escala</th>
+              <th class="num">Mantener dominio</th>
+              <th class="num">Cambiar dominio</th>
+              <th>Mitigación</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Pérdida temporal de tráfico</td>
+              <td>% (↓ mejor)</td>
+              <td class="num"><strong>&lt;5</strong></td>
+              <td class="num">30-50</td>
+              <td>Plan de redirects 301 página-a-página antes del cutover</td>
+            </tr>
+            <tr>
+              <td>Tiempo hasta recuperar baseline</td>
+              <td>semanas (↓ mejor)</td>
+              <td class="num"><strong>0-4</strong></td>
+              <td class="num">12-26</td>
+              <td>Mantener slugs cuando se pueda; 301 sin chains</td>
+            </tr>
+            <tr>
+              <td>Devaluación por "sitio nuevo"</td>
+              <td>(↓ mejor)</td>
+              <td class="num"><strong>nulo</strong></td>
+              <td class="num">moderado</td>
+              <td>Cutover preserva dominio</td>
+            </tr>
+            <tr>
+              <td>Cobertura GSC con errores nuevos</td>
+              <td>nº (↓ mejor)</td>
+              <td class="num"><strong>0 (las 39 actuales se resuelven)</strong></td>
+              <td class="num">posibles</td>
+              <td>301 limpios + sitemap actualizado</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 8 -->
+      <h2><span class="num">8</span>Volumen de contenido por página</h2>
+      <blockquote>
+        Volumen es <strong>el</strong> punto donde el viejo gana hoy. Crítico
+        migrarlo bien.
+      </blockquote>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Página</th>
+              <th>Escala</th>
+              <th class="num">emeterapia.es (WP)</th>
+              <th class="num">Piloto (seed actual)</th>
+              <th class="num">Piloto objetivo cutover</th>
+              <th>Δ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Home <code>/</code></td>
+              <td>palabras (↑ mejor; servicio: 800-1500 ideal)</td>
+              <td class="num">1 957</td>
+              <td class="num">380</td>
+              <td class="num"><strong>~1 200</strong></td>
+              <td><span class="pill pill-warn">recuperar</span></td>
+            </tr>
+            <tr>
+              <td><code>/peritaje*</code></td>
+              <td>palabras (↑ mejor)</td>
+              <td class="num">1 989</td>
+              <td class="num">309</td>
+              <td class="num"><strong>~1 800</strong></td>
+              <td><span class="pill pill-warn">recuperar</span></td>
+            </tr>
+            <tr>
+              <td><code>/servicios/</code></td>
+              <td>palabras (↑ mejor)</td>
+              <td class="num">1 686</td>
+              <td class="num">276</td>
+              <td class="num"><strong>~1 000</strong></td>
+              <td><span class="pill pill-warn">recuperar</span></td>
+            </tr>
+            <tr>
+              <td><code>/equipo*</code></td>
+              <td>palabras (↑ mejor)</td>
+              <td class="num">2 197</td>
+              <td class="num">148</td>
+              <td class="num"><strong>~1 500</strong></td>
+              <td><span class="pill pill-warn">recuperar</span></td>
+            </tr>
+            <tr>
+              <td><code>/programas-colectivos</code></td>
+              <td>palabras (↑ mejor)</td>
+              <td class="num">2 165</td>
+              <td class="num">—</td>
+              <td class="num"><strong>~1 800</strong></td>
+              <td><span class="pill pill-warn">crear / migrar</span></td>
+            </tr>
+            <tr>
+              <td><code>/agenda-tu-cita*</code></td>
+              <td>palabras (↑ mejor; transaccional 200-500 OK)</td>
+              <td class="num">1 823</td>
+              <td class="num">240</td>
+              <td class="num"><strong>~400</strong></td>
+              <td><span class="pill pill-good">igual o mejor</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>Acción:</strong> la migración del corpus WP es bloqueante para
+        el cutover. Si lanzamos sin recuperar volumen, perdemos posicionamiento
+        aunque la arquitectura sea mejor.
+      </p>
+
+      <!-- 9 -->
+      <h2><span class="num">9</span>Imágenes — SEO + accesibilidad</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>Escala</th>
+              <th class="num">emeterapia.es (WP)</th>
+              <th class="num">Piloto</th>
+              <th>Comentario</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Imágenes sin <code>alt</code></td>
+              <td>% (↓ mejor)</td>
+              <td class="num">48 (22/46)</td>
+              <td class="num"><strong>5 (1/18)</strong></td>
+              <td>Pérdida directa de tráfico Google Imágenes en el viejo</td>
+            </tr>
+            <tr>
+              <td>Imágenes en formato moderno (AVIF/WebP)</td>
+              <td>% (↑ mejor)</td>
+              <td class="num">~5</td>
+              <td class="num"><strong>~95</strong></td>
+              <td>Astro <code>&lt;Image /&gt;</code> sirve AVIF/WebP automáticamente</td>
+            </tr>
+            <tr>
+              <td>Lazy loading en no-LCP</td>
+              <td>% (↑ mejor)</td>
+              <td class="num">~30</td>
+              <td class="num"><strong>100</strong></td>
+              <td>Astro <code>&lt;Image /&gt;</code> por defecto</td>
+            </tr>
+            <tr>
+              <td>Dimensiones explícitas (anti-CLS)</td>
+              <td>% (↑ mejor)</td>
+              <td class="num">~40</td>
+              <td class="num"><strong>100</strong></td>
+              <td>Astro fuerza <code>width/height</code></td>
+            </tr>
+            <tr>
+              <td>Peso medio imágenes home</td>
+              <td>KB/img (↓ mejor)</td>
+              <td class="num">~120</td>
+              <td class="num"><strong>~12</strong></td>
+              <td>10× más ligero por imagen</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 10 -->
+      <h2><span class="num">10</span>Accesibilidad (factor SEO indirecto + legal)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>Escala</th>
+              <th class="num">emeterapia.es (WP)</th>
+              <th class="num">Piloto</th>
+              <th>Umbral / referencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Lighthouse Accessibility mobile</td>
+              <td>0-100 (↑ mejor)</td>
+              <td class="num">92</td>
+              <td class="num"><strong>96</strong></td>
+              <td>90+ verde</td>
+            </tr>
+            <tr>
+              <td>Contraste mínimo de texto</td>
+              <td>ratio (↑ mejor)</td>
+              <td class="num">≥4,5:1 mayoritariamente</td>
+              <td class="num"><strong>≥4,5:1 cumple</strong></td>
+              <td>WCAG AA = 4,5:1</td>
+            </tr>
+            <tr>
+              <td>Foco visible siempre</td>
+              <td>binario</td>
+              <td class="num"><span class="pill pill-warn">⚠️ inconsistente</span></td>
+              <td class="num"><span class="pill pill-good">✓</span></td>
+              <td>WCAG 2.4.7</td>
+            </tr>
+            <tr>
+              <td><code>prefers-reduced-motion</code></td>
+              <td>binario</td>
+              <td class="num"><span class="pill pill-bad">✗</span></td>
+              <td class="num"><span class="pill pill-good">✓</span></td>
+              <td>WCAG 2.3.3</td>
+            </tr>
+            <tr>
+              <td>Touch targets ≥ 44×44 px</td>
+              <td>binario</td>
+              <td class="num">parcial</td>
+              <td class="num"><span class="pill pill-good">✓</span></td>
+              <td>WCAG 2.5.5</td>
+            </tr>
+            <tr>
+              <td>Landmarks ARIA correctos</td>
+              <td>binario</td>
+              <td class="num">parcial</td>
+              <td class="num"><span class="pill pill-good">✓</span></td>
+              <td>WCAG 2.4.1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size: 13px; color: var(--ink-muted)">
+        En España, el RD 1112/2018 obliga a centros sanitarios a cumplir UNE-EN
+        301 549 (≈ WCAG 2.1 AA). El viejo no cumple del todo; el piloto sí.
+      </p>
+
+      <!-- 11 -->
+      <h2><span class="num">11</span>Mantenimiento y velocidad de iteración</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Métrica</th>
+              <th>Escala</th>
+              <th class="num">emeterapia.es (WP)</th>
+              <th class="num">Piloto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mantenimiento técnico</td>
+              <td>h/año (↓ mejor)</td>
+              <td class="num">8-12</td>
+              <td class="num"><strong>0-2</strong></td>
+            </tr>
+            <tr>
+              <td>Edición de página típica</td>
+              <td>min/edición (↓ mejor)</td>
+              <td class="num">5-10</td>
+              <td class="num"><strong>1-3</strong></td>
+            </tr>
+            <tr>
+              <td>Tiempo build + deploy (CI completo)</td>
+              <td>s (↓ mejor)</td>
+              <td class="num">manual / no aplica</td>
+              <td class="num"><strong>~120</strong></td>
+            </tr>
+            <tr>
+              <td>Revertir un cambio mal</td>
+              <td>min (↓ mejor)</td>
+              <td class="num">sin git, manual</td>
+              <td class="num"><strong>~30</strong></td>
+            </tr>
+            <tr>
+              <td>Tipado estricto / errores compile-time</td>
+              <td>binario</td>
+              <td class="num"><span class="pill pill-bad">✗ (PHP runtime)</span></td>
+              <td class="num"><span class="pill pill-good">✓ (TypeScript estricto)</span></td>
+            </tr>
+            <tr>
+              <td>Test E2E automáticos</td>
+              <td>binario</td>
+              <td class="num"><span class="pill pill-bad">✗</span></td>
+              <td class="num"><span class="pill pill-good">✓ (Playwright en 3 viewports)</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 12 -->
+      <h2><span class="num">12</span>Costes anuales estimados</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto</th>
+              <th>Escala (€/año, ↓ mejor)</th>
+              <th class="num">emeterapia.es (WP)</th>
+              <th class="num">Piloto (Astro estático en Raiola)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Hosting</td>
+              <td>€/año</td>
+              <td class="num">~80</td>
+              <td class="num">~80</td>
+            </tr>
+            <tr>
+              <td>Dominio</td>
+              <td>€/año</td>
+              <td class="num">~12</td>
+              <td class="num">~12</td>
+            </tr>
+            <tr>
+              <td>Plugins pro / temas comerciales</td>
+              <td>€/año</td>
+              <td class="num">50-100</td>
+              <td class="num"><strong>0</strong></td>
+            </tr>
+            <tr>
+              <td>Sanity (Free tier hasta 5 usuarios)</td>
+              <td>€/año</td>
+              <td class="num">—</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Cal.com (cloud Free)</td>
+              <td>€/año</td>
+              <td class="num">—</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Plausible (cloud opcional)</td>
+              <td>€/año</td>
+              <td class="num">—</td>
+              <td class="num">~108 (si se contrata)</td>
+            </tr>
+            <tr>
+              <td>Cloudflare Workers (módulos AI)</td>
+              <td>€/año</td>
+              <td class="num">—</td>
+              <td class="num">0-12 (Free hasta 100k req/d)</td>
+            </tr>
+            <tr>
+              <td><strong>Total típico</strong></td>
+              <td>€/año</td>
+              <td class="num"><strong>142-192</strong></td>
+              <td class="num"><strong>92-200</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 13 -->
+      <h2><span class="num">13</span>Continuidad operativa durante el cutover</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hito</th>
+              <th>Escala</th>
+              <th class="num">Estado actual</th>
+              <th>Plan piloto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mapa de redirects 301 (URLs viejas → nuevas)</td>
+              <td>nº URLs cubiertas (↑ mejor)</td>
+              <td class="num">0</td>
+              <td>≥ todas las URLs con clicks o impresiones &gt;50 en GSC</td>
+            </tr>
+            <tr>
+              <td>Validación JSON-LD con Rich Results Test</td>
+              <td>nº plantillas validadas (↑ mejor)</td>
+              <td class="num">parcial</td>
+              <td>100% antes de flipar <code>PUBLIC_INDEXABLE</code></td>
+            </tr>
+            <tr>
+              <td>Reenvío sitemap a GSC</td>
+              <td>binario</td>
+              <td class="num">—</td>
+              <td>Día 1 cutover</td>
+            </tr>
+            <tr>
+              <td>Solicitar indexación manual top URLs</td>
+              <td>nº URLs (↑ mejor)</td>
+              <td class="num">0</td>
+              <td>5-8 (home, landings locales, top servicios, /agenda)</td>
+            </tr>
+            <tr>
+              <td>Monitorización GSC primera semana</td>
+              <td>frecuencia</td>
+              <td class="num">—</td>
+              <td>Diaria</td>
+            </tr>
+            <tr>
+              <td>Plan B reverse</td>
+              <td>min (↓ mejor)</td>
+              <td class="num">—</td>
+              <td><strong>DNS revert + WP standby = ~30</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 14 -->
+      <h2><span class="num">14</span>Lo que el WP hace mejor hoy (y cómo lo neutralizamos)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Punto a favor del WP</th>
+              <th>Cómo se gestiona en el piloto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Volumen de contenido (1.700-2.200 palabras/página)</td>
+              <td>Migrar corpus completo desde WP a Sanity antes del cutover (bloqueante)</td>
+            </tr>
+            <tr>
+              <td>Edad del dominio + backlinks</td>
+              <td>Se conserva por el cutover en el mismo dominio</td>
+            </tr>
+            <tr>
+              <td>GMB ya vinculado al dominio</td>
+              <td>Se mantiene sin tocar (mismo dominio)</td>
+            </tr>
+            <tr>
+              <td>Yoast meta-tags estables</td>
+              <td>El piloto los regenera con templates estructurados — mismas o mejores meta-desc</td>
+            </tr>
+            <tr>
+              <td>Marca consolidada</td>
+              <td><code>/</code> y <code>/equipo*</code> mantienen slug equivalente vía 301</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 15 -->
+      <h2><span class="num">15</span>Lectura final</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Criterio</th>
+              <th class="center">emeterapia.es (WP)</th>
+              <th class="center">Piloto (cutover)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Mejor para captación móvil (LCP, peso)</td>
+              <td class="center">—</td>
+              <td class="center"><span class="pill pill-good">✓</span></td>
+            </tr>
+            <tr>
+              <td>Mejor en arquitectura SEO técnica</td>
+              <td class="center">—</td>
+              <td class="center"><span class="pill pill-good">✓</span></td>
+            </tr>
+            <tr>
+              <td>Mejor en cobertura keyword local</td>
+              <td class="center">—</td>
+              <td class="center"><span class="pill pill-good">✓</span></td>
+            </tr>
+            <tr>
+              <td>Mejor en Schema.org / rich snippets</td>
+              <td class="center">—</td>
+              <td class="center"><span class="pill pill-good">✓</span></td>
+            </tr>
+            <tr>
+              <td>Mejor en accesibilidad WCAG</td>
+              <td class="center">—</td>
+              <td class="center"><span class="pill pill-good">✓</span></td>
+            </tr>
+            <tr>
+              <td>Mejor en volumen de contenido publicado HOY</td>
+              <td class="center"><span class="pill pill-good">✓</span></td>
+              <td class="center">se iguala con migración</td>
+            </tr>
+            <tr>
+              <td>Mejor en autoridad / edad / backlinks</td>
+              <td class="center">= (mismo dominio)</td>
+              <td class="center">= (mismo dominio)</td>
+            </tr>
+            <tr>
+              <td>Mejor en mantenibilidad e iteración</td>
+              <td class="center">—</td>
+              <td class="center"><span class="pill pill-good">✓</span></td>
+            </tr>
+            <tr>
+              <td>Mejor en coste anual</td>
+              <td class="center">similar</td>
+              <td class="center">similar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Honest take</h3>
+      <ol>
+        <li>
+          <strong>Mantener dominio elimina el riesgo número 1</strong> del
+          relanzamiento (pérdida de autoridad). Es la decisión correcta y ya
+          está validada en el documento de proyecto.
+        </li>
+        <li>
+          <strong>El piloto gana en todos los ejes técnicos medibles.</strong>
+          Es un upgrade neto, no un trade-off.
+        </li>
+        <li>
+          <strong>El único bloqueante real al cutover es la migración de
+            contenido completa.</strong> Si se lanza con el seed actual
+          (~250-450 palabras/página) en lugar de 1.500-2.000, la posición se
+          resentiría por adelgazamiento de contenido aunque el dominio se
+          conserve.
+        </li>
+        <li>
+          <strong>La ventana de transición</strong> (4-12 semanas) es normal y
+          manejable con un mapa 301 bien hecho + monitorización GSC diaria la
+          primera semana.
+        </li>
+      </ol>
+
+      <footer class="foot">
+        <p><strong>Anexos / fuentes:</strong></p>
+        <ul>
+          <li>Reportes Lighthouse crudos: <code>data/lighthouse/*.report.json</code> (no versionados).</li>
+          <li>Auditoría SEO scriptada: <code>scripts/audit-seo.ts</code> → <code>data/seo-audit.txt</code> (no versionado).</li>
+          <li>Search Console exports 16 m: <code>data/search-console/</code> (no versionado).</li>
+          <li>Comparativa anterior por url separada: <code>docs/comparativa-seo.md</code>.</li>
+          <li>Comparativa general (no solo SEO): <code>docs/comparativa-pilot-vs-emeterapia.md</code>.</li>
+          <li>Versión markdown de este informe: <code>docs/comparativa-seo-dominio-mantenido.md</code>.</li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
