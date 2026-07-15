@@ -1,6 +1,12 @@
 # CLAUDE.md — EME Psicología (emeterapia.es)
 
-Memoria persistente del proyecto. Cualquier sesión futura de Claude Code en este repo debe leer y respetar este documento antes de tocar código.
+> Contexto que Claude Code lee al empezar cada sesión en este repo.
+
+Memoria persistente del proyecto. Cualquier sesión futura de Claude Code en este repo debe leer y respetar este documento antes de tocar código. Aquí viven las reglas duraderas; el estado fechado del proyecto vive en `docs/STATUS.md`.
+
+## Estado
+
+Lee `docs/STATUS.md` al empezar cualquier sesión: es la memoria viva entre sesiones (fase actual, hecho reciente, pendientes y bloqueos). Actualízalo al terminar con lo hecho y lo siguiente. Este documento no lleva estado fechado.
 
 ## 1. Qué es esto
 
@@ -120,7 +126,7 @@ Definidas en `.env.example`. **Nunca hardcodear secretos.** Si falta una env, fa
 
 ## 7. Cómo trabajamos
 
-- Iremos por fases. Tras el setup, las siguientes son:
+- Iremos por fases (el progreso por fase se registra en `docs/STATUS.md`, no aquí):
   1. Sistema de diseño y componentes UI base.
   2. Schemas de Sanity.
   3. Plantillas de página.

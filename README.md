@@ -66,7 +66,7 @@ Ver `CLAUDE.md` para la estructura completa y reglas del proyecto.
    - URLs limpias sin `.html`.
    - Cabeceras de seguridad y compresión.
 
-GitHub Actions automatiza esto en `main` (workflow `deploy.yml`, pendiente de añadir en Fase 4d cuando tengamos credenciales SFTP).
+GitHub Actions automatiza esto en `main` (workflow `deploy.yml`). Para el estado del cutover a producción y qué falta antes del lanzamiento, ver `docs/STATUS.md`.
 
 ### Sanity Studio
 
@@ -85,14 +85,13 @@ Cada push y PR ejecuta:
 
 ## Reglas del proyecto
 
-Lectura obligatoria: **`CLAUDE.md`**. Resumen rápido:
+Las reglas duras del proyecto —mobile-first real, SEO técnico, accesibilidad WCAG 2.1 AA, rendimiento (Lighthouse mobile ≥ 95), calidad de código y testing— viven en **`CLAUDE.md`** y son de lectura obligatoria antes de tocar el repo. Este README no las repite para que no diverjan: la fuente única es `CLAUDE.md`.
 
-- Mobile-first real (no "también responsive"): se diseña a 375px primero.
-- Touch targets ≥ 44×44 px. Nada solo-hover.
-- TypeScript estricto, sin `any`.
-- Componentes pequeños (≤ 200 líneas en `.astro`).
-- Conventional Commits.
-- WCAG 2.1 AA. JSON-LD obligatorio. Lighthouse mobile ≥ 95.
+## Documentación
+
+- Reglas y contexto para Claude Code: **`CLAUDE.md`**.
+- Estado actual del proyecto (fase, hecho reciente, pendientes): **`docs/STATUS.md`**.
+- Diseño, comparativas SEO y decisiones: **`docs/`**.
 
 ## Licencia
 
