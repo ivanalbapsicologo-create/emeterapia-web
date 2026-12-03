@@ -22,7 +22,8 @@ env:
 jobs:
   build:
     name: Lint, typecheck, build, test
-    runs-on: ubuntu-latest
+    # Playwright 1.59 no soporta ubuntu-26.04 (el actual `ubuntu-latest`).
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4

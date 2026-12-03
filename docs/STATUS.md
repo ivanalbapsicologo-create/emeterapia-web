@@ -31,6 +31,7 @@ Progreso por fase (roadmap definido en `CLAUDE.md`):
   añadir antes esas dos a Macarena. La ficha de prueba `demo-terapeuta` se oculta igual.
 - **CI (2026-12-03)**: `docs/_export` queda fuera de Prettier. Son HTML exportados y su
   formato cortaba la CI en el lint, antes de los tests.
+  Runner fijado en `ubuntu-24.04`: Playwright 1.59 no soporta 26.04.
 - **Wizard de matching `/encajamos`**: 7 preguntas, **determinista, sin LLM y sin
   diagnóstico** (`src/components/ai/matching-logic.ts`). Enruta al servicio/terapeuta
   y deriva lo laboral a Iván. Es la parte de la Fase 5 que sí está entregada.
