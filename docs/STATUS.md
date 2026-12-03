@@ -28,7 +28,9 @@ Progreso por fase (roadmap definido en `CLAUDE.md`):
   (`HIDDEN_THERAPIST_SLUGS`); su ficha se conserva en Sanity. Menores y familia van a
   Macarena (decisión de Iván). Hoy el wizard llega a ella por ser la primera del
   catálogo: `/encajamos` pasa `specialtySlugs: []`. Si se activan las especialidades,
-  añadir antes esas dos a Macarena, o irán a `demo-terapeuta`.
+  añadir antes esas dos a Macarena. La ficha de prueba `demo-terapeuta` se oculta igual.
+- **CI (2026-12-03)**: `docs/_export` queda fuera de Prettier. Son HTML exportados y su
+  formato cortaba la CI en el lint, antes de los tests.
 - **Wizard de matching `/encajamos`**: 7 preguntas, **determinista, sin LLM y sin
   diagnóstico** (`src/components/ai/matching-logic.ts`). Enruta al servicio/terapeuta
   y deriva lo laboral a Iván. Es la parte de la Fase 5 que sí está entregada.

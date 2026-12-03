@@ -45,9 +45,10 @@ import type {
   THERAPISTS_INDEX_QUERYResult,
 } from './sanity.types';
 
-// Siguen en el equipo, pero no deben salir en la web. Su ficha se conserva en
-// Sanity: para volver a mostrar a alguien, basta con quitar su slug de aquí.
-const HIDDEN_THERAPIST_SLUGS: readonly string[] = ['loli'];
+// Fichas que no deben salir en la web: `loli` sigue en el equipo y
+// `demo-terapeuta` es de prueba. Se conservan en Sanity: para volver a mostrar
+// una, basta con quitar su slug de aquí.
+const HIDDEN_THERAPIST_SLUGS: readonly string[] = ['loli', 'demo-terapeuta'];
 
 function isVisibleTherapist(slug: string | null): boolean {
   return slug === null || !HIDDEN_THERAPIST_SLUGS.includes(slug);
