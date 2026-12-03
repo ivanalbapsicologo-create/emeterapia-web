@@ -49,8 +49,8 @@ pickTherapist(serviceSlug, therapists):
 
 Hoy las especialidades reales (post-migración):
 
-- **Macarena**: terapia-individual, terapia-pareja, emdr, peritaje-psicologico
-- **Loli**: terapia-familiar, terapia-infantojuvenil,
+- **Macarena**: terapia-individual, terapia-pareja, emdr, peritaje-psicologico; recibe
+  también terapia-familiar y terapia-infantojuvenil (por fallback, ver `STATUS.md`)
 - **Iván**: terapia-individual, supervision-mentorizacion
 - **Virginia**: terapia-individual, terapia-pareja, emdr
 
@@ -59,8 +59,8 @@ Resultado típico:
 - Wizard "ansiedad + yo" → terapia-individual → **Macarena**
 - Wizard "trauma + yo" → emdr → **Macarena**
 - Wizard "pareja" → terapia-pareja → **Macarena** (Virginia es 2ª opción)
-- Wizard "menor" → terapia-infantojuvenil → **Loli**
-- Wizard "familia" → terapia-familiar → **Loli**
+- Wizard "menor" → terapia-infantojuvenil → **Macarena**
+- Wizard "familia" → terapia-familiar → **Macarena**
 
 ### 1.4 Crisis safety
 
@@ -171,7 +171,7 @@ Tiempo estimado: 1-2h para tener Worker + form funcionando end-to-end.
 
 ### 2.3 Ramas opcionales que no he mencionado pero quizás te interesen
 
-- **Soporte parental** (cuando viene un menor): añadir 1 pregunta sobre edad del menor para que Loli sepa si es niño/adolescente.
+- **Soporte parental** (cuando viene un menor): añadir 1 pregunta sobre edad del menor para que Macarena sepa si es niño/adolescente.
 - **Si el matching falla** (ningún terapeuta especializado): mostrar "Te ponemos en contacto con Macarena directamente como directora del centro" en lugar de fallback al primer terapeuta del catálogo.
 - **Multi-idioma**: si en preferencias marca inglés, filtrar terapeutas que tienen `en` en languages. Hoy no se filtra por idioma.
 

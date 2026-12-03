@@ -1,6 +1,6 @@
 # STATUS — EME Psicología (emeterapia.es)
 
-_Actualizado: 2026-07-15_
+_Actualizado: 2026-12-03_
 
 ## Dónde estamos
 
@@ -23,6 +23,12 @@ Progreso por fase (roadmap definido en `CLAUDE.md`):
 
 ## Hecho reciente
 
+- **Loli oculta en la web (2026-12-03)**: sigue en el equipo, pero no sale en `/equipo`,
+  en su ficha ni en `/encajamos`. Se filtra en `src/lib/sanity.ts`
+  (`HIDDEN_THERAPIST_SLUGS`); su ficha se conserva en Sanity. Menores y familia van a
+  Macarena (decisión de Iván). Hoy el wizard llega a ella por ser la primera del
+  catálogo: `/encajamos` pasa `specialtySlugs: []`. Si se activan las especialidades,
+  añadir antes esas dos a Macarena, o irán a `demo-terapeuta`.
 - **Wizard de matching `/encajamos`**: 7 preguntas, **determinista, sin LLM y sin
   diagnóstico** (`src/components/ai/matching-logic.ts`). Enruta al servicio/terapeuta
   y deriva lo laboral a Iván. Es la parte de la Fase 5 que sí está entregada.

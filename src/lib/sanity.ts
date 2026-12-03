@@ -45,14 +45,23 @@ import type {
   THERAPISTS_INDEX_QUERYResult,
 } from './sanity.types';
 
+// Siguen en el equipo, pero no deben salir en la web. Su ficha se conserva en
+// Sanity: para volver a mostrar a alguien, basta con quitar su slug de aquí.
+const HIDDEN_THERAPIST_SLUGS: readonly string[] = ['loli'];
+
+function isVisibleTherapist(slug: string | null): boolean {
+  return slug === null || !HIDDEN_THERAPIST_SLUGS.includes(slug);
+}
+
 // Listados ------------------------------------------------------------------
 
 export function getServices(): Promise<SERVICES_INDEX_QUERYResult> {
   return sanityClient.fetch(SERVICES_INDEX_QUERY);
 }
 
-export function getTherapists(): Promise<THERAPISTS_INDEX_QUERYResult> {
-  return sanityClient.fetch(THERAPISTS_INDEX_QUERY);
+export async function getTherapists(): Promise<THERAPISTS_INDEX_QUERYResult> {
+  const therapists: THERAPISTS_INDEX_QUERYResult = await sanityClient.fetch(THERAPISTS_INDEX_QUERY);
+  return therapists.filter((t) => isVisibleTherapist(t.slug));
 }
 
 export function getPosts(): Promise<POSTS_INDEX_QUERYResult> {
@@ -79,8 +88,10 @@ export function getAllServiceSlugs(): Promise<ALL_SERVICE_SLUGS_QUERYResult> {
   return sanityClient.fetch(ALL_SERVICE_SLUGS_QUERY);
 }
 
-export function getAllTherapistSlugs(): Promise<ALL_THERAPIST_SLUGS_QUERYResult> {
-  return sanityClient.fetch(ALL_THERAPIST_SLUGS_QUERY);
+export async function getAllTherapistSlugs(): Promise<ALL_THERAPIST_SLUGS_QUERYResult> {
+  const slugs: ALL_THERAPIST_SLUGS_QUERYResult =
+    await sanityClient.fetch(ALL_THERAPIST_SLUGS_QUERY);
+  return slugs.filter(isVisibleTherapist);
 }
 
 export function getAllPostSlugs(): Promise<ALL_POST_SLUGS_QUERYResult> {
